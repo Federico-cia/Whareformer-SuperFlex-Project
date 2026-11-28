@@ -51,4 +51,4 @@ Si avvia con `strumenti_hpc/esegui_point3_fps_smoke.bat`; i risultati si recuper
 
 **Stato conclusivo:** dati, training della baseline, memoria, replay ed export locale sono realizzati e verificati. Rimangono la verifica GPU reale, l’elaborazione dei completamenti necessari e la valutazione del beneficio nel tracking. Non dichiaro quindi conclusa l’intera pipeline SuperFlex del punto 3.
 
-Guida tecnica e comandi: [POINT3_PROTOTYPE.md](../../integration_prototype/POINT3_PROTOTYPE.md). Il dataset P01_01 rimane sviluppo; il test indipendente resta una decisione separata.
+Guida tecnica e comandi: [POINT3_PROTOTYPE.md](codice_superato_20261126/integration_prototype/POINT3_PROTOTYPE.md). Il dataset P01_01 rimane sviluppo; il test indipendente resta una decisione separata.

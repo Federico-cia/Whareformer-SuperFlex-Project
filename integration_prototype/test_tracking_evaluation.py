@@ -1,4 +1,7 @@
-"""Original metric convention checks; IDF1 cases require actual motmetrics."""
+"""Original metric convention checks; IDF1 cases require actual motmetrics.
+
+The end-to-end check through the 14 November common runner (test_common_runner_to_actual_metric_report)
+is archived with that runner in archivio_codice/20261126_percorsi_superati/."""
 from copy import deepcopy
 import importlib.util
 from pathlib import Path
@@ -7,9 +10,6 @@ import unittest
 import os
 
 from tracking_evaluation import EvaluationPolicy, OriginalTrackingEvaluator, results_from_rows, evaluate_report
-from experiment_runner import ExperimentRunner, Variant
-from evaluate_experiments import evaluate_directory
-from test_experiment_runner import factory,frames
 
 
 SOURCE=Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parents[1]/'Whareformer-repo/src'))
@@ -63,26 +63,6 @@ class TrackingEvaluationTests(unittest.TestCase):
         evaluator=self.evaluator()
         self.assertAlmostEqual(evaluator.score(predictions())['idf1_percent'],100)
         self.assertAlmostEqual(evaluator.score(predictions(switch=True))['idf1_percent'],50)
-
-    @unittest.skipUnless(HAS_MOTMETRICS,'Real motmetrics evaluated in isolated HPC job')
-    def test_common_runner_to_actual_metric_report(self):
-        with tempfile.TemporaryDirectory() as folder:
-            data=frames(2)
-            for frame in data:
-                for detection in frame.detections:
-                    detection.detection_data.update(obj_name='board',bbox=[0,0,10,10],loc=[0.,0.,1.])
-            runner=ExperimentRunner(factory,'V',[Variant('base','W0')],folder)
-            report=runner.run(data)
-            evaluator=OriginalTrackingEvaluator(SOURCE,EvaluationPolicy(60,1,'diagnostic_prefix'))
-            scored=evaluate_report(report,{'base':runner.executions[0].rows},evaluator)
-            self.assertEqual(scored['variants'][0]['evaluation_status'],'scored')
-            self.assertEqual(scored['variants'][0]['tracking_metrics']['idf1_percent'],100)
-            runner.write(Path(folder)/'raw',report)
-            disk=evaluate_directory(Path(folder)/'raw',Path(folder)/'scored',SOURCE,EvaluationPolicy(60,1,'diagnostic_prefix'))
-            self.assertEqual(disk['variants'][0]['tracking_metrics']['idf1_percent'],100)
-            self.assertTrue((Path(folder)/'scored/base_pcl.csv').is_file())
-            tampered=deepcopy(runner.executions[0].rows);tampered[0]['evaluation_timestamp']=123.
-            self.assertEqual(evaluate_report(report,{'base':tampered},evaluator)['variants'][0]['evaluation_status'],'failed')
 
 
 if __name__=='__main__':unittest.main()

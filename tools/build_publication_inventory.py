@@ -14,5 +14,5 @@ for path in sorted(ROOT.rglob('*')):
     data = path.read_bytes()
     rows.append({'path': path.relative_to(ROOT).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
 with target.open('w', encoding='utf-8', newline='\n') as stream:
-    stream.write(json.dumps({'schema': 2, 'date': '2026-11-22', 'base_commit': 'baa24708d800b1c438e1fad401e011f6fac6743d', 'scope': 'Current geometry code, approved option-A map, concise memory, selected evidence. Colleague files preserved; no new raw data, weights, personal access or backups.', 'files': rows}, indent=2) + '\n')
+    stream.write(json.dumps({'schema': 2, 'date': '2026-11-28', 'base_commit': 'f239ecdb1bc33404cd74baa91e24ec5cf1a950bc', 'scope': 'End-to-end pipeline (pipeline/, configs/), current integration_prototype (superseded modules removed, kept in history), colleague b/w calibration preserved in contributi/, updated memory. No raw data, weights, HPC scripts, personal access or backups.', 'files': rows}, indent=2) + '\n')
 print(f'Inventory: {len(rows)} files')

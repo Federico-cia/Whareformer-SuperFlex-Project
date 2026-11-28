@@ -1,0 +1,52 @@
+"""Sezione «nuvole»: nuvole DA allineate alla scena (pixel_policy source) e campioni D2, blocco per blocco.
+
+Esegue pipeline/produzione_nuvole.py con i parametri di `produzione` nella configurazione: profondità DA (sezione
+«profondita», o archivio su Drive), maschere e intrinseci del task, alpha/beta (sezione «scala»). I blocchi
+prodotti sono l'ingresso delle sezioni «memoria» e «tracking» (ingressi.nuvole_blocchi). Per P01_01 i blocchi
+sono già pubblicati su Drive: chi vuole partire da lì spegne questa sezione e indica ingressi.nuvole_blocchi.
+"""
+import subprocess
+import sys
+
+from ..util import hash_modules, resolve, ROOT, section_dir, python_paths
+
+def RICHIEDE(cfg):
+    return () if cfg['produzione'].get('alpha_beta') else ('scala',)
+
+
+def config_part(cfg):
+    return dict(video=cfg['video'], produzione=cfg['produzione'])
+
+
+
+def code_hashes():
+    return hash_modules('nuvole.py', 'produzione_nuvole.py')
+
+
+def esegui(cfg, run_dir, out):
+    p = cfg['produzione']
+    ab = list(p.get('alpha_beta') or [])
+    if not ab and (section_dir(cfg, run_dir, 'scala') / 'alpha_beta').is_dir():
+        ab = [str(section_dir(cfg, run_dir, 'scala') / 'alpha_beta')]     # prodotti della sezione «scala»
+    from .scala import task_dir
+    task = task_dir(cfg, run_dir)
+    missing = [k for k, v in (('alpha_beta', ab),) if not v]
+    if missing or not (p.get('drive_base') or p.get('archivi_locali') or p.get('profondita_locale')):
+        raise SystemExit(f'STOP: la sezione «nuvole» richiede alpha/beta (sezione «scala» o produzione.alpha_beta) e le '
+                         f'mappe DA (produzione.profondita_locale, drive_base o archivi_locali); mancano: {missing}')
+    cmd = [sys.executable, '-u', str(ROOT / 'pipeline' / 'produzione_nuvole.py'), '--task-root', str(task),
+           '--alpha-beta-dir', *[str(resolve(a)) for a in ab], '--out', str(out / 'blocchi'),
+           '--workers', str(p.get('processi', 6)), '--pythonpath', *python_paths()]
+    if p.get('profondita_locale'):
+        cmd.append('--depth-local')
+    elif p.get('drive_base'):
+        cmd += ['--rclone', str(cfg['ingressi']['rclone']), '--drive-base', p['drive_base']]
+        if p.get('drive_dest'):
+            cmd += ['--drive-dest', p['drive_dest']]
+    else:
+        cmd += ['--tar-dir', str(resolve(p['archivi_locali']))]
+    if p.get('verifica_common'):
+        cmd.append('--verifica-common')
+    subprocess.run(cmd, check=True)
+    produced = sorted(str(q.relative_to(out)) for q in (out / 'blocchi').rglob('*') if q.is_file())
+    return produced

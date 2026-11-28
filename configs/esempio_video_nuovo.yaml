@@ -1,0 +1,41 @@
+# Pipeline completa da zero su un video EPIC-Kitchens con ricostruzione EPIC-Fields (esempio). Sostituire i <...>.
+# Dati: feature ufficiali di Whareformer del video (archivio pubblico degli autori: epic_osnom/observations/<video>/),
+# checkpoint e sorgente di Whareformer, archivio RGB ufficiale, annotazioni VISOR, mapping VISOR->RGB, EPIC-Fields
+# (fields.json, mesh della cucina), configurazione di Depth Anything (modello e revisione).
+run:
+  nome: <video>_completa
+video:
+  id: <P01_02>
+  orizzonte_valutazione: <ultimo frame del video>
+ingressi:
+  bundle: null                         # costruito dalle feature ufficiali
+  feature_ufficiali: <dati>/<video>/feature_whareformer
+  checkpoint: <dati>/whareformer/whareformer.pt
+  config_whareformer: <dati>/whareformer/effective_config.yaml
+  sorgente_whareformer: <dati>/whareformer/original_src
+sezioni:
+  profondita: on
+  scala: on
+  nuvole: on
+  whareformer: on
+  memoria: on
+  correzione: on
+  tracking: on
+  valutazione: on
+  figure: on
+produzione:
+  impostazioni: <dati>/<video>/settings.json   # video, task, frames (frames.json del bundle), fields, mapping, annotations, rgb_tar, config_profondita, python_da
+  mesh: <dati>/<video>/scene/mesh.ply
+  python_prepara: <interprete con opencv e Pillow>
+  python_scala: <interprete con pyrender, trimesh, opencv>
+  profondita_locale: on
+  verifica_common: off
+memoria:
+  uscita: banco_viste
+  accettazione: leggera
+tracking:
+  modalita: attiva
+  peso: auto
+  esegui_w0: false
+valutazione:
+  frame_inizio_test: <primo frame della parte di test>

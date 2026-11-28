@@ -1,0 +1,30 @@
+# Ambiente della pipeline (sezioni ingressi, whareformer, memoria, correzione, tracking, valutazione, figure, nuvole).
+# Versioni fissate: quelle dei test di integration_prototype (requirements-test.txt). Le versioni esatte dell'ambiente
+# della run finale sono registrate in ogni FATTO.json e in runs/ambiente_conda.yml: questo file va allineato a quelle
+# prima del merge su main.
+name: cv-memoria-geometrica
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - scipy=1.15.3
+  - pandas>=2
+  - scikit-learn
+  - pyyaml
+  - matplotlib
+  - pillow>=10
+  - tqdm
+  - python-lmdb
+  - pytorch>=2.1          # Whareformer degli autori, inferenza su CPU
+  - pip
+  - pip:
+      - trimesh==4.6.8
+      - motmetrics==1.4.0     # valutazione ufficiale IDF1/mPCL
+      - xmltodict==0.14.2
+      - omegaconf
+      - wandb                 # importato dal sorgente degli autori (WANDB_MODE=disabled)
+# Solo per le sezioni a monte, in ambienti separati come sull'HPC:
+#  - profondita: Depth Anything (transformers, torch con CUDA, opencv-python)
+#  - scala: pyrender con OSMesa (PYOPENGL_PLATFORM=osmesa), trimesh

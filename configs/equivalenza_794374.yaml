@@ -1,0 +1,19 @@
+# Collaudo: la pipeline deve riprodurre esattamente W0.jsonl ed export_pm.jsonl della run 794374 sui frame <= 5300
+# (stessi ingressi: bundle e nuvole v2), sia con il tracker+memoria in un unico ciclo (sezione «tracking»), sia
+# con il percorso modulare «whareformer» + «memoria». La run 794374 pubblicava la memoria fusa (uscita «memoria»).
+run:
+  nome: equivalenza_794374_5300
+video:
+  id: P01_01
+  frame_finale: 5300
+ingressi:
+  bundle: $HOME/cv_project/full_video_20261114_v1/bundle
+  nuvole_allineate: [$HOME/cv_project/superflex_aligned_p01_20261122_v1/aligned]
+sezioni:
+  tracking: on
+  tavole: on
+memoria:
+  uscita: memoria
+  accettazione: completa
+tracking:
+  thread_torch: 4

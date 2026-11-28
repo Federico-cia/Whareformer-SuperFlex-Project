@@ -1,0 +1,33 @@
+# P01_01 dagli intermedi pubblicati (nuvole DA complete su Drive): memoria definitiva, valutazione e figure.
+
+run:
+  nome: p01_01
+video:
+  id: P01_01
+  orizzonte_valutazione: 99135
+ingressi:
+  bundle: $HOME/cv_project/full_video_20261114_v1/bundle
+  nuvole_blocchi: gdrive:CV_Whareformer_SuperFlex/P01_01/pipeline_intermedi_20261128/nuvole_da_source
+  rclone: $HOME/bin/rclone
+sezioni:
+  ingressi: on
+  profondita: off      # intermedi già prodotti (mappe DA su Drive)
+  scala: off           # intermedi già prodotti (alpha/beta)
+  nuvole: off          # intermedi già prodotti (job nuvole_source)
+  whareformer: on
+  memoria: on
+  correzione: on       # calibrazione b/w di Federico: addestramento sui blocchi < 119, valutazione sul test (D22, D24)
+  tracking: on         # Whareformer con la correzione attiva: effetto su IDF1/mPCL
+  valutazione: on
+  figure: on
+  tavole: off          # richiede la memoria a punti completa (ore di calcolo sul video intero)
+memoria:
+  uscita: banco_viste
+  accettazione: leggera
+tracking:
+  modalita: attiva
+  peso: auto           # b e w dalla sezione «correzione»
+  esegui_w0: false     # W0 viene dalla sezione «whareformer»
+  thread_torch: 4
+valutazione:
+  frame_inizio_test: null   # primo frame del blocco di produzione 119 (D22): valore registrato nella run finale

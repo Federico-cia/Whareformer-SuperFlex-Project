@@ -7,7 +7,7 @@ dalle parti indipendenti dai risultati dell'audit. Implementato il nucleo della
 memoria a stati e il relativo percorso di replay/adattamento al coordinatore.
 Non è ancora una pipeline neurale completa o un criterio validato sui video.
 
-Contratti e istruzioni: [SCENE_MEMORY.md](../../integration_prototype/SCENE_MEMORY.md).
+Contratti e istruzioni: [SCENE_MEMORY.md](codice_superato_20261126/integration_prototype/SCENE_MEMORY.md).
 Decisioni scientifiche in [SUPERVISIONE_AMMISSIONE_20261121.md](SUPERVISIONE_AMMISSIONE_20261121.md).
 
 ## Lavoro eseguito

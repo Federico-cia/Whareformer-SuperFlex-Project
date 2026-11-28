@@ -1,0 +1,30 @@
+# Collaudo end-to-end da RGB su P01_01 (frame dei blocchi di produzione 3 e 120): task e profondità DA da zero (GPU),
+# alpha/beta, nuvole complete, poi Whareformer, memoria definitiva e valutazione. Il job confronta le sezioni a monte
+# con la produzione esistente (pipeline/collaudo_monte.py). Percorsi e frame_finale impostati dal job.
+run:
+  nome: collaudo_monte
+video:
+  id: P01_01
+  frame_finale: 0
+ingressi:
+  bundle: $HOME/cv_project/full_video_20261114_v1/bundle
+sezioni:
+  profondita: on
+  scala: on
+  nuvole: on
+  whareformer: on
+  memoria: on
+  valutazione: on
+  figure: on
+produzione:
+  impostazioni: null
+  mesh: $HOME/cv_project/audit_ammissione_20261121_v1/mesh.ply
+  python_prepara: $HOME/.conda/envs/cv-epic-geometry-cpu/bin/python
+  python_scala: $HOME/.conda/envs/cv-epic-geometry-cpu/bin/python
+  profondita_locale: on
+  verifica_common: off
+memoria:
+  uscita: banco_viste
+  accettazione: leggera
+tracking:
+  thread_torch: 4

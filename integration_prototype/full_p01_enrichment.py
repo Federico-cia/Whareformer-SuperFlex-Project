@@ -26,7 +26,7 @@ def acquire(task):
     import numpy as np
     import cv2
     from PIL import Image
-    from hpc_campaign import iter_annotations
+    from annotation_stream import iter_annotations
     project=task.parent; old=project/'campaign_20261115_v1'
     frames=read(old/'bundle/frames.json');fields=read(project/'data_compare200/P01_01/fields.json')
     mapping=read(project/'data_compare200/mappings.json')['P01_01']

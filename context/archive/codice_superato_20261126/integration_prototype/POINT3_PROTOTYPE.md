@@ -2,7 +2,7 @@
 
 ## Perimetro chiarito successivamente — 22 novembre 2026
 
-Questo documento riguarda il prototipo semplificato a singola forma. Marco richiede ora di predisporre il sistema multi-ipotesi discusso originariamente. Il funzionamento e gli export qui descritti non ne certificano l’implementazione. [Confronto e requisiti mancanti](../context/archive/CONFRONTO_MEMORIA_ORIGINARIA_20261122.md). Nessuna modifica algoritmica in questa revisione.
+Questo documento riguarda il prototipo semplificato a singola forma. Marco richiede ora di predisporre il sistema multi-ipotesi discusso originariamente. Il funzionamento e gli export qui descritti non ne certificano l’implementazione. [Confronto e requisiti mancanti](../../CONFRONTO_MEMORIA_ORIGINARIA_20261122.md). Nessuna modifica algoritmica in questa revisione.
 
 ## Politica corrente
 
