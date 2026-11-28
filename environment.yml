@@ -1,3 +1,5 @@
+# Ricetta di installazione CPU. Non ancora collaudata come singolo ambiente Conda;
+# scoring numerico e inferenza CPU verificati in due ambienti locali distinti, descritti nei risultati.
 # Ambiente della pipeline (sezioni ingressi, whareformer, memoria, correzione, tracking, valutazione, figure, nuvole).
 # Versioni fissate: quelle dei test di integration_prototype (requirements-test.txt). Le versioni esatte dell'ambiente
 # della run finale sono registrate in ogni FATTO.json e in runs/ambiente_conda.yml: questo file va allineato a quelle
@@ -10,16 +12,17 @@ dependencies:
   - python=3.11
   - numpy=1.26.4
   - scipy=1.15.3
-  - pandas>=2
+  - pandas=2.3.3
   - scikit-learn
-  - pyyaml
-  - matplotlib
-  - pillow>=10
+  - pyyaml=6.0.3
+  - matplotlib=3.10.8
+  - pillow=12.0.0
   - tqdm
   - python-lmdb
-  - pytorch>=2.1          # Whareformer degli autori, inferenza su CPU
+
   - pip
   - pip:
+      - torch==2.11.0        # versione usata nella regressione reale CPU; non addestra la rete
       - trimesh==4.6.8
       - motmetrics==1.4.0     # valutazione ufficiale IDF1/mPCL
       - xmltodict==0.14.2

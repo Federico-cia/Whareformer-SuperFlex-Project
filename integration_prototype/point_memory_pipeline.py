@@ -80,9 +80,9 @@ class PointMemoryLogitAdapter:
                 evidence[key, tid] = entry['version']
         valid = np.isfinite(distances)
         corrected = original.copy()
-        if self.fusion.weight and valid.any():
+        if (self.fusion.weight or self.fusion.bias) and valid.any():
             existing = corrected[:, 1:]
-            values = existing[valid].astype(np.float64) + self.fusion.weight * (self.fusion.neutral_distance - distances[valid])
+            values = existing[valid].astype(np.float64) + self.fusion.bias + self.fusion.weight * (self.fusion.neutral_distance - distances[valid])
             if not np.isfinite(values).all():
                 raise ValueError('Nonfinite corrected logits')
             existing[valid] = values
@@ -136,7 +136,7 @@ class PointMemoryPipeline:
             raise ValueError('Use a fresh tracker')
         matcher = GeometryMatcher(baseline, video, matcher_config)
         matcher.geometry = PointMemoryLogitAdapter(video, FusionConfig(matcher_config.weight,
-                                                                       matcher_config.neutral_distance))
+                                                                       matcher_config.neutral_distance, matcher_config.bias))
         tracker.matcher = matcher
         self.matcher, self.video = matcher, video
         self.coordinator = FrameCoordinator(tracker, PointMemoryUpdater(memory_config))

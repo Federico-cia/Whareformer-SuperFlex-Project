@@ -21,6 +21,15 @@ def code_hashes():
     return hash_modules('profondita.py', 'produzione_task.py')
 
 
+def input_signature(cfg, run_dir):
+    from ..provenance import files
+    from ..produzione_task import settings
+    path = resolve(cfg['produzione']['impostazioni'])
+    raw = json.loads(path.read_text())
+    s = settings(path, None if 'frames' in raw else bundle_dir(cfg, run_dir) / 'frames.json')
+    return files([path] + [s[k] for k in ('task', 'frames', 'fields', 'mapping', 'annotations', 'rgb_tar', 'config_profondita')])
+
+
 def esegui(cfg, run_dir, out):
     p = cfg['produzione']
     if not p.get('impostazioni'):

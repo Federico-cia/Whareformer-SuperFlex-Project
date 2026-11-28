@@ -9,6 +9,7 @@
 Interfaccia comune: advance(frame), rows (chiave -> riga), points(chiave), feature(chiave), hashes.
 """
 import io
+import hashlib
 import json
 import shutil
 import subprocess
@@ -19,6 +20,17 @@ from pathlib import Path
 import numpy as np
 
 from .util import resolve, hash_file, use_prototype
+from .provenance import block_source
+
+
+class HashReader:
+    def __init__(self, stream):
+        self.stream, self.digest, self.size = stream, hashlib.md5(), 0
+
+    def read(self, n=-1):
+        b = self.stream.read(n)
+        self.digest.update(b); self.size += len(b)
+        return b
 
 
 def feature_from_sample(sample):
@@ -36,7 +48,8 @@ class FolderClouds:
             obs = folder / 'per_observation.jsonl'
             if not obs.exists():
                 raise SystemExit(f'STOP: {obs} non trovato')
-            self.hashes[str(folder)] = hash_file(obs)
+            self.hashes[str(folder)] = {n: hash_file(folder / n) for n in
+                ('per_observation.jsonl', 'world_clouds_aligned_fullres.npz')}
             for line in obs.read_text().splitlines():
                 r = json.loads(line)
                 if r.get('status') == 'ok' and r['key'] not in self.rows:
@@ -58,20 +71,23 @@ class FolderClouds:
 
 
     def close(self):
-        pass
+        for z in self._open.values():
+            z.close()
+        self._open.clear()
 
 
 class EmptyClouds(FolderClouds):
     """Nessuna nuvola: Whareformer da solo (sezione whareformer)."""
     def __init__(self):
-        self.rows, self.hashes = {}, {}
+        self.rows, self.hashes, self._open = {}, {}, {}
 
 
 class BlockStream:
     def __init__(self, source, rclone=None, first_block=0):
         self.source, self.rclone = str(source), rclone
         self.remote = ':' in self.source and not Path(self.source).exists()
-        self.blocks = self._list()
+        self.expected = block_source(self.source, self.rclone)
+        self.blocks = sorted(self.expected)
         self.next, self.loaded, self.rows, self.hashes = 0, {}, {}, {}
         self.blocks = [b for b in self.blocks if int(b) >= first_block]
         self.max_frame = -1
@@ -99,19 +115,34 @@ class BlockStream:
                 stream = proc.stdout
             else:
                 proc, stream = None, open(Path(self.source) / f'{B}.tar', 'rb')
-            with tarfile.open(fileobj=stream, mode='r|') as tar:
+            reader = HashReader(stream)
+            with tarfile.open(fileobj=reader, mode='r|') as tar:
                 tar.extractall(self.tmp, filter='data') if hasattr(tarfile, 'data_filter') else tar.extractall(self.tmp)
+            while reader.read(1 << 20):
+                pass
             stream.close()
             if proc is not None and proc.wait() != 0:
                 raise SystemExit(f'STOP: blocco {B} non scaricato da {self.source}')
+            expected = self.expected[B]
+            if self.remote and (reader.digest.hexdigest() != expected['md5'] or reader.size != expected['size']):
+                raise SystemExit(f'STOP: archivio {B} diverso dall’impronta iniziale')
+            if not self.remote and hash_file(Path(self.source) / f'{B}.tar') != expected['sha256']:
+                raise SystemExit(f'STOP: archivio locale {B} cambiato')
+        if not self.remote and local.is_dir():
+            from .provenance import files
+            if files([local])[str(local.resolve())] != self.expected[B]:
+                raise SystemExit(f'STOP: contenuto del blocco {B} cambiato')
         rows = [json.loads(l) for l in (folder / 'per_observation.jsonl').read_text().splitlines()]
         ok = {r['key']: r for r in rows if r.get('status') == 'ok'}
         frames = [r['frame'] for r in rows if 'frame' in r]
-        self.loaded[B] = dict(folder=folder, keys=set(ok), max_frame=max(frames) if frames else -1,
+        if not frames:
+            raise SystemExit(f'STOP: blocco {B} privo di frame, impossibile determinarne la copertura')
+        self.loaded[B] = dict(folder=folder, keys=set(ok), max_frame=max(frames), min_frame=min(frames),
                               clouds=np.load(folder / 'world_clouds_aligned_fullres.npz', allow_pickle=False),
                               samples=np.load(folder / 'campioni.npz', allow_pickle=False), temporary=folder != local)
         self.rows.update(ok)
-        self.hashes[B] = hash_file(folder / 'per_observation.jsonl')
+        self.hashes[B] = {n: hash_file(folder / n) for n in
+            ('per_observation.jsonl', 'world_clouds_aligned_fullres.npz', 'campioni.npz')}
         self.max_frame = max(self.max_frame, self.loaded[B]['max_frame'])
 
     def advance(self, frame):
@@ -122,10 +153,14 @@ class BlockStream:
             e = self.loaded.pop(B)
             for k in e['keys']:
                 self.rows.pop(k, None)
+            e['clouds'].close(); e['samples'].close()
             if e['temporary']:
                 shutil.rmtree(e['folder'], ignore_errors=True)
 
     def close(self):
+        for e in self.loaded.values():
+            e['clouds'].close(); e['samples'].close()
+        self.loaded.clear(); self.rows.clear()
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _entry(self, key):

@@ -57,3 +57,6 @@ Obiettivi concordati con Marco il 27 novembre, in ordine (le attività puntuali 
 4. **In parallelo:** allineamento con Federico (export, punto 2, contenuti del report) e pubblicazione finale su GitHub con autorizzazione di Marco.
 
 Vincoli operativi: HPC solo tramite batch avviati da Marco, al massimo due job in esecuzione; nessuna cancellazione senza copia verificata. Testo precedente di questa sezione.
+
+
+- **Candidata pipeline-finale — revisione locale del 28 novembre:** rilievi R1–R7 corretti e verificati: separazione dei target sviluppo/test, metriche tracking del test con storia conservata, riuso transitivo con input verificati, comandi pubblici e casi limite. Pipeline 26/26 e integrazione 106/106 senza skip; regressione delle metriche W0 completa esatta. [Interventi e limiti](../../docs/REVISIONE_CORREZIONI_20261128.md), [protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md), [D25](REGISTRO_DECISIONI.md#d25--correzione-del-protocollo-e-dellintegrità-dopo-la-revisione-28-novembre-2026). Confezionamento locale verificato nella ricevuta `strumenti_git/ramo_pipeline/VERIFICA_CORREZIONI.json`, copia precedente conservata. **Nessun push o accesso HPC**; risultati finali del test e collaudi a monte ancora da acquisire (T27).

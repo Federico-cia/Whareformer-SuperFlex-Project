@@ -25,6 +25,11 @@ def code_hashes():
     return hash_modules('figure.py')
 
 
+def input_signature(cfg, run_dir):
+    from ..provenance import files
+    return files([resolve(p)/'valutazione/valutazione.json' for p in cfg['figure']['confronta'].values()])
+
+
 def label_of(rep):
     m = rep.get('memoria') or {}
     names = dict(banco_viste='banco di viste', memoria='memoria fusa', ultima_vista='ultima vista',
@@ -41,7 +46,12 @@ def esegui(cfg, run_dir, out):
     reps[label_of(own)] = own
     for lab, path in (cfg['figure'].get('confronta') or {}).items():
         reps[lab] = json.loads((resolve(path) / 'valutazione' / 'valutazione.json').read_text())
-    part = 'evidenza_identita_test' if all('evidenza_identita_test' in r for r in reps.values()) else 'evidenza_identita'
+    part = 'evidenza_identita_test' if cfg['valutazione']['frame_inizio_test'] is not None else 'evidenza_identita'
+    if any(part not in r for r in reps.values()):
+        raise SystemExit('STOP: manca la valutazione del test in una delle run da confrontare')
+    signatures = [r[part].get('campione_sha256') for r in reps.values()]
+    if len(reps) > 1 and (None in signatures or len(set(signatures)) != 1):
+        raise SystemExit('STOP: confronti non appaiati; rivalutare sulle stesse detection e candidate')
     part_label = 'parte di test' if part.endswith('test') else 'tutto il tratto valutato'
     data = {lab: dict(reid=r[part]['ri_identificazione'], tutte=r[part]['tutte'],
                       assenza=r[part]['per_assenza_oggetto'], oggetti=r[part]['per_oggetto']) for lab, r in reps.items()}
@@ -49,10 +59,12 @@ def esegui(cfg, run_dir, out):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     for ax, key, title in ((axes[0], 'reid', 'Ri-identificazione\n(oggetto non visto da > 2 s)'), (axes[1], 'tutte', 'Tutte le detection')):
         labs = list(data)
-        vals = [100 * (data[l][key]['top1'] or 0) for l in labs]
-        lo = [100 * data[l][key]['top1_ic95'][0] for l in labs]; hi = [100 * data[l][key]['top1_ic95'][1] for l in labs]
+        pct = lambda x: np.nan if x is None else 100 * x
+        vals = [pct(data[l][key]['top1']) for l in labs]
+        lo = [pct(data[l][key]['top1_ic95'][0]) for l in labs]; hi = [pct(data[l][key]['top1_ic95'][1]) for l in labs]
         err = np.array([[v - a for v, a in zip(vals, lo)], [b - v for v, b in zip(vals, hi)]]).clip(0)
-        ax.bar(range(len(labs)), vals, yerr=err, color=COLORS[:len(labs)], capsize=4)
+        ax.bar(range(len(labs)), vals, yerr=err if np.isfinite(err).any() else None,
+               color=COLORS[:len(labs)], capsize=4)
         ch = data[labs[0]][key].get('caso')
         if ch:
             ax.axhline(100 * ch, color='k', ls='--', lw=1, label=f'caso {100 * ch:.1f}%'); ax.legend(fontsize=8)

@@ -23,6 +23,27 @@ def code_hashes():
     return hash_modules('nuvole.py', 'produzione_nuvole.py')
 
 
+def input_signature(cfg, run_dir):
+    from ..provenance import files
+    from .scala import task_dir
+    p = cfg['produzione']
+    paths = [task_dir(cfg, run_dir)] + [resolve(a) for a in (p.get('alpha_beta') or [])]
+    if p.get('archivi_locali'):
+        paths.append(resolve(p['archivi_locali']))
+    # Profondità locale nel task; su Drive, attestare hash e dimensioni degli archivi raw.
+    result = dict(locali=files(paths))
+    if p.get('drive_base') and not p.get('profondita_locale'):
+        import json
+        rc = cfg['ingressi']['rclone']
+        exe = str(resolve(rc)) if any(c in str(rc) for c in '/$~') else rc
+        rows = json.loads(subprocess.run([exe, 'lsjson', f"{p['drive_base']}/02_profondita/da", '--files-only', '--hash', '--include', '*.tar'],
+                                       capture_output=True,text=True,check=True).stdout)
+        result['drive'] = {r['Name']: dict(size=r['Size'], md5=r.get('Hashes',{}).get('MD5')) for r in rows}
+        if any(not r['md5'] for r in result['drive'].values()):
+            raise SystemExit('STOP: hash mancanti negli archivi di profondità')
+    return result
+
+
 def esegui(cfg, run_dir, out):
     p = cfg['produzione']
     ab = list(p.get('alpha_beta') or [])

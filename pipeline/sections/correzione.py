@@ -8,6 +8,7 @@ addestramento, L-BFGS-B, w ≥ 0). Esempi costruiti dall'export della memoria de
     dove la distanza esiste);
   - risposta giusta = la track abbinata al nome dell'oggetto (abbinamento IDF1 su W0, come nella valutazione) se è
     fra le candidate, altrimenti «Nuova track».
+Matching dei target separato: solo sviluppo per il fit, solo test per la valutazione oracle.
 Addestramento sui frame precedenti a correzione.frame_fine_addestramento (default: valutazione.frame_inizio_test,
 D22); valutazione sui frame successivi (test): cross-entropy e accuratezza oracle per base, solo b, b + w, decisioni
 cambiate. Effetto sul tracking (IDF1/mPCL): sezione «tracking» in modalità attiva con tracking.peso = auto.
@@ -45,10 +46,14 @@ def estimator():
     return mod
 
 
-def build_rows(export_path, match):
+def build_rows(export_path, match, frame_min=None, frame_max=None):
     rows = []
     for line in open(export_path, encoding='utf-8'):
         f = json.loads(line)
+        if frame_min is not None and f['frame_index'] < frame_min:
+            continue
+        if frame_max is not None and f['frame_index'] >= frame_max:
+            continue
         tids = [str(t) for t in f['track_ids']]
         if not tids or f['original_logits'] is None:
             continue
@@ -99,11 +104,17 @@ def esegui(cfg, run_dir, out):
     split = c['frame_fine_addestramento'] or cfg['valutazione']['frame_inizio_test']
     if split is None:
         raise SystemExit('STOP: servono correzione.frame_fine_addestramento o valutazione.frame_inizio_test (D22)')
+    test_start = cfg['valutazione']['frame_inizio_test']
+    if test_start is None or split > test_start:
+        raise SystemExit('STOP: serve un inizio test non precedente alla fine dell’addestramento')
     F = estimator()
-    match = idf1_match(section_dir(cfg, run_dir, 'whareformer') / 'W0.jsonl')
-    rows = build_rows(section_dir(cfg, run_dir, 'memoria') / 'export_pm.jsonl', match)
-    train = [r for r in rows if r['frame_index'] < split]
-    test = [r for r in rows if r['frame_index'] >= split]
+    reference = section_dir(cfg, run_dir, 'whareformer') / 'W0.jsonl'
+    export = section_dir(cfg, run_dir, 'memoria') / 'export_pm.jsonl'
+    # Il matching che genera i target del fit non legge alcuna annotazione del test.
+    train_match = idf1_match(reference, frame_max=split)
+    test_match = idf1_match(reference, frame_min=test_start)
+    train = build_rows(export, train_match, frame_max=split)
+    test = build_rows(export, test_match, frame_min=test_start)
     for name, part in (('esempi_addestramento.jsonl', train), ('esempi_test.jsonl', test)):
         (out / name).write_text(''.join(json.dumps(r) + '\n' for r in part))
     if not train:
@@ -112,7 +123,8 @@ def esegui(cfg, run_dir, out):
     bb, _, _, _ = F.fit(train, reg=c['regolarizzazione'], bias_only=True)
     params = dict(base=(0.0, 0.0), solo_b=(bb, 0.0), b_e_w=(b, w))
     report = dict(stimatore='reconstructed_fit_bw.py di Federico (ricostruito, non originale), funzioni fit/ce invariate',
-                  etichette='D24: track abbinata al nome se candidata, altrimenti Nuova track',
+                  etichette='D24 rivista: matching separato su sviluppo e test; test usato solo per valutare',
+                  abbinamento_sviluppo=train_match, abbinamento_test=test_match, frame_inizio_test=test_start,
                   frame_fine_addestramento=split, b=b, w=w, b_solo=bb, mediana_distanze=scale,
                   d0=b / w if w > 0 else None, ottimizzazione=dict(successo=bool(res.success), messaggio=str(res.message)),
                   addestramento=evaluate(F, train, params), test=evaluate(F, test, params))

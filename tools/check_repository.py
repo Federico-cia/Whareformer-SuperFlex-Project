@@ -49,6 +49,8 @@ def check():
     sources = list((ROOT / "integration_prototype").glob("*.py"))
     sources += list((ROOT / "SuperFlex/src/shape_tools").glob("*.py"))
     sources += list((ROOT / "tools").glob("*.py"))
+    sources += list((ROOT / 'pipeline').rglob('*.py'))
+    sources += list((ROOT / 'contributi').glob('*/reconstructed_fit_bw.py'))
     for path in sources:
         try:
             ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))

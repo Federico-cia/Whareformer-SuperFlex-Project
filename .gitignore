@@ -44,3 +44,5 @@ checkpoints/
 *.ply
 *.log
 *.partial
+
+/runs/

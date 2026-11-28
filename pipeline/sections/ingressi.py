@@ -21,6 +21,11 @@ def code_hashes():
     return hash_modules('ingressi.py', 'clouds.py', 'prepara_bundle.py')
 
 
+def input_signature(cfg, run_dir):
+    from ..provenance import ingressi_signature
+    return ingressi_signature(cfg, run_dir)
+
+
 def esegui(cfg, run_dir, out):
     i, produced = cfg['ingressi'], []
     if not i.get('bundle'):
@@ -45,7 +50,6 @@ def esegui(cfg, run_dir, out):
     inv_clouds, with_cloud = {}, []
     if i.get('nuvole_blocchi') or i.get('nuvole_allineate'):
         clouds = open_clouds(cfg)
-        clouds.close()
         if hasattr(clouds, 'blocks'):
             inv_clouds = dict(blocchi=clouds.blocks, sorgente=str(clouds.source))
         else:
@@ -54,6 +58,7 @@ def esegui(cfg, run_dir, out):
             wrong = [k for k in with_cloud if clouds.rows[k].get('identity', keys[k]) != keys[k]]
             if wrong:
                 raise SystemExit(f'STOP: identità diverse fra annotazioni e nuvole: {wrong[:5]}')
+        clouds.close()
     inv = dict(video=plan['video'], fps=plan.get('fps'), bundle={n: hash_file(bundle / n) for n in BUNDLE_FILES},
                nuvole=inv_clouds or 'prodotte dalla sezione «nuvole» di questa run', frame_annotati=len(used),
                ultimo_frame=used[-1]['frame_index'] if used else None, osservazioni=len(keys),

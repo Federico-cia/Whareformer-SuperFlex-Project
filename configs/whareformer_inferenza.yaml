@@ -1,0 +1,26 @@
+# Parametri di inferenza della baseline P01_01; il runner imposta il checkpoint e il dispositivo CPU.
+tracking:
+  split: train
+  force_rewrite: true
+  gpu_accelerate: false
+  pca_dim: 256
+  matcher_type: whareformer
+  matcher_params:
+    app_representation: denstream
+    app_aggregation: clusters
+    loc_representation: one_second_window
+    loc_aggregation: nearest_neighbour
+    denstream_params:
+      max_radius: 0.25
+      mu: 10.0
+      decay_rate: 1e-3
+    model_path: whareformer.pt
+model:
+  name: whareformer
+  architecture:
+    app_dim: 256
+    hidden_dim: 64
+    depth: 1
+    num_heads: 32
+    emb_dropout: 0.1
+    enc_dropout: 0.1

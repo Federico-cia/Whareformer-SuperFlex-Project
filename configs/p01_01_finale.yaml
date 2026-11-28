@@ -6,9 +6,9 @@ video:
   id: P01_01
   orizzonte_valutazione: 99135
 ingressi:
-  bundle: $HOME/cv_project/full_video_20261114_v1/bundle
-  nuvole_blocchi: gdrive:CV_Whareformer_SuperFlex/P01_01/pipeline_intermedi_20261128/nuvole_da_source
-  rclone: $HOME/bin/rclone
+  bundle: data/P01_01/bundle
+  nuvole_blocchi: data/P01_01/nuvole_da_source
+  rclone: rclone
 sezioni:
   ingressi: on
   profondita: off      # intermedi già prodotti (mappe DA su Drive)
@@ -30,4 +30,4 @@ tracking:
   esegui_w0: false     # W0 viene dalla sezione «whareformer»
   thread_torch: 4
 valutazione:
-  frame_inizio_test: null   # impostato dal job: primo frame del blocco 119 (D22)
+  blocco_inizio_test: 119   # automatico dai metadati; frame_inizio_test esplicito resta possibile

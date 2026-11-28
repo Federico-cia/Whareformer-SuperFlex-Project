@@ -15,12 +15,15 @@ from shape_tools.memory import ShapeMemory, MemoryConfig
 class FusionConfig:
     weight: float = 0.0
     neutral_distance: float = 0.0
+    bias: float = 0.0
 
     def __post_init__(self):
         if not np.isfinite(self.weight) or self.weight < 0:
             raise ValueError('Weight must be finite and nonnegative')
         if not np.isfinite(self.neutral_distance) or self.neutral_distance < 0:
             raise ValueError('Neutral distance must be finite and nonnegative')
+        if not np.isfinite(self.bias):
+            raise ValueError('Bias must be finite')
 
 
 class ShapeLogitAdapter:
@@ -56,11 +59,11 @@ class ShapeLogitAdapter:
                 scores['distances'][mask] = reconstructed['distances'][mask]
                 scores['valid'][mask] = True
                 scores['evidence'].update(reconstructed['evidence'])
-            if self.fusion.weight:
+            if self.fusion.weight or self.fusion.bias:
                 mask = scores['valid']
                 existing = corrected[:, 1:]
                 values = (existing[mask].astype(np.float64)
-                          + self.fusion.weight * (self.fusion.neutral_distance - scores['distances'][mask]))
+                          + self.fusion.bias + self.fusion.weight * (self.fusion.neutral_distance - scores['distances'][mask]))
                 if not np.isfinite(values).all():
                     raise ValueError('Nonfinite corrected logits')
                 existing[mask] = values

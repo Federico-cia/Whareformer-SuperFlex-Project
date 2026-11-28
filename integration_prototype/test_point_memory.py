@@ -6,6 +6,7 @@ The FrameCoordinator integration test needs shape_tools on PYTHONPATH
 from dataclasses import replace
 import importlib.util
 import math
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -17,7 +18,7 @@ from scipy.spatial.transform import Rotation
 from point_memory import (PointMemoryConfig, PointObservation, PointShapeMemory, PointStream,
                           PointMemoryUpdater, icp, kabsch, median_spacing, overlap, voxelize)
 
-DENSTREAM = (Path(__file__).resolve().parent.parent / 'Whareformer-repo' / 'src' / 'tracking'
+DENSTREAM = (Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parent.parent / 'Whareformer-repo' / 'src')) / 'tracking'
              / 'tracker' / 'memory' / 'denstream.py')
 
 

@@ -24,6 +24,7 @@ class GeometryConfig:
     reduction: str = 'minimum'
     weight: float = 0.0
     neutral_distance: float = 0.0
+    bias: float = 0.0
 
     def __post_init__(self):
         if self.mode not in ('disabled', 'diagnostic', 'active'):
@@ -31,8 +32,8 @@ class GeometryConfig:
         if self.representation not in REPRESENTATIONS:
             raise ValueError('Unknown geometry representation')
         MemoryConfig(self.representation, self.capacity, self.metric, self.reduction)
-        FusionConfig(self.weight, self.neutral_distance)
-        if self.mode != 'active' and self.weight != 0:
+        FusionConfig(self.weight, self.neutral_distance, self.bias)
+        if self.mode != 'active' and (self.weight != 0 or self.bias != 0):
             raise ValueError('Nonzero weight requires active mode')
 
     def to_dict(self):
@@ -52,7 +53,7 @@ class GeometryMatcher:
         self.baseline, self.video, self.config = baseline, video, config
         self.geometry = ShapeLogitAdapter(
             video, MemoryConfig(config.representation, config.capacity, config.metric, config.reduction),
-            FusionConfig(config.weight, config.neutral_distance))
+            FusionConfig(config.weight, config.neutral_distance, config.bias))
         self._context = None
         self._pending = False
         self.last_score = None
@@ -94,7 +95,7 @@ class GeometryMatcher:
             def hook(module, inputs, output):
                 score(output.detach().cpu().numpy())
                 # Preserve the original tensor object, dtype/device and arithmetic.
-                if self.config.mode == 'diagnostic' or self.config.weight == 0:
+                if self.config.mode == 'diagnostic' or (self.config.weight == 0 and self.config.bias == 0):
                     return output
                 return output.new_tensor(self.last_score['logits'])
 

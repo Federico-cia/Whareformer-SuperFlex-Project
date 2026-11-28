@@ -41,13 +41,18 @@ def auc(pos, neg):
     return float(1 - (r_pos - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
-def idf1_match(reference):
+def idf1_match(reference, frame_min=None, frame_max=None):
     """name -> predicted track id, one-to-one, maximising shared detections (scipy assignment)."""
     import collections
     from scipy.optimize import linear_sum_assignment
     c = collections.Counter()
     for line in open(reference, encoding='utf-8'):
-        for o in json.loads(line)['evaluation_observations']:
+        row = json.loads(line)
+        if frame_min is not None and row['frame_index'] < frame_min:
+            continue
+        if frame_max is not None and row['frame_index'] >= frame_max:
+            continue
+        for o in row['evaluation_observations']:
             c[(o['obj_name'], str(o['track_id']))] += 1
     names = sorted({n for n, _ in c}); tracks = sorted({t for _, t in c})
     m = np.zeros((len(names), len(tracks)))

@@ -1,8 +1,8 @@
 # Pipeline: memoria geometrica per Whareformer su EPIC-Kitchens
 
 La pipeline è **modulare**: eseguita per intero va dai dati EPIC al risultato; ogni sezione si può anche eseguire
-da sola, a patto di avere i suoi ingressi, e i **risultati intermedi di P01_01 sono pubblicati** perché chi la
-valuta possa partire da qualunque punto.
+da sola, a patto di avere i suoi ingressi, e prevede intermedi di P01_01 per partire da sezioni successive. Per acquisizione e disponibilità effettiva vedere
+[istruzioni dei dati](DATI_E_RIPRODUZIONE.md); gli output finali restano da acquisire.
 
 ```
 python -m pipeline --config configs/p01_01.yaml                      # dagli intermedi pubblicati
@@ -58,7 +58,7 @@ report), poi `configs/esempio_video_nuovo.yaml`.
   percorso modulare `whareformer` + `memoria` identico alla sezione `tracking` (memoria fusa); banco con
   accettazione leggera identico al banco con memoria a punti completa; nuvole lette a blocchi (Drive/tar) identiche
   alle cartelle.
-- Valutazione identica all'analisi del job 795639 sull'export 794374.
+- Collaudo storico: valutazione identica all'analisi del job 795639 sull'export 794374 prima della correzione di pareggi/bootstrap.
 - `configs/equivalenza_794374.yaml` (HPC, frame ≤ 5300): confronto con la run 794374.
 - `python -m unittest discover -s pipeline/tests -t .`
 
@@ -68,3 +68,14 @@ C16: le nuvole DA della produzione P01_01 originale usano i pixel comuni a MoGE;
 Lo stimatore di b, w è la ricostruzione verificata di Federico, non il codice originale (lui lo dichiara). In modalità
 diagnostica IDF1/mPCL coincidono con W0: la memoria si valuta come evidenza d'identità; l'effetto sul tracking si
 misura con la correzione attiva. Divisione addestramento/test dentro P01_01 (D22), non su video diversi.
+
+## Revisione del protocollo e del riuso (28 novembre)
+
+[Protocollo completo](PROTOCOLLO_VALUTAZIONE.md): target del fit solo sullo sviluppo; IDF1 e mPCL anche sul test,
+con storia pre-test conservata e confronti mPCL interamente nel test. La configurazione P01_01 determina il confine
+dai metadati del blocco 119. Pareggi con credito frazionario, IC solo con supporto sufficiente. Le ricevute schema 2
+verificano codice, ambiente, input esterni e dipendenze ricorsive; le precedenti devono essere rigenerate.
+
+La correzione usa direttamente b − w*d, compreso w=0. Per l'ablation causale solo bias:
+`--imposta tracking.calibrazione=solo_b --imposta run.nome=p01_01_solo_bias`.
+I risultati storici restano invariati e non sono automaticamente risultati del protocollo corretto.

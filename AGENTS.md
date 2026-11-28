@@ -4,4 +4,4 @@ Leggere README, context/memory/README.md e i documenti correnti indicati. Le rev
 
 Preservare contributi del collega e storia Git; escludere dati completi, pesi, credenziali, accessi personali, backup e cache. Prima di pubblicare eseguire python tools/check_repository.py, node tools/check_map.cjs e i test pertinenti. Usare WHAREFORMER_SRC per il sorgente originale esterno.
 
-Percorso corrente: opzione A, criterio C e verificatore appreso distinto dall'assegnazione agli stati. La mappa 39/53 e i commenti sono confermati; ulteriori modifiche editoriali prima proposte e poi approvate. Successo software non prova staticità, validità fisica o beneficio tracking. Non rilanciare job dalle note storiche; gli stati HPC sono datati.
+Percorso corrente: banco di viste D23 senza oblio; memoria a punti per ammissione e ricostruzioni. L’opzione A è archiviata. La mappa 39/53 e i commenti sono confermati; ulteriori modifiche editoriali prima proposte e poi approvate. Successo software non prova staticità, validità fisica o beneficio tracking. Non rilanciare job dalle note storiche; gli stati HPC sono datati.

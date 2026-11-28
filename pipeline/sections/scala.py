@@ -12,7 +12,14 @@ from pathlib import Path
 
 from ..util import hash_modules, resolve, ROOT, bundle_dir, section_dir
 
-RICHIEDE = ('ingressi',)
+def RICHIEDE(cfg):
+    return ('ingressi',) + (() if cfg['produzione']['task'] else ('profondita',))
+
+
+def input_signature(cfg, run_dir):
+    from ..provenance import files
+    p = cfg['produzione']
+    return files([task_dir(cfg, run_dir), resolve(p['mesh'])])
 
 
 def config_part(cfg):

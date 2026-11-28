@@ -19,7 +19,8 @@ RICHIEDE = ('ingressi',)
 
 def config_part(cfg):
     t = cfg['tracking']
-    return dict(video=cfg['video'], bundle=cfg['ingressi']['bundle'], seme=t['seme'], verifica_w0=t['verifica_w0'])
+    return dict(video=cfg['video'], bundle=cfg['ingressi']['bundle'], seme=t['seme'],
+                thread_torch=t['thread_torch'], verifica_w0=t['verifica_w0'])
 
 
 def code_hashes():

@@ -1,0 +1,31 @@
+{
+ "frames": 964,
+ "observations": 1518,
+ "frame_finale": 3600,
+ "baseline_semanticamente_identica": true,
+ "PM_semanticamente_identica_W0": true,
+ "export_modulare_live_byte_identici": true,
+ "export_sha256": "476ba7833fd0a9c7f0f4b5f2206418fd46d21e1c487c4b3c59173abd877b7bcb",
+ "memoria": {
+  "frames": 964,
+  "seconds": 203.3,
+  "memory_statuses": {
+   "missing": 477,
+   "accepted": 1041
+  },
+  "tracks_with_memory": 8,
+  "tracks_gate_open": 8,
+  "tracks_with_published_descriptor": 8,
+  "viste_nel_banco": {
+   "totale": 40,
+   "massimo": 9
+  },
+  "memoria": {
+   "variante": "riferimento",
+   "uscita": "banco_viste",
+   "accettazione": "leggera",
+   "parametri": {}
+  }
+ },
+ "nota": "Sviluppo: tutte le detection, geometria fridge esclusa. File W0 Windows/Linux confrontati semanticamente per LF/CRLF."
+}

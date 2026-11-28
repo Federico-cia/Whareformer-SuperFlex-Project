@@ -69,10 +69,11 @@ class Configurazione(unittest.TestCase):
 
 class RegoleSezioni(unittest.TestCase):
     def make(self, d, cfg, product='x.txt', text='a'):
-        mod = SimpleNamespace(config_part=lambda c: dict(memoria=c['memoria']))
+        mod = SimpleNamespace(config_part=lambda c: dict(memoria=c['memoria']), code_hashes=lambda: {}, RICHIEDE=())
         (d / 'tracking').mkdir(parents=True)
         (d / 'tracking' / product).write_text(text)
-        rec = dict(configurazione_sha256=C.digest(mod.config_part(cfg)),
+        rec = dict(schema=2, codice=R.code_signature(mod), versioni=R.versions(),
+                   configurazione_sha256=C.digest(mod.config_part(cfg)),
                    prodotti={product: R.hash_file(d / 'tracking' / product)})
         (d / 'tracking' / 'FATTO.json').write_text(json.dumps(rec))
         return mod

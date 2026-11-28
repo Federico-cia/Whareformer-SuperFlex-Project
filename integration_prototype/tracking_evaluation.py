@@ -117,7 +117,7 @@ class OriginalTrackingEvaluator:
         exec(compile(ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[])),'verified_original_evaluator','exec'),scope)
         return scope
 
-    def pcl(self, results):
+    def pcl(self, results, first_frame=None):
         results=validate_results(results);p=self.policy
         last=max(int(f.split('_')[1]) for f in results)
         if last>p.final_frame:raise ValueError('Predictions exceed evaluation horizon')
@@ -125,20 +125,34 @@ class OriginalTrackingEvaluator:
             raise ValueError('Prefix horizon must stop at the last processed frame')
         h=self.helpers
         obj_sets,ids,locs,track_locs,lifespans=h['get_tracking_data'](results)
+        if first_frame is not None:
+            if type(first_frame) is not int or not 0 <= first_frame <= p.final_frame:
+                raise ValueError('Valid test start within evaluation horizon required')
+            # Traslare il tempo conserva tutte le storie (anche negative). Il controllo originale
+            # target >= 0 esclude così i confronti diretti allo sviluppo, senza resettare il tracker.
+            obj_sets = {f'frame_{int(f.split("_")[1])-first_frame:010d}': v
+                        for f,v in obj_sets.items() if int(f.split('_')[1]) >= first_frame}
+            shift = lambda histories: {k: ([f-first_frame for f in fs], vs) for k,(fs,vs) in histories.items()}
+            ids,locs,track_locs = shift(ids),shift(locs),shift(track_locs)
+            lifespans = {k: [(a-first_frame,b-first_frame) for a,b in spans] for k,spans in lifespans.items()}
         key_frames=h['get_dense_key_frames'](obj_sets,p.min_count) if p.dense_eval else h['get_sparse_key_frames'](obj_sets,p.fps)
         rows=[]
         for i in range(145):
             accuracy,correct,total=h['get_timescale_accuracy'](key_frames,p.fps*5*i,p.distance_threshold,
-                ids,locs,track_locs,lifespans,f'frame_{p.final_frame:010d}',dense_eval=p.dense_eval)
+                ids,locs,track_locs,lifespans,f'frame_{p.final_frame-(first_frame or 0):010d}',dense_eval=p.dense_eval)
             rows.append(dict(seconds=5*i,pcl_percent=accuracy,correct=correct,total=total))
         supported=[r for r in rows if r['total']>0]
         return dict(mpcl_percent=100*sum(r['correct']/max(r['total'],1) for r in rows)/145 if supported else None,
                     mpcl_supported_timescales_percent=100*sum(r['correct']/r['total'] for r in supported)/len(supported) if supported else None,
                     supported_timescales=len(supported),total_timescales=145,rows=rows)
 
-    def score(self, results, require_idf1=True):
+    def score(self, results, require_idf1=True, first_frame=None):
         results=validate_results(results)
-        pcl=self.pcl(results)
+        pcl=self.pcl(results, first_frame=first_frame)
+        if first_frame is not None:
+            results={f:r for f,r in results.items() if int(f.split('_')[1]) >= first_frame}
+            if not results:
+                raise ValueError('No predictions in the test interval')
         output=dict(mpcl_percent=pcl['mpcl_percent'],idf1_percent=None,
                     mpcl_supported_timescales_percent=pcl['mpcl_supported_timescales_percent'],
                     supported_timescales=pcl['supported_timescales'],pcl_rows=pcl['rows'],
@@ -149,6 +163,10 @@ class OriginalTrackingEvaluator:
                             'Original PCL uses estimated XYZ, track lifespans and last-known-state filling, including original retroactive convention.',
                             'Original 145-bin mPCL assigns zero contribution to unsupported timescales; short prefixes are not comparable to full-video scores.',
                             'Supported-timescale mean is a separately labelled diagnostic, not the original mPCL.'])
+        if first_frame is not None:
+            output['policy'].update(scope='temporal_test',first_frame=first_frame,
+                pcl_window='test anchors and test targets only; complete pre-test history retained')
+            output['limits'].append('Temporal restriction of the original evaluator, not the full-video benchmark.')
         if not output['observations']:
             output['idf1_status']='unavailable_no_observations';return output
         if require_idf1:

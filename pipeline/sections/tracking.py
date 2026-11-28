@@ -38,14 +38,14 @@ RUN_DIR = {}
 
 
 def correction(cfg):
-    """Peso e distanza neutra dell'adattatore: logit + w·(d0 − d) = logit + b − w·d con d0 = b/w (Federico)."""
+    """Peso, distanza neutra e bias: termine b − w*d diretto, definito anche per w=0."""
     t = cfg['tracking']
     if t['peso'] != 'auto':
-        return float(t['peso']), float(t['distanza_neutra'])
+        return float(t['peso']), float(t['distanza_neutra']), 0.0
     p = json.loads((section_dir(cfg, RUN_DIR['run_dir'], 'correzione') / 'parametri_bw.json').read_text())
-    if not p['w'] or p['w'] <= 0:
-        raise SystemExit('STOP: w = 0: la correzione si riduce al solo bias, non applicabile con questo adattatore')
-    return float(p['w']), float(p['b'] / p['w'])
+    if t.get('calibrazione', 'b_e_w') == 'solo_b':
+        return 0.0, 0.0, float(p['b_solo'])
+    return float(p['w']), 0.0, float(p['b'])
 BANK_SPACING = 0.5      # secondi fra due viste chiave del banco (come nel replay delle varianti)
 
 
@@ -95,9 +95,14 @@ def make_alternative_pipeline(base_cls, adapter_cls, d2_distance):
                         out['evidence'][key, tid] = entry['version']
             valid = np.isfinite(distances)
             corrected = np.asarray(baseline_logits).copy()
-            if self.fusion.weight and valid.any():
+            if (self.fusion.weight or self.fusion.bias) and valid.any():
                 existing = corrected[:, 1:]
-                existing[valid] = existing[valid] + self.fusion.weight * (self.fusion.neutral_distance - distances[valid])
+                values = existing[valid].astype(float) + self.fusion.bias + self.fusion.weight * (self.fusion.neutral_distance - distances[valid])
+                if not np.isfinite(values).all():
+                    raise ValueError('Nonfinite corrected logits')
+                existing[valid] = values
+                if not np.isfinite(corrected).all():
+                    raise ValueError('Correction overflow')
             out.update(logits=corrected, distances=distances, valid=valid)
             return out
 
@@ -176,8 +181,8 @@ def run_tracker(frames, factory, video, clouds, mode, cfg, export_path=None, sna
         tracker.matcher = GeometryMatcher(tracker.matcher, video, GeometryConfig('disabled', 'da_raw_points'))
         runner = FrameCoordinator(tracker)
     else:
-        weight, neutral = correction(cfg)
-        gcfg = GeometryConfig(mode, 'da_raw_points', weight=weight, neutral_distance=neutral)
+        weight, neutral, bias = correction(cfg)
+        gcfg = GeometryConfig(mode, 'da_raw_points', weight=weight, neutral_distance=neutral, bias=bias)
         mcfg = PointMemoryConfig(**C.memory_parameters(cfg))
         if m_cfg['uscita'] == 'memoria':
             runner = PointMemoryPipeline(tracker, video, gcfg, mcfg)
@@ -190,7 +195,7 @@ def run_tracker(frames, factory, video, clouds, mode, cfg, export_path=None, sna
     snap_at = set(t_cfg['aggiornamenti_istantanee'])
     names_seen, snaps = {}, {}
     rows, statuses, started = [], {}, time.perf_counter()
-    last_name = {}
+    last_name, with_geometry = {}, 0
     stream = open(export_path, 'x', encoding='utf-8') if export_path else None
     try:
         for n, f in enumerate(frames):
@@ -198,6 +203,9 @@ def run_tracker(frames, factory, video, clouds, mode, cfg, export_path=None, sna
                 result = runner.step(f['detections'], f['metadata'], f['keys'])
             else:
                 clouds.advance(f['metadata']['frame_idx'])
+                if any(k in clouds.rows and clouds.rows[k].get('identity', name) != name for k,name in zip(f['keys'],f['names'])):
+                    raise SystemExit('STOP: identità delle nuvole diversa da quella del bundle')
+                with_geometry += sum(k in clouds.rows for k in f['keys'])
                 feats = {k: (clouds.feature(k) if k in clouds.rows else None) for k in f['keys']}
                 pre_gate = set(runner.matcher.geometry._tracks)
                 scene = {k: PointObservation(k, f['metadata']['frame_idx'], f['metadata']['timestamp'],
@@ -243,7 +251,8 @@ def run_tracker(frames, factory, video, clouds, mode, cfg, export_path=None, sna
     finally:
         if stream is not None:
             stream.close()
-    summary = dict(mode=mode, frames=len(rows), seconds=round(time.perf_counter() - started, 1), memory_statuses=statuses)
+    summary = dict(mode=mode, frames=len(rows), seconds=round(time.perf_counter() - started, 1), memory_statuses=statuses,
+                   osservazioni_con_nuvola=with_geometry)
     if mode != 'disabled':
         geometry = runner.snapshot()['geometry']
         summary['tracks_with_memory'] = len(geometry)
@@ -301,6 +310,8 @@ def esegui(cfg, run_dir, out):
         if snap_dir is not None:
             produced += [f'istantanee/{p.name}' for p in sorted(snap_dir.iterdir())]
         summary['name'] = name
+        if name == 'PM':
+            report['osservazioni_con_nuvola'] = summary['osservazioni_con_nuvola']
         report['runs'].append(summary)
         outputs[name] = rows
         print(json.dumps({k: summary.get(k) for k in ('name', 'mode', 'seconds', 'frames')}), flush=True)

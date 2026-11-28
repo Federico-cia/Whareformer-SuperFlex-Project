@@ -72,6 +72,8 @@ def replay(frames, clouds, cfg, export, snap_dir=None):
             tids = [str(x) for x in f['track_ids']]
             clouds.advance(frame)
             has = [k in clouds.rows for k in keys]
+            if any(h and clouds.rows[k].get('identity', name) != name for k,name,h in zip(keys,names,has)):
+                raise SystemExit('STOP: identità delle nuvole diversa da quella del bundle')
             feats = {k: (clouds.feature(k) if h else None) for k, h in zip(keys, has)}
             pre_gate = set(published)
             dist = np.full((len(keys), len(tids)), np.nan)

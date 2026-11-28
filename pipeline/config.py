@@ -6,6 +6,7 @@ cartella della run insieme al suo hash; ogni sezione registra l'hash della parte
 import copy
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import yaml
@@ -39,10 +40,11 @@ DEFAULTS = {
     'memoria': {'variante': 'riferimento', 'parametri': {}, 'uscita': 'banco_viste',     # D23, 28 nov
                 'accettazione': 'leggera'},
     'tracking': {'modalita': 'diagnostica', 'peso': 0.0, 'distanza_neutra': 0.0, 'seme': 1311,
+                 'calibrazione': 'b_e_w',
                  'thread_torch': 4, 'esegui_w0': True, 'verifica_w0': False, 'istantanee': True,
                  'aggiornamenti_istantanee': [50, 100, 200, 300, 500, 800, 1200], 'max_punti_istantanea': 100000},
     'valutazione': {'ri_identificazione_secondi': 2.0, 'bootstrap': 2000, 'seme': 20261127,
-                    'sorgente': 'memoria', 'frame_inizio_test': None},     # D22: primo frame del blocco 119
+                    'sorgente': 'memoria', 'frame_inizio_test': None, 'blocco_inizio_test': None},
     'produzione': {'impostazioni': None, 'blocchi': None, 'python_prepara': None,     # «profondita» (settings.json)
                    'mesh': None, 'profondita_da_drive': None, 'python_scala': None,   # «scala» (+ sorgente Whareformer)
                    'task': None, 'alpha_beta': [], 'drive_base': None, 'drive_dest': None,  # «nuvole»
@@ -109,6 +111,20 @@ def validate(cfg):
     if m['uscita'] not in OUTPUTS:
         raise ValueError(f'memoria.uscita deve essere una di {OUTPUTS}')
     t = cfg['tracking']
+    if t['calibrazione'] not in ('b_e_w', 'solo_b'):
+        raise ValueError('tracking.calibrazione: b_e_w o solo_b')
+    start = cfg['valutazione']['frame_inizio_test']
+    end = cfg['correzione']['frame_fine_addestramento']
+    for key, value in (('frame_inizio_test', start), ('frame_fine_addestramento', end),
+                       ('blocco_inizio_test', cfg['valutazione']['blocco_inizio_test'])):
+        if value is not None and (type(value) is not int or value < 0):
+            raise ValueError(f'{key}: atteso intero non negativo')
+    if start is not None and end is not None and end > start:
+        raise ValueError('Addestramento e test non possono sovrapporsi')
+    if type(cfg['valutazione']['bootstrap']) is not int or cfg['valutazione']['bootstrap'] < 1:
+        raise ValueError('bootstrap deve essere un intero positivo')
+    if not math.isfinite(cfg['correzione']['regolarizzazione']) or cfg['correzione']['regolarizzazione'] < 0:
+        raise ValueError('Regolarizzazione non negativa richiesta')
     if t['modalita'] not in ('diagnostica', 'attiva'):
         raise ValueError("tracking.modalita: 'diagnostica' o 'attiva'")
     if t['modalita'] == 'diagnostica' and (t['peso'] or t['distanza_neutra']):
