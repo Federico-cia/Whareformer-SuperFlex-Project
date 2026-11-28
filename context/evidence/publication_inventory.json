@@ -1536,8 +1536,8 @@
     },
     {
       "path": "context/memory/INTEGRAZIONE_DISCUSSIONE.md",
-      "bytes": 2370,
-      "sha256": "6789310091f03a37b4aca32bf117fde80e250c2a347ce159222144e93141f5ea"
+      "bytes": 2655,
+      "sha256": "80f70223f3b2f5277362d90940e063b65c0feb11ae384bf74de01ad9c3cb03da"
     },
     {
       "path": "context/memory/ISTRUZIONI_SUPERVISORE_SCIENTIFICO.md",
@@ -1546,8 +1546,8 @@
     },
     {
       "path": "context/memory/LEGGIMI_PASSAGGIO_AI.md",
-      "bytes": 1466,
-      "sha256": "866fb9c6c47fdb65150fd3ea3dd1d0c6e9545b1e10d9e29d950408c1b7d0f37d"
+      "bytes": 1594,
+      "sha256": "9749cdb56c6d8166fa59ec6ae3cb862af9a936882a50c1b4b2ad2a9626c2fcf2"
     },
     {
       "path": "context/memory/MANUTENZIONE_MEMORIA.md",
@@ -1576,8 +1576,8 @@
     },
     {
       "path": "context/memory/ROADMAP.md",
-      "bytes": 1388,
-      "sha256": "5fee2d66919eeaa680533d292ad98251e7dd3aa440956b69d765d60eef0666f9"
+      "bytes": 1638,
+      "sha256": "7e56b877b62255f38828679a903804ffe42cf5d8ea840dd82a82d46215acc5d1"
     },
     {
       "path": "context/memory/ROADMAP_CICLO_GEOMETRICO.md",

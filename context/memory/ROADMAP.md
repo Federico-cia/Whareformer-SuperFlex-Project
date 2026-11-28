@@ -2,13 +2,15 @@
 
 Aggiornata il 22 novembre 2026. Questa pagina descrive le dipendenze; gli incarichi stanno solo nel [TODO](TODO.md), gli esiti solo nello [stato](STATO_LAVORO.md).
 
+Direzione vigente: banco di viste D23, calibrazione D24 rivista da D25 e [protocollo sviluppo/test corretto](../../pipeline/PROTOCOLLO_VALUTAZIONE.md). Le dipendenze operative correnti sono sotto; le ipotesi precedenti restano nel registro delle decisioni.
+
 | Fase | Condizione per procedere | Riferimento |
 |---|---|---|
-| Collaudo corrente | Acquisire esiti 786252/786329; profilare costo memoria; poi prova GPU | T01–T05 |
-| Dati per matcher | Configurazione iniziale esplicita, export causale, contratto con Federico, casi Nuova track/mancanti | T04, T07 |
+| Collaudo corrente | Acquisire i collaudi HPC della pipeline corretta, a monte ed equivalenza | T27 |
+| Dati per matcher | Target di sviluppo senza accesso al test; calibrazione e ablation solo bias secondo D25 | T26–T27 |
 | Produzione | Ciclo allineamento/Drive/rilascio verificato, budget e pilota P01_02; DA completo/MoGE campione | T11–T13 |
-| Selezione end-to-end | Punto 2 addestrato, copertura sufficiente, costo sostenibile; griglia e ablation controllate | T08–T09 |
-| Test e consegna | Test indipendente deciso presto, configurazioni congelate, evidenze/limiti riproducibili | T06, T14 |
+| Selezione end-to-end | Memoria D23 fissata; congelare configurazione e copertura prima di valutare il test D22 | T27 |
+| Test e consegna | Risultati del test temporale, limiti del pretraining e riproducibilità; test su video nuovi distinto | T06, T17, T27 |
 
 La scelta del test non attende la fine dello sviluppo. Il 23 novembre riguarda la presentazione; non si deduce una scadenza del progetto completo. Punti 1 e 4 dopo i punti 2/3; nessuna nuova distribuzione del lavoro o promessa di durata.
 

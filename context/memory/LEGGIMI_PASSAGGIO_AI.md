@@ -1,5 +1,7 @@
 # Ripresa del progetto
 
+Codice corrente: [pipeline](../../pipeline/README.md) e [protocollo di valutazione](../../pipeline/PROTOCOLLO_VALUTAZIONE.md).
+
 Aggiornato il 22 novembre 2026. Questa guida indica dove leggere; non duplica stato, decisioni o checklist.
 
 1. [Istruzioni scientifiche](ISTRUZIONI_SUPERVISORE_SCIENTIFICO.md) e [regole della memoria](MANUTENZIONE_MEMORIA.md).

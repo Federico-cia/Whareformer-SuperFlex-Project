@@ -2,7 +2,9 @@
 
 Consolidamento del 22 novembre 2026. Questo documento conserva le questioni architetturali; [stato](STATO_LAVORO.md), [TODO](TODO.md) e [decisioni D03–D06](REGISTRO_DECISIONI.md) ne sono i riferimenti operativi.
 
-## Direzione approvata
+**Revisione vigente D20–D25:** banco di viste D23 e correzione b/w, con [protocollo sviluppo/test corretto](../../pipeline/PROTOCOLLO_VALUTAZIONE.md). L’adattamento del matcher descritto sotto resta una direzione storica/futura, non il metodo della consegna corrente.
+
+## Direzione storica (22 novembre)
 
 Tentare due percorsi senza nuove etichette manuali: correzione esterna con pochi coefficienti appresi e adattamento/riaddestramento del matcher con geometria. Input/target originali, archivio strettamente passato, stessa distanza/dati/memorie per confronto e controllo senza geometria a pari training. Fine-tuning dal checkpoint è una raccomandazione, non decisione finale.
 
