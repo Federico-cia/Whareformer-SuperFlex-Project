@@ -1,3 +1,10 @@
+> **Mappa storica dell'opzione A, 22 novembre 2026.** La mappa e il testo originario sotto sono conservati
+> come documentazione della fase precedente; non rappresentano il banco di viste corrente.
+> “Corrente” e “non ancora pubblicato” nel testo originale si riferiscono a quella data.
+> Il diagramma del metodo attuale è nel [README principale](../README.md).
+
+---
+
 # Mappa interattiva Whareformer–SuperFlex
 
 Versione corrente: **Rami paralleli — opzione A**, struttura e testi confermati da Marco e applicati il 22 novembre 2026. Contiene **39 riquadri e 53 collegamenti**, con nove campi per scheda. Distinti stati di posizione, forma persistente e verificatore di ammissione. Aggiornamento locale, non ancora pubblicato su GitHub; la versione precedente è conservata nel backup indicato nella [ricevuta](../context/evidence/map_20261122/APPLICAZIONE.json).

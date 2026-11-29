@@ -1,4 +1,8 @@
-"""Point memory inside the live Whareformer tracker (D18, 26 November 2026).
+"""Low-level point-memory adapter and descriptors for the live Whareformer tracker.
+
+The fused-memory class below is a comparison path. The current pipeline specializes
+its published representation into a view bank and uses lightweight admission; see
+pipeline/sections/tracking.py and docs/METODO.md.
 
 Signal B: D2 distance between the detection cloud and the output cloud of the
 track's point memory, computed with the SAME functions as the existing D2 path

@@ -1,3 +1,9 @@
+> **Discussione architetturale storica.** Le alternative e domande sotto conservano il loro contesto;
+> non sono una checklist di lavoro corrente. Per la consegna valgono [metodo](../../docs/METODO.md),
+> [protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md) e [dipendenze HPC](TODO.md).
+
+---
+
 # Integrazione della forma nel matcher
 
 Consolidamento del 22 novembre 2026. Questo documento conserva le questioni architetturali; [stato](STATO_LAVORO.md), [TODO](TODO.md) e [decisioni D03–D06](REGISTRO_DECISIONI.md) ne sono i riferimenti operativi.

@@ -1,3 +1,9 @@
+> **Resoconto della revisione del 28 novembre.** Esiti e divieto di push descrivono quella fase.
+> Il ramo è stato successivamente pubblicato. Il metodo e il protocollo correnti sono descritti in
+> [METODO.md](METODO.md) e [PROTOCOLLO_VALUTAZIONE.md](../pipeline/PROTOCOLLO_VALUTAZIONE.md).
+
+---
+
 # Correzioni della candidata pipeline-finale
 
 28 novembre 2026. Marco autorizza la correzione dei rilievi della revisione del codice di partenza,

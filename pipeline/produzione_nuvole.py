@@ -1,15 +1,14 @@
 """Nuvole DA «complete» (tutti i pixel validi per DA) allineate alla scena, blocco per blocco, con i campioni D2.
 
-Richiesta di Marco del 28 novembre: per il poster le nuvole DA devono usare tutti i pixel della maschera validi per
-DA (`pixel_policy: source`), non solo quelli validi anche per MoGE (`common`, configurazione della produzione
-P01_01, C16). Le mappe di profondità DA sono già su Drive (02_profondita/da/blocco_NNNN.tar), le maschere e
-gli intrinseci sono nel task sull'HPC, alpha/beta e pose nei file della catena: non serve la GPU.
+Il metodo corrente usa tutti i pixel della maschera validi per DA (`pixel_policy: source`).
+I dati storici `common` usavano soltanto i pixel validi anche per MoGE: mantenere lo stesso
+preprocessing nei confronti. Mappe, maschere, intrinseci, alpha/beta e pose provengono
+dal task o dagli archivi configurati. Questo stadio geometrico non richiede una GPU.
 
 Per ogni osservazione: profondità DA della sua immagine -> pixel della maschera con profondità finita e > 0
 (stessa regola di shape_tools.pipeline.clouds con pixel_policy 'source', minimo 64 punti) -> profondità allineata
 alpha*z + beta -> retroproiezione con gli intrinseci -> coordinate della scena con c2w di EPIC-Fields (stessa
-trasformazione di build_aligned_blocks.py). Poi il campione FPS di 1024 punti normalizzato (ingresso del D2, si
-ricalcola esatto in millisecondi) e la scala RMS.
+trasformazione di build_aligned_blocks.py). Poi il campione FPS di 1024 punti normalizzato (il D2 si ricalcola dal campione salvato) e la scala RMS.
 
 Controllo incorporato (--verifica-common): le nuvole 'common' già archiviate (03_nuvole/da) devono essere un
 sottoinsieme esatto delle nuove (stessi pixel, stessi punti); gli esiti finiscono nel riepilogo del blocco.

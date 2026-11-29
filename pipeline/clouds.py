@@ -3,7 +3,7 @@
 - FolderClouds: cartelle con per_observation.jsonl + world_clouds_aligned_fullres.npz (v2, build_aligned_blocks,
   produzione_nuvole); con chiavi ripetute vince la prima cartella. Campioni: calcolati dalla nuvola.
 - BlockStream: blocchi prodotti da produzione_nuvole.py (NNNN.tar o cartelle NNNN/), su Drive (rclone) o in
-  una cartella locale. I blocchi sono in ordine di frame e contigui: vengono caricati uno alla volta quando il
+  una cartella locale. I blocchi sono letti in ordine nominale, senza certificare da soli la completezza della copertura: vengono caricati quando il
   frame corrente li raggiunge e scartati quando è passato oltre (niente su disco oltre al blocco corrente).
   Campioni: letti da campioni.npz (stesso calcolo, ricalcolo del D2 esatto).
 Interfaccia comune: advance(frame), rows (chiave -> riga), points(chiave), feature(chiave), hashes.

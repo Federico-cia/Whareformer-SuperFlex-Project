@@ -15,4 +15,4 @@ Registro unico delle versioni della memoria geometrica proposte, provate o scart
 | 9 | Banco + vista più recente | 27–28 nov | minimo fra banco e ultima vista | 76,2% su tutte, 10,4% col vecchio criterio | uscita `banco_recente` |
 | 10 | Banco con oblio come l'appearance | 28 nov, proposta | `FeatureDenStream` degli autori sui D2, raggio da ricalibrare | **non adottata** da Marco (rischio di perdere le viste vecchie, che fanno vincere il banco sui ritorni lunghi) | solo proposta |
 
-Temi aperti non legati alla scelta: alternativa al D2 per il confronto parte–tutto (T25); scala assoluta (aiuta tutte le uscite); tetto al numero di viste del banco solo se il costo lo richiede.
+Possibili estensioni di ricerca, non prerequisiti della consegna attuale: alternativa al D2 per il confronto parte–tutto (T25); scala assoluta (aiuta tutte le uscite); tetto al numero di viste del banco solo se il costo lo richiede.

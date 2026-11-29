@@ -1,3 +1,9 @@
+> **Ruolo nella versione corrente.** `src/shape_tools` è la libreria geometrica usata dalla pipeline.
+> I tool di confronto e le sezioni di completamento SuperFlex sotto sono strumenti distinti dal banco definitivo.
+> Per il progetto completo seguire [pipeline/](../pipeline/README.md) e il [metodo](../docs/METODO.md).
+
+---
+
 # Shape tools
 
 Utilities for camera-frame point clouds and paired comparison of saved DA/MoGE geometry.

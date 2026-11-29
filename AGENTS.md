@@ -1,6 +1,6 @@
 # Continuità e manutenzione
 
-Leggere README, context/memory/README.md e i documenti correnti indicati. Le revisioni esplicite di Marco prevalgono sulla cronologia. Applicare context/memory/MANUTENZIONE_MEMORIA.md: stato aggiornato in sede, TODO di sole attività aperte, decisioni motivate e storia distinta, nessun bollettino duplicato.
+Per comprendere il lavoro leggere README, docs/METODO.md, results/README.md e il protocollo della pipeline. Per la continuità leggere context/memory/README.md e i documenti correnti indicati. Le revisioni esplicite di Marco prevalgono sulla cronologia. Applicare context/memory/MANUTENZIONE_MEMORIA.md: stato aggiornato in sede, TODO di sole attività aperte, decisioni motivate e storia distinta, nessun bollettino duplicato.
 
 Preservare contributi del collega e storia Git; escludere dati completi, pesi, credenziali, accessi personali, backup e cache. Prima di pubblicare eseguire python tools/check_repository.py, node tools/check_map.cjs e i test pertinenti. Usare WHAREFORMER_SRC per il sorgente originale esterno.
 

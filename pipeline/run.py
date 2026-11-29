@@ -1,12 +1,11 @@
-"""Orchestratore: esegue le sezioni accese, in ordine, nella cartella della run.
+"""Orchestrazione delle sezioni e verifica della provenienza prima del riuso.
 
-Regole:
-- ogni sezione scrive solo in runs/<nome>/<sezione>/ e chiude con FATTO.json (hash dei file prodotti,
-  hash della propria configurazione, versioni, durata);
-- una sezione spenta non fa nulla, ma se una sezione accesa successiva ha bisogno dei suoi prodotti,
-  questi devono esistere e corrispondere agli hash di FATTO.json, altrimenti la run si ferma;
-- una sezione accesa che ha già un FATTO.json non viene rifatta, salvo --rifai <sezione>: in quel caso
-  la cartella precedente viene rinominata (mai cancellata).
+Prodotti e ricevute sono registrati in runs/<nome>/<sezione>/; gli stadi di produzione
+possono usare anche il task esterno esplicitamente configurato. Ogni sezione completata
+scrive FATTO.json con prodotti, configurazione, sorgenti, ambiente e dipendenze.
+Il riuso verifica ricorsivamente questi contenuti, comprese le firme degli input esterni.
+Le sezioni spente possono servire alle altre soltanto con ricevute compatibili.
+`--rifai` conserva la cartella precedente. `--controlla` pianifica senza scrivere file.
 """
 import importlib
 import json

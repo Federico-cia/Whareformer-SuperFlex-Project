@@ -1,4 +1,7 @@
-"""Sezione «tracking» (spenta di default): Whareformer + memoria dentro il tracker, frame per frame.
+"""Sezione «tracking»: Whareformer + banco/memoria nel ciclo causale, frame per frame.
+
+Opzionale nei valori di base; attiva nelle configurazioni P01_01. Il banco di viste è
+l'uscita corrente; la memoria fusa è un confronto esplicitamente selezionato.
 
 Serve quando la geometria cambia le associazioni (correzione attiva) e come riferimento di collaudo: in
 modalità diagnostica il percorso modulare «whareformer» + «memoria» dà lo stesso export.
@@ -189,7 +192,7 @@ def run_tracker(frames, factory, video, clouds, mode, cfg, export_path=None, sna
         else:
             cls = make_alternative_pipeline(PointMemoryPipeline, PointMemoryLogitAdapter, d2_distance)
             runner = cls(tracker, video, gcfg, mcfg, m_cfg['uscita'])
-        if m_cfg['accettazione'] == 'leggera':      # stesse decisioni della memoria a punti, senza fusione (D23)
+        if m_cfg['accettazione'] == 'leggera':      # stesse verifiche di ingresso e gate, senza fusione dei punti
             from ..memoria_leggera import LightUpdater
             runner.coordinator.geometry_updater = LightUpdater(mcfg)
     snap_at = set(t_cfg['aggiornamenti_istantanee'])

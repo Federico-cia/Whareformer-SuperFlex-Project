@@ -1,9 +1,10 @@
-"""Sezione «nuvole»: nuvole DA allineate alla scena (pixel_policy source) e campioni D2, blocco per blocco.
+"""Produzione di nuvole DA allineate e campioni D2 con pixel_policy=source.
 
-Esegue pipeline/produzione_nuvole.py con i parametri di `produzione` nella configurazione: profondità DA (sezione
-«profondita», o archivio su Drive), maschere e intrinseci del task, alpha/beta (sezione «scala»). I blocchi
-prodotti sono l'ingresso delle sezioni «memoria» e «tracking» (ingressi.nuvole_blocchi). Per P01_01 i blocchi
-sono già pubblicati su Drive: chi vuole partire da lì spegne questa sezione e indica ingressi.nuvole_blocchi.
+Legge mappe DA, maschere, intrinseci e alpha/beta dal task e dagli input configurati.
+I prodotti sono blocchi locali o archivi condivisi esplicitamente selezionati.
+Per partire da intermedi acquisiti, spegnere la sezione e indicare ingressi.nuvole_blocchi.
+L'esistenza del codice e il percorso dell'archivio non attestano che la produzione remota
+sia già completa: copertura e checksum appartengono alla run effettivamente valutata.
 """
 import subprocess
 import sys

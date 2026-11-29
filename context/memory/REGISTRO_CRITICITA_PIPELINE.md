@@ -1,3 +1,9 @@
+> **Registro delle analisi per fase.** “Aperto”, “in attesa” e gli stati dei job nelle voci sotto
+> si riferiscono alla data della rispettiva nota. Limiti correnti e dipendenze sono distinti nel
+> [metodo](../../docs/METODO.md), nel [protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md) e nel [TODO](TODO.md).
+
+---
+
 # Registro dei punti critici della pipeline
 
 ## Ammissione, rotazioni e riuso appearance — verifica del 23 novembre 2026

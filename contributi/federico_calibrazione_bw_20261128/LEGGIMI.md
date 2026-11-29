@@ -1,5 +1,9 @@
 # Contributo di Federico: calibrazione b/w dei logit di Whareformer (ricevuto il 28 novembre 2026)
 
+**Ruolo attuale:** soltanto le funzioni `fit` e `ce` di `reconstructed_fit_bw.py` sono riusate dalla
+[pipeline corrente](../../pipeline/README.md). Le 66 righe oracle e i report del 22 novembre sono risultati
+storici del pilota, non il training o il test della memoria definitiva.
+
 Materiale inviato da Federico, **conservato senza modifiche**:
 
 - `reconstructed_fit_bw.py`, `README_CALIBRAZIONE_COLLEGA.md`: stimatore di b e w (cross-entropy softmax media +
@@ -14,4 +18,4 @@ Materiale inviato da Federico, **conservato senza modifiche**:
 
 Non incluso (rimasto sull'HPC di Federico): il codice che costruisce le righe oracle dal checkpoint e dall'LMDB, e le
 versioni dell'ambiente originale. La pipeline (`pipeline/sections/correzione.py`) usa le funzioni `fit` e `ce` di
-questo file così come sono, su righe costruite dall'export della memoria definitiva (D24).
+questo file così come sono, su righe costruite dall'export della memoria definitiva, con target di sviluppo/test separati come nel [protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md).

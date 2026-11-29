@@ -1,0 +1,21 @@
+{
+ "base": "812f0d1ad0e82765c14fda5ba344d50e8f1157a1",
+ "file_python": [
+  "integration_prototype/point_memory_pipeline.py",
+  "integration_prototype/tracking_evaluation.py",
+  "pipeline/__init__.py",
+  "pipeline/clouds.py",
+  "pipeline/config.py",
+  "pipeline/memoria_leggera.py",
+  "pipeline/produzione_nuvole.py",
+  "pipeline/produzione_scala.py",
+  "pipeline/produzione_task.py",
+  "pipeline/run.py",
+  "pipeline/sections/correzione.py",
+  "pipeline/sections/nuvole.py",
+  "pipeline/sections/tracking.py",
+  "pipeline/sections/valutazione.py",
+  "pipeline/sections/whareformer.py"
+ ],
+ "istruzioni_eseguibili_invariate": true
+}

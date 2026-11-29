@@ -1,7 +1,7 @@
-"""Accettazione leggera delle viste per il banco (D23): stesse condizioni di scarto della memoria a punti, senza
+"""Accettazione leggera delle viste per il banco: stesse condizioni di scarto della memoria a punti, senza
 allineamento (ICP, ricerca globale) né fusione.
 
-PointShapeMemory.update (D17) scarta una vista solo per problemi dell'ingresso: allineamento alla scena non valido,
+PointShapeMemory.update scarta una vista solo per problemi dell'ingresso: allineamento alla scena non valido,
 meno di `minimum_cells` celle al lato cell_fraction*raggio (il raggio è fissato dalla prima vista accettata:
 radius_multiplier * spaziatura mediana), spaziatura degenere. Una vista valida è sempre fusa. Qui si applicano le
 stesse condizioni con le stesse funzioni (median_spacing, voxelize) e si contano le viste accettate per il gate.

@@ -1,1 +1,1 @@
-"""Pipeline unica: memoria geometrica a punti per Whareformer su EPIC-Kitchens (vedi pipeline/README.md)."""
+"""Pipeline corrente: banco di viste geometriche e calibrazione per Whareformer (vedi README.md)."""

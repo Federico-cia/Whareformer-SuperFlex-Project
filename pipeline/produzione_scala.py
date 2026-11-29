@@ -1,7 +1,6 @@
 """Alpha/beta per frame: profondità Depth Anything (relativa) -> profondità della scena EPIC-Fields.
 
-Stessa procedura della catena di P01_01 (strumenti_hpc/alpha_beta_p01/alpha_beta_p01.py, job 786174/786275 e
-catena notturna), resa indipendente da file specifici di P01_01: per ogni frame del blocco, profondità della mesh
+Per ogni frame del blocco, la profondità della mesh
 della scena renderizzata con la posa EPIC-Fields (PyrenderScene e colmap_pose_to_c2w del sorgente originale di
 Whareformer, importati senza modifiche), sfondo statico = fuori dall'unione delle maschere di tutti gli oggetti del
 frame (tutte le osservazioni del task con la stessa immagine), minimi quadrati depth_scena ~ alpha*depth_DA + beta

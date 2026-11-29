@@ -1,7 +1,6 @@
 """Task di un video EPIC-Kitchens: osservazioni con maschera e camera, blocchi, profondità Depth Anything.
 
-`prepara`: stessa procedura del produttore solo-DA verificato per P01_02 (integration_prototype/full_video_enrichment.py,
-funzione prepare), senza la dipendenza da SuperFlex: per ogni detection del bundle di Whareformer (frames.json,
+`prepara`: prepara gli ingressi senza dipendenza da SuperFlex. Per ogni detection del bundle di Whareformer (frames.json,
 nell'ordine originale) cerca l'annotazione VISOR con lo stesso id, nome e bounding box, la rasterizza alla risoluzione
 della camera EPIC-Fields, estrae il frame RGB (mapping ufficiale VISOR -> RGB) e registra intrinseci e posa. Le
 osservazioni senza maschera o con maschere in conflitto restano fuori e sono contate in coverage.json. Blocchi da 512

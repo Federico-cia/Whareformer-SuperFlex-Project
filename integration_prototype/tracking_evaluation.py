@@ -3,6 +3,11 @@
 Object-name grouping and estimated XYZ reproduce the authors' convention;
 they are not newly annotated physical identities or independent 3D ground truth.
 Only verified original functions are compiled, avoiding Torch/LMDB imports.
+
+
+With first_frame, IDF1 scores test observations only. PCL keeps complete histories but
+restricts both anchors and targets to the test window. This is a declared temporal
+restriction of the original full-video evaluator; see pipeline/PROTOCOLLO_VALUTAZIONE.md.
 """
 import ast
 import bisect

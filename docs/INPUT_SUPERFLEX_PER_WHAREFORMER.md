@@ -1,3 +1,8 @@
+> **Documento di una fase precedente.** Questi input riguardano gli esperimenti SuperFlex.
+> Per gli ingressi del banco corrente usare la [guida dei dati](../pipeline/DATI_E_RIPRODUZIONE.md).
+
+---
+
 # Input SuperFlex per l'interfaccia Whareformer
 
 11 novembre 2026. Specifica verificata nei sorgenti locali fissati e nella pipeline eseguita; descrive il ramo esistente e una proposta di export, non una nuova integrazione già implementata.

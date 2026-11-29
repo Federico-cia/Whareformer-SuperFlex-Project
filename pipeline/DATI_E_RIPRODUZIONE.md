@@ -5,6 +5,12 @@ I percorsi delle configurazioni P01_01 sono relativi alla radice del clone: non 
 
 ## Input ufficiali
 
+Fonti: [EPIC-KITCHENS](https://epic-kitchens.github.io/) per RGB,
+[VISOR](https://epic-kitchens.github.io/VISOR/) per maschere e mapping,
+[EPIC-Fields](https://epic-kitchens.github.io/epic-fields/) per camere e scena.
+Acquisizione e condizioni d'uso restano quelle delle fonti originali; il clone non redistribuisce questi dati.
+
+
 Dal [repository degli autori Whareformer](https://github.com/jacobchalk/Whareformer), usare il sorgente al commit
 `82dd349957e1f04f92a2979b4c92c2f3fed445c5`, il checkpoint e le feature pre-estratte linkate nel README degli autori.
 Le feature del video devono contenere `object_annotations.json`, `2D_feat_masked_PCA_256d.pkl` e
@@ -37,7 +43,7 @@ accesso pubblico. Il lettore verifica hash e dimensioni senza dover scaricare tu
 ogni TAR viene poi verificato durante la lettura. [Formato degli hash rclone](https://rclone.org/commands/rclone_lsjson/).
 
 La presenza attuale di tutti i blocchi e degli output finali su Drive **non è stata verificata durante la
-correzione locale**. Non sono forniti checksum inventati o una promessa di disponibilità degli asset finali.
+correzione locale**. I checksum e la copertura degli output finali devono essere acquisiti dai manifest della produzione HPC.
 Se il blocco 119 manca, la run si ferma prima dell'inferenza: il confine non si sposta sui dati disponibili.
 
 ## Comandi
@@ -48,7 +54,7 @@ python -m pipeline --config configs/p01_01.yaml
 python -m pipeline --config configs/p01_01.yaml --imposta run.nome=p01_01_solo_bias --imposta tracking.calibrazione=solo_b
 ```
 
-Il primo comando non scrive output. Gli altri richiedono input effettivamente acquisiti; il confine D22 è
+Il primo comando non scrive output. Gli altri richiedono input effettivamente acquisiti; il confine sviluppo/test è
 ricavato dai metadati del blocco 119 e salvato con la configurazione. Non cambiare memoria o calibrazione sulla
 base dei risultati del test. Per confronti tra memorie usare lo stesso insieme di nuvole `source`.
 

@@ -1,7 +1,8 @@
 # Protocollo di sviluppo e test
 
-Revisione autorizzata da Marco il 28 novembre 2026 dopo l'audit del commit 59f139b. Il banco di viste D23 e lo
-stimatore originale consegnato da Federico restano invariati.
+Protocollo della memoria a banco di viste e della calibrazione esterna di Whareformer.
+Le definizioni sotto sono quelle del codice corrente; il [metodo](../docs/METODO.md) ne descrive la motivazione.
+Le versioni precedenti sono distinte nella [storia](../docs/STORIA_E_PROVENIENZA.md).
 
 ## Confine e calibrazione
 
@@ -60,5 +61,5 @@ controlla lo stream letto; localmente SHA-256 dei contenuti, inclusi NPZ. MD5 è
 trasferimenti di questi dati, non una firma di autenticità contro sostituzioni intenzionali.
 
 `--controlla` pianifica una run nuova senza scrivere cartelle né pretendere prodotti ancora da generare.
-Gli esiti GPU, la run finale sul confine D22 e le versioni effettive HPC vanno ancora acquisiti: i test locali
+Gli esiti GPU, la run finale sul confine sviluppo/test e le versioni effettive HPC vanno ancora acquisiti: i test locali
 non li sostituiscono e non autorizzano un'affermazione di miglioramento.

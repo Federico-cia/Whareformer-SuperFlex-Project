@@ -1,9 +1,22 @@
-# Codice prodotto
+# Codice corrente e strumenti di confronto
 
-[Guida di integrazione](../integration_prototype/README.md) per ambiente, componenti e test; [SuperFlex](../SuperFlex/README.md) per il nucleo geometrico portabile; Whareformer contiene il contributo del collega, distinto dal sorgente originale degli autori da acquisire separatamente.
+L'ingresso supportato per la versione corrente è `python -m pipeline`.
+Il [metodo](METODO.md) spiega il contributo; la [guida tecnica](../pipeline/README.md) elenca gli stadi.
 
-Il percorso corrente comprende allineamento DA alla scena, stati di posizione per riproiezione, forma osservata pesata, verifica appresa per vista, FPS-4096 e ricostruzione SuperFlex versionata. Il matcher di riferimento applica una correzione esterna ai punteggi; il modello del punto 2 e la selezione finale restano aperti.
+| Funzione | Implementazione corrente |
+|---|---|
+| Dati, profondità, allineamento e nuvole | `pipeline/produzione_task.py`, `produzione_scala.py`, `produzione_nuvole.py` |
+| Banco di viste e replay sulle associazioni W0 | `pipeline/sections/memoria.py`, `pipeline/memoria_leggera.py` |
+| Calibrazione dei punteggi | `pipeline/sections/correzione.py`, stimatore attribuito in `contributi/` |
+| Tracking con memoria nel ciclo | `pipeline/sections/tracking.py`, aggancio e coordinatore in `integration_prototype/` |
+| Metriche, incertezza e figure | `pipeline/sections/valutazione.py`, `integration_prototype/tracking_evaluation.py`, `pipeline/sections/figure.py` |
+| Geometria e descrittori | Libreria `SuperFlex/src/shape_tools/` |
 
-I percorsi precedenti sono mantenuti per confronto e riproducibilità, con test dedicati; non sono varianti tutte equivalenti al percorso corrente. Le utilità di acquisizione, export e conservazione richiedono input/configurazioni esterni. I batch personali e gli script monouso di pubblicazione restano nel workspace locale.
+La fusione a punti, la visibilità, i worker SuperFlex e i runner precedenti rimangono strumenti di confronto
+e ricostruzione. Stati di posizione, verificatore appreso e ricostruzione SuperFlex non appartengono al banco
+definitivo. Il sorgente degli autori Whareformer è una dipendenza esterna: `Whareformer/` contiene il contributo
+storico del collaboratore e non sostituisce quel sorgente.
 
-[Metodo](../context/memory/MEMORIA_OPZIONE_A_E_SELEZIONE_20261122.md), [stato](../context/memory/STATO_LAVORO.md), [mappa](../mappa_interattiva/README.md), [storia tecnica](../context/archive/DOC_CODICE_PRODOTTO.md). Successo software e risultati sintetici non equivalgono a efficacia di tracking o correttezza fisica.
+[Implementazioni di supporto](../integration_prototype/README.md) ·
+[Storia e attribuzioni](STORIA_E_PROVENIENZA.md) ·
+[Descrizione precedente preservata](../context/archive/memoria_pre_editoriale_20261129/CODICE_PRODOTTO.txt).

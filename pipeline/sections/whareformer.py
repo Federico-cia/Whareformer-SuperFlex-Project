@@ -5,8 +5,8 @@ Prodotti:
   whareformer.jsonl  per frame: detection (chiavi, nomi), track candidate del matcher, logit originali,
                      associazioni. È l'ingresso della sezione «memoria» (modalità diagnostica: la geometria
                      non cambia le associazioni, quindi Whareformer non va rifatto per ogni memoria).
-Il tracker gira dentro la stessa interfaccia della run con memoria, senza nuvole: logit e associazioni sono
-quelli di W0 (verificato su P01_01 intero, run 794374: 0 frame diversi). Con tracking.verifica_w0 si esegue
+Il tracker gira dentro la stessa interfaccia della run con memoria, senza nuvole: logit e associazioni seguono W0. Il controllo locale corrente riguarda il prefisso
+fino al frame 3600; la run 794374 è il riferimento storico full-video. Con tracking.verifica_w0 si esegue
 anche W0 puro e si controlla l'identità frame per frame.
 """
 import json

@@ -1,13 +1,15 @@
-"""Sezione «valutazione»: metriche ufficiali del tracking e potere discriminante della memoria geometrica.
+"""Valutazione di tracking e dell'evidenza geometrica; definizioni nel protocollo della pipeline.
 
-1. IDF1 e mPCL con il valutatore originale degli autori, per W0 e per la run con memoria.
-2. Evidenza d'identità della memoria (criterio di D20, definizione corretta il 28 novembre):
-   per ogni detection con nuvola e almeno due track candidate con descrittore pubblicato, la track giusta
-   è al 1° posto per distanza D2? Metrica principale sulla ri-identificazione: l'OGGETTO (nessuna detection
-   con lo stesso nome, su qualunque track) non osservato da più di `ri_identificazione_secondi`; secondarie
-   su tutte le detection e con la vecchia definizione (track abbinata assente: include i doppioni di track). Track giusta = abbinamento IDF1 nome -> track
-   sulla run W0 (diagnostico, a posteriori). Intervalli al 95% per bootstrap sui tratti continui con
-   geometria (pausa > 2 s = nuovo tratto). Stesse definizioni di replay_memory_variants.analyse.
+`metriche_ufficiali`: IDF1/mPCL sul tratto dichiarato con funzioni originali verificate per hash.
+`metriche_test`: IDF1 sulle osservazioni del test; mPCL con anchor e target nel test e storia
+pre-test conservata. È una restrizione temporale dichiarata, non il benchmark full-video.
+
+Il ranking geometrico usa il matching retrospettivo nome->track su W0, soltanto diagnostico.
+Una detection è eleggibile con almeno due candidate valide e il target presente. La
+ri-identificazione misura l'assenza dell'oggetto su qualunque track, non della sola track target.
+Pareggi esatti: credito frazionario uniforme. Bootstrap sui tratti eleggibili per quella misura;
+con meno di due tratti l'intervallo non è stimato. Copertura ed esclusioni sono esportate.
+Le convenzioni aggiornate di pareggio/IC non sono quelle del vecchio replay storico.
 """
 import json
 

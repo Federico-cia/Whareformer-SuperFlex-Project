@@ -1,3 +1,9 @@
+> **Documentazione della memoria fusa.** Questa pagina descrive il componente a punti e le sue verifiche.
+> Il descrittore definitivo del progetto è il [banco di viste](../docs/METODO.md);
+> la fusione completa resta supporto per ricostruzioni e confronti.
+
+---
+
 # Memoria geometrica a punti (`point_memory.py`)
 
 Scritta da capo il 25 novembre 2026 secondo [D16/D17](../context/memory/REGISTRO_DECISIONI.md) e la specifica. Non riusa codice, interfacce o soglie dell'opzione A. SuperFlex non fa parte della memoria: l'uscita è una nuvola di punti.

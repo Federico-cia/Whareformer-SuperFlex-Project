@@ -1,3 +1,8 @@
+> **Documento storico di architetture precedenti.** Il metodo corrente è il [banco di viste](../../docs/METODO.md).
+> Principi causali e confronti restano documentati nel loro contesto; questa pagina non è il piano di lavoro attuale.
+
+---
+
 # Contratto del ciclo Whareformer–SuperFlex
 
 Consolidato il 22 novembre 2026. Sequenza tecnica corrente; esiti in [STATO_LAVORO](STATO_LAVORO.md), fasi in [ROADMAP](ROADMAP.md), attività in [TODO](TODO.md).

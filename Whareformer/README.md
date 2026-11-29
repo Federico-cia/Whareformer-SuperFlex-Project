@@ -1,3 +1,10 @@
+> **Contributo storico preservato.** Il testo originale di Federico riportato sotto descrive il collegamento
+> track–geometria e i piloti di quella fase. I suoi “Next steps” non sono la checklist della consegna corrente.
+> Il metodo attuale è il [banco di viste con calibrazione](../docs/METODO.md);
+> l'ingresso eseguibile è [pipeline/](../pipeline/README.md).
+
+---
+
 # Whareformer – Tracking and Geometry Integration
 
 ## Objective

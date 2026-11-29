@@ -1,3 +1,8 @@
+> **Documento storico di architetture precedenti.** Il metodo corrente è il [banco di viste](../../docs/METODO.md).
+> Principi causali e confronti restano documentati nel loro contesto; questa pagina non è il piano di lavoro attuale.
+
+---
+
 # Memoria geometrica: opzione A e scelta dei parametri sul sistema completo
 
 *Metodo consolidato il 22 novembre 2026. Decisioni in REGISTRO_DECISIONI.md; stato e attività correnti nei documenti omonimi. La cronologia precedente è conservata nell’archivio.*

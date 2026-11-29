@@ -1,19 +1,18 @@
-"""Sezione «correzione»: calibrazione di Federico dei logit di Whareformer congelato, z' = z + m·(b − w·d).
+"""Calibrazione esterna dei logit del matcher congelato: z' = z + m*(b - w*d).
 
-Stimatore: contributi/federico_calibrazione_bw_20261128/reconstructed_fit_bw.py (funzioni `fit` e `ce` usate senza
-modifiche: cross-entropy softmax media + L2 0,001 su b e su w riscalato con la mediana delle distanze positive di
-addestramento, L-BFGS-B, w ≥ 0). Esempi costruiti dall'export della memoria definitiva (D24, fissato il 28 novembre):
-  - un esempio per detection con almeno una distanza geometrica valida (track candidata con descrittore pubblicato);
-  - logit = logit originali del matcher [Nuova track, track candidate...]; distanze = [nessuna, d per track] (m = 1
-    dove la distanza esiste);
-  - risposta giusta = la track abbinata al nome dell'oggetto (abbinamento IDF1 su W0, come nella valutazione) se è
-    fra le candidate, altrimenti «Nuova track».
-Matching dei target separato: solo sviluppo per il fit, solo test per la valutazione oracle.
-Addestramento sui frame precedenti a correzione.frame_fine_addestramento (default: valutazione.frame_inizio_test,
-D22); valutazione sui frame successivi (test): cross-entropy e accuratezza oracle per base, solo b, b + w, decisioni
-cambiate. Effetto sul tracking (IDF1/mPCL): sezione «tracking» in modalità attiva con tracking.peso = auto.
+Si riusano senza modifiche `fit` e `ce` del contributo ricostruito di Federico:
+cross-entropy media, regolarizzazione L2 e vincolo w >= 0. Una detection con almeno una
+coppia geometrica valida produce un esempio; Nuova track è la prima colonna senza geometria.
 
-Prodotti: parametri_bw.json, esempi_addestramento.jsonl, esempi_test.jsonl, correzione.json, correzione.md.
+Il matching nome->track che genera i target del fit legge SOLO frame di sviluppo.
+Gli esempi di test usano un matching separato sul test, esclusivamente per la valutazione
+oracle. Se il target non è candidato, la classe è Nuova track. I logit provengono da W0.
+Un eventuale intervallo fra fine training e inizio test non entra in nessuna delle due parti.
+CE e accuratezza offline non misurano il feedback sulle associazioni: questo richiede
+la sezione tracking in modalità attiva. Il caso w=0 è valido e applica soltanto il bias.
+
+Prodotti: parametri_bw.json, esempi_addestramento.jsonl, esempi_test.jsonl,
+correzione.json e correzione.md. Il protocollo completo è in PROTOCOLLO_VALUTAZIONE.md.
 """
 import importlib.util
 import json

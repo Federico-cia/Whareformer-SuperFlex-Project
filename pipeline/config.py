@@ -1,7 +1,8 @@
-"""Configurazione della pipeline: un file YAML versionato, valori predefiniti qui, nessun valore nascosto.
+"""Configurazione versionata: valori di base, file YAML e override espliciti.
 
-La configurazione effettiva (predefiniti + file + modifiche da riga di comando) viene salvata nella
-cartella della run insieme al suo hash; ogni sezione registra l'hash della parte che la riguarda.
+La configurazione effettiva è salvata nella run; ogni sezione registra la parte pertinente.
+I parametri costanti del descrittore e del banco sono documentati nel metodo e nei moduli
+che li implementano; non tutte le costanti del metodo sono opzioni del file YAML.
 """
 import copy
 import hashlib

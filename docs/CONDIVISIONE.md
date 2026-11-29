@@ -1,9 +1,13 @@
-# Condivisione del progetto
+# Contenuto distribuito e collaborazione
 
-La repository contiene codice mantenuto, configurazioni di esempio, memoria corrente, storia scientifica ed evidenze numeriche selezionate. README è l'ingresso unico. I contributi e i risultati di Federico in Whareformer restano attribuiti e preservati.
+Il [README](../README.md) è l'ingresso del progetto. La repository contiene codice, configurazioni,
+verifiche leggere e documentazione. Dataset, checkpoint, nuvole complete e credenziali restano esterni.
+Acquisizione e formato degli input sono nella [guida dei dati](../pipeline/DATI_E_RIPRODUZIONE.md).
 
-Dati RGB/maschere, feature, nuvole, mesh complete, checkpoint e credenziali non fanno parte di questo aggiornamento. [Asset richiesti](../context/evidence/ASSET_ESTERNI.md); i pacchetti dati si condividono separatamente rispettando le fonti originali. Il piccolo verificatore diagnostico JSON è un artefatto dichiarato del prototipo, non un checkpoint neurale.
+La versione corrente è sul ramo `pipeline-finale`. I contributi originali sono attribuiti e conservati;
+il loro ruolo è distinto dalla pipeline attuale nell'[indice storico](STORIA_E_PROVENIENZA.md).
 
-Prima della pubblicazione: python tools/build_publication_inventory.py, python tools/check_repository.py, node tools/check_map.cjs e test pertinenti. Controllare la lista dei file e la base remota, mantenendo i contributi successivi del collega. Nessun force push.
-
-La pubblicazione non certifica efficacia scientifica: [stato e limiti](../context/memory/STATO_LAVORO.md). [Memoria](../context/memory/README.md) · [Evidenze](../context/evidence/README.md).
+Prima di aggiornare il ramo, controllare modifiche e inventario, eseguire `python tools/check_repository.py`,
+`node tools/check_map.cjs` e i controlli pertinenti al cambiamento. Le modifiche ai commenti non cambiano
+il metodo, ma cambiano l'impronta del codice: ricevute di run e commit scientifico vanno conservati insieme.
+La pubblicazione usa un push normale; non implica un merge su main o nuove conclusioni sperimentali.
