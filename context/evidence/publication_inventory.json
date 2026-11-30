@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-11-30",
-  "base_commit": "eb60c95df04f0d7d6df80be4ce970e801be5db6b",
+  "base_commit": "86205c5bdd3bb0b95b92eb6fbb5f366ae8f57f27",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -2603,6 +2603,11 @@
       "path": "results/readme_20261130/README.md",
       "bytes": 2444,
       "sha256": "aba79051fe2808ea2d14e94770d8e8b135d6e62fe60a304d64c7bc0eb0bcdde6"
+    },
+    {
+      "path": "results/readme_20261130/VERIFICA_FINALE.json",
+      "bytes": 355,
+      "sha256": "d359a4a132c12aa29c22a5f715f1c087bc1e36597eb3a3f430a4cbbfeab0c275"
     },
     {
       "path": "results/readme_20261130/dati_figure.json",

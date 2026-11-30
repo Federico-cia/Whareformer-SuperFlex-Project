@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "png_verified": 12,
+  "svg_verified": 10,
+  "readme_anchors": "valid",
+  "figure_regeneration": "passed in isolated copy",
+  "result_tables": "4 verified",
+  "repository": {
+    "links": 908,
+    "sources": 110,
+    "hashes": 561,
+    "errors": 0
+  },
+  "main_before": "f239ecdb1bc33404cd74baa91e24ec5cf1a950bc"
+}
