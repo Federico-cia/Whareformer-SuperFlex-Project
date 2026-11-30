@@ -1,0 +1,19 @@
+{
+  "riferimento": "Whareformer_Poster_A0_Revisionato.pptx",
+  "sha256_riferimento": "964a0dcbf7cb57442880d10ad5bb8e1b7bc52b10a7f18200da9297908d53bf96",
+  "font": "Times New Roman",
+  "angoli": "netti, nessun arrotondamento",
+  "palette": {
+    "testata": "#D99694",
+    "titoli": "#953734",
+    "pannelli_rosa": "#F2DCDB",
+    "fasce_azzurre": "#DBEEF4",
+    "testo": "#000000",
+    "blu_scuro": "#0B3447",
+    "baseline": "#377E9D",
+    "banco": "#10A496",
+    "correzione": "#D96B4C"
+  },
+  "criterio": "Colori verificati negli XML del PPTX e nei pixel del suo render. Times New Roman e assenza di arrotondamenti sono richieste esplicite di Marco.",
+  "tipografia_GitHub": "Il testo Markdown usa il font della piattaforma; HTML e figure controllate usano Times New Roman."
+}

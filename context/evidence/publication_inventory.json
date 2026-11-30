@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-11-30",
-  "base_commit": "cab840b4a2aa4eb86456ad826240ba6945d43b7c",
+  "base_commit": "29de68d3dc33a1a31e33ad682549494509b7c820",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4973,
-      "sha256": "f7af02b513b4470b01b5945303b086e42250e311d0a5b1e8fdef3d5664a2ec54"
+      "bytes": 23311,
+      "sha256": "3a2f1e3a8d95007aba6eb947767f0661ed101f3c69ee93b69701405459e2c908"
     },
     {
       "path": "SuperFlex/.gitignore",
@@ -308,6 +308,131 @@
       "path": "Whareformer/results/P01_01/whareformer_config.yaml",
       "bytes": 2619,
       "sha256": "5f8845ce7a331349c1902ddca16e5a4db173193e137e6345c9f48a90f5c06eeb"
+    },
+    {
+      "path": "assets/readme/README.md",
+      "bytes": 2332,
+      "sha256": "17bd2d618eabe0a36f1aee5cefe58f9674953e0252d5003b91377d18f2be761c"
+    },
+    {
+      "path": "assets/readme/STILE_POSTER.json",
+      "bytes": 797,
+      "sha256": "8c76f61cbb9be236dd451352985b40b1f15d87c2e8fa4a76c7bf70b60c34b3d6"
+    },
+    {
+      "path": "assets/readme/copertina.png",
+      "bytes": 40838,
+      "sha256": "03e89c36a80b55216e1fb79dd3d1a83720495630a32e6465dc5564ecde5a8017"
+    },
+    {
+      "path": "assets/readme/copertina.svg",
+      "bytes": 1183,
+      "sha256": "a9038f3f571c3454a80bb1f15a3a358bc9c3b35ea07ba3f6b068caaa611e88ac"
+    },
+    {
+      "path": "assets/readme/fusione_tagliere.png",
+      "bytes": 297658,
+      "sha256": "bdbe999a1007f72a38f51cd5d5848428cf82de7a05040cd954f4bebe9f9941bc"
+    },
+    {
+      "path": "assets/readme/fusione_tagliere.svg",
+      "bytes": 362758,
+      "sha256": "57ce043a25039e5c201fd8ea06e45e2fe1778de70c7b2737293ba1655d581e98"
+    },
+    {
+      "path": "assets/readme/genera_figure.py",
+      "bytes": 10482,
+      "sha256": "1736993a930ac1fdb0332164755db78aece87dbf43fd16cf12180190a288460b"
+    },
+    {
+      "path": "assets/readme/pipeline.png",
+      "bytes": 123380,
+      "sha256": "00252fbbba9e50d37cd08d9541b6ddb6ee717b6bb477500270d0e694107ba796"
+    },
+    {
+      "path": "assets/readme/pipeline.svg",
+      "bytes": 5928,
+      "sha256": "2d42504641c23dd519ea3a4f7b190c443b662b61faf68becf6b14a46a1dfdd8b"
+    },
+    {
+      "path": "assets/readme/protocollo.png",
+      "bytes": 56922,
+      "sha256": "0834cce98502f88af180b7cd4180ee82ba500d2902d634363af0d7f5d192a832"
+    },
+    {
+      "path": "assets/readme/protocollo.svg",
+      "bytes": 2231,
+      "sha256": "e2de52806bd9f4b8b8d5ab73748675dc726c2737109990d64e487b5d85bcb746"
+    },
+    {
+      "path": "assets/readme/ranking_test.png",
+      "bytes": 92304,
+      "sha256": "b4600b2cac54d31f750557da52c6bfd186d61503418094db3e80c8762679ff4b"
+    },
+    {
+      "path": "assets/readme/ranking_test.svg",
+      "bytes": 88460,
+      "sha256": "2ceb229c1ebd6747d68709a1d5fffe89d326be1b31d28c679758d5e4146251b7"
+    },
+    {
+      "path": "assets/readme/risultati_per_oggetto.png",
+      "bytes": 159232,
+      "sha256": "e7f16b7d914f2072db311db0a2f1a25877d11bbc8da3f4c067bc4baec21e10e0"
+    },
+    {
+      "path": "assets/readme/risultati_per_oggetto.svg",
+      "bytes": 129392,
+      "sha256": "865a6583a350b8d7b3be1b0eebd845f084a19554355041107987a176ba38b15c"
+    },
+    {
+      "path": "assets/readme/scelta_memoria_sviluppo.png",
+      "bytes": 87888,
+      "sha256": "35170aed1b3ce4674d449c7f75602f447ee51b565252efa2b0ec163474be07d4"
+    },
+    {
+      "path": "assets/readme/scelta_memoria_sviluppo.svg",
+      "bytes": 92624,
+      "sha256": "9c5bd69c8f842b7da5f3cbaf64bf0eb1d426c5643bddee252a5760d0a307d53b"
+    },
+    {
+      "path": "assets/readme/superflex_rubinetto.png",
+      "bytes": 168126,
+      "sha256": "a31c1011bbdf36a6442a4a43d496b5bcb03506a0e48dfdf10a2f8a54048560b7"
+    },
+    {
+      "path": "assets/readme/superflex_rubinetto_poster.png",
+      "bytes": 194228,
+      "sha256": "d3e7de80b2cdfe40de8e599d92119e23a80eea68620c5193b70e09f9c4b5fbf2"
+    },
+    {
+      "path": "assets/readme/superflex_rubinetto_poster.svg",
+      "bytes": 674565,
+      "sha256": "a8e68850415f25352e31a23e8a1571104863d6d75ec0a291d4af115312658156"
+    },
+    {
+      "path": "assets/readme/superflex_tagliere.png",
+      "bytes": 163263,
+      "sha256": "73a86fa2bd174d159841e0ca95332236a99ae6d84dbc43f326228fb9ff9b610a"
+    },
+    {
+      "path": "assets/readme/superflex_tagliere_poster.png",
+      "bytes": 189941,
+      "sha256": "42558a6348c2f82594c00ab39ebbcdce6b82c76219514361d0eb6ae9b24b6ca7"
+    },
+    {
+      "path": "assets/readme/superflex_tagliere_poster.svg",
+      "bytes": 655124,
+      "sha256": "dc7401f7e02e015025d1b1465db3a5c7bf2d5e5afecdb50c2db23282816cc851"
+    },
+    {
+      "path": "assets/readme/tracking_test.png",
+      "bytes": 110922,
+      "sha256": "2cc24055e0f35e0b2636bf96bf0adbb2182c2b673429005cbbcdda34e3a3c7c0"
+    },
+    {
+      "path": "assets/readme/tracking_test.svg",
+      "bytes": 101680,
+      "sha256": "ff226d1ab3b8cb01e7caae5724ad1d010c4a53fc3660520eb0483de15c119de5"
     },
     {
       "path": "configs/README.md",
@@ -1795,6 +1920,11 @@
       "sha256": "b2c19121a467c8b5fc6dcab8db0d41d242b3c64de173d45052b1efabe0438663"
     },
     {
+      "path": "docs/README_INTEGRATION_20261130.md",
+      "bytes": 2019,
+      "sha256": "356b87668bc47c539e6ec7f78a73ccb93b3389f53ddbfd6dbf0f1ee96201572a"
+    },
+    {
       "path": "docs/REVISIONE_CORREZIONI_20261128.md",
       "bytes": 6274,
       "sha256": "7c05caac222cd0f13071f7fa9e2ecc0a728651a04fb5ade0b31a83fe1405de1d"
@@ -2463,6 +2593,56 @@
       "path": "results/final/tables/tracking_test.csv",
       "bytes": 321,
       "sha256": "fa412f8496a6e897b866ed3f63c07f7d3bf4883bdf6b0590ad7c5298b046d9cb"
+    },
+    {
+      "path": "results/readme_20261130/PROVENIENZA.json",
+      "bytes": 2865,
+      "sha256": "04b971ea99f401762b70908433384a8d2d760ce12328fb7f5c1249d967b64a73"
+    },
+    {
+      "path": "results/readme_20261130/README.md",
+      "bytes": 2444,
+      "sha256": "aba79051fe2808ea2d14e94770d8e8b135d6e62fe60a304d64c7bc0eb0bcdde6"
+    },
+    {
+      "path": "results/readme_20261130/dati_figure.json",
+      "bytes": 1733,
+      "sha256": "14bc3a4244855c48b5e88e437ec79c6849699a1b88a8a197d05d5df4d8de5612"
+    },
+    {
+      "path": "results/readme_20261130/fonti/esempi_superflex.txt",
+      "bytes": 2972,
+      "sha256": "a5363c9e182249baaba2483b23d904a670da37df18927336898af62b24c19c48"
+    },
+    {
+      "path": "results/readme_20261130/fonti/storia_memorie.txt",
+      "bytes": 3867,
+      "sha256": "f2022e346df4c49260ae205c51745558e52a222018a70f3a58625345eed0d4b8"
+    },
+    {
+      "path": "results/readme_20261130/fonti/sviluppo_30pct.txt",
+      "bytes": 2206,
+      "sha256": "e7e9d56e29e05501d946e65ec493bd08755826722841d89ca4b255e5d4235613"
+    },
+    {
+      "path": "results/readme_20261130/fonti/sviluppo_7pct.txt",
+      "bytes": 4329,
+      "sha256": "8626fc96bd4049b1ceda3043fe186096067705ed60a8e32e650e87036ccd080c"
+    },
+    {
+      "path": "results/readme_20261130/fonti/tagliere_istantanee.npz",
+      "bytes": 377738,
+      "sha256": "443e0da2a753baed7b51cdd535fa9ef1fbcf20af3a1ec5eea8c396f7ef28aadb"
+    },
+    {
+      "path": "results/readme_20261130/fonti/tagliere_provenienza.json",
+      "bytes": 1236,
+      "sha256": "406429a51484eef5fdd983b39fed12336420fe082d193259b246439914309921"
+    },
+    {
+      "path": "results/readme_20261130/varianti_sviluppo_7pct.csv",
+      "bytes": 383,
+      "sha256": "774d7aa8508912333cf98281611ce76f08fff76a989f32b265eb0c928584b6a4"
     },
     {
       "path": "results/revisione_20261128/README.md",

@@ -1,0 +1,21 @@
+# Varianti della memoria sui blocchi nuovi — job 796397 + rianalisi 796939 (28 novembre 2026)
+
+Replay di 5 memorie + 3 uscite senza fusione lungo le associazioni della run 794374, su v2 + 55 blocchi nuovi (39 938 nuvole valutate, ~30% di P01_01). [Tabella](tabella.md), `analysis.json`, 44 [tavole](tavole/INDICE.md), coppie di 3 uscite in `coppie/`, [controllo](controllo_ri_identificazione.py) ([esiti](controllo_ri_identificazione.json)).
+
+## Esito con il criterio fissato in D20 (track giusta assente da > 2 s, 845 detection, caso 7,5%)
+
+Banco di viste 14,1% (unico significativamente sopra il riferimento, +2,1/+37,1); banco + vista recente 10,4%; altri 3,4–7,3%; memoria fusa 3,4%. Su tutte le detection: ultima vista 87,3%, banco + recente 76,2%, banco 63,3%, memoria fusa 16,0% (era 46,7% sul primo 7%: la memoria fusa peggiora col tempo).
+
+## Il criterio D20 era definito male
+
+Controllo dei casi: nell'**89,7%** dei 845 casi l'oggetto (stesso nome) era stato visto meno di 2 s prima, ma su **un'altra track** di W0 (W0 li assegna alla track «giusta» solo nel 9,9% dei casi): non sono ritorni dopo un'assenza, sono doppioni di track. Lì la geometria sceglie spesso la track che contiene davvero l'oggetto in quel momento (ultima vista: vincente con lo stesso nome nel 63% degli errori, coincide con la scelta di W0 nel 62%), e l'etichetta IDF1 lo conta come errore. Correzione: l'assenza va misurata sull'**oggetto** (ultima detection con lo stesso nome, su qualunque track), non sulla track abbinata.
+
+**Ri-identificazione vera** (oggetto assente > 2 s, 89 casi, di cui 23 oltre 60 s; caso 6,6%; IC per bootstrap sui casi):
+
+| Uscita | Track giusta al 1° posto | Differenza dalla memoria fusa |
+|---|---|---|
+| **banco di viste** | **38,2%** (28,1–48,3) | +15,7 / +38,2 |
+| ultima vista | 23,6% (15,7–32,6) | +3,4 / +21,3 |
+| memoria fusa (riferimento) | 11,2% (5,6–18,0) | — |
+
+Le altre memorie fuse non sono state rianalizzate con la definizione corretta (coppie rimaste sull'HPC). Limiti: 89 casi, un video, bootstrap sui casi (meno prudente di quello sui tratti), definizione corretta dopo aver visto i dati (correzione di un errore di definizione, non scelta dei parametri).

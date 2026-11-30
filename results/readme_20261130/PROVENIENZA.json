@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "integration_base": "29de68d3dc33a1a31e33ad682549494509b7c820",
+  "approved_draft_base": "a42df16c98243732e4ba3dac9bbf4bd16fc7f8af",
+  "scope": "README figures and historical development evidence. Final results remain canonical in results/final/.",
+  "files": [
+    {
+      "path": "results/readme_20261130/fonti/sviluppo_7pct.txt",
+      "sha256": "8626fc96bd4049b1ceda3043fe186096067705ed60a8e32e650e87036ccd080c",
+      "bytes": 4329
+    },
+    {
+      "path": "results/readme_20261130/fonti/sviluppo_30pct.txt",
+      "sha256": "e7e9d56e29e05501d946e65ec493bd08755826722841d89ca4b255e5d4235613",
+      "bytes": 2206
+    },
+    {
+      "path": "results/readme_20261130/fonti/storia_memorie.txt",
+      "sha256": "f2022e346df4c49260ae205c51745558e52a222018a70f3a58625345eed0d4b8",
+      "bytes": 3867
+    },
+    {
+      "path": "results/readme_20261130/fonti/esempi_superflex.txt",
+      "sha256": "a5363c9e182249baaba2483b23d904a670da37df18927336898af62b24c19c48",
+      "bytes": 2972
+    },
+    {
+      "path": "results/readme_20261130/fonti/tagliere_istantanee.npz",
+      "sha256": "443e0da2a753baed7b51cdd535fa9ef1fbcf20af3a1ec5eea8c396f7ef28aadb",
+      "bytes": 377738
+    },
+    {
+      "path": "results/readme_20261130/fonti/tagliere_provenienza.json",
+      "sha256": "406429a51484eef5fdd983b39fed12336420fe082d193259b246439914309921",
+      "bytes": 1236
+    },
+    {
+      "path": "results/final/raw/p01_01_finale/valutazione/valutazione.json",
+      "sha256": "81005c02aff2ea5fe0cc1ce63354471fb532ef3bf8cf4d5b7fd1b4896e0d4ee8",
+      "role": "canonical final summary, unchanged"
+    },
+    {
+      "path": "results/final/raw/p01_01_finale_ultima_vista/valutazione/valutazione.json",
+      "sha256": "8bcfcfb0d6cd173da36c0fd2b375ea22dc168541ef7a4de114a21558e33df61c",
+      "role": "canonical final summary, unchanged"
+    },
+    {
+      "path": "results/final/raw/p01_01_finale_banco_recente/valutazione/valutazione.json",
+      "sha256": "a047bf9e7137a4dd1178e5c0ea1036ddf5475ce3b6a7b75972f2f12c23434719",
+      "role": "canonical final summary, unchanged"
+    },
+    {
+      "path": "results/final/raw/p01_01_finale_solo_b2/valutazione/valutazione.json",
+      "sha256": "f5262e4c9144350e9e1a6a2fc9a8f14067962a3bab8b913d33dd6e54599411d3",
+      "role": "canonical final summary, unchanged"
+    },
+    {
+      "path": "results/final/raw/p01_01_finale/correzione/correzione.json",
+      "sha256": "a5d80d8efffd27a88774f3f103c655640ebf06902fe3b0ac7f761062599665a3",
+      "role": "canonical final summary, unchanged"
+    },
+    {
+      "path": "results/final/raw/p01_01_finale/correzione/parametri_bw.json",
+      "sha256": "5248063c1e637dd734514e88f9ba73d55d7fa95b71ecad13b4b080d60b61caf1",
+      "role": "canonical final summary, unchanged"
+    }
+  ]
+}

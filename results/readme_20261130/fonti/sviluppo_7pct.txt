@@ -1,0 +1,48 @@
+# Varianti della memoria — esiti del job 795639 (27 novembre 2026)
+
+Job `cv_mem_var` 795639, COMPLETED (circa 4 h 15 min, 8 CPU). Replay delle varianti ([D20](../../REGISTRO_DECISIONI.md), [job](../../strumenti_hpc/varianti_memoria/LEGGIMI.md)) lungo le associazioni della run 794374, sulle 8106 nuvole v2 (7% di P01_01). Uscite in `out_795639/` ([tabella](out_795639/tabella.md), `analysis.json`, coppie e istantanee per variante).
+
+**Fedeltà:** il riferimento riproduce la run live esattamente (67 061 coppie su 67 061, differenza massima 0,0). Tutte le varianti: 8106 aggiornamenti accettati, nessun descrittore mancante.
+
+## Classifica (track giusta al 1° posto, 7176 detection comuni)
+
+| Variante | Top-1 (IC 95%) | Diff. vs riferimento | <2 s (7088) | 2–60 s (61) | >60 s (27) | Con scala |
+|---|---|---|---|---|---|---|
+| ultima vista | 90,6% (59,0–92,0) | +11,9 / +49,9 | 91,5% | 21,3% | 14,8% | 96,8% |
+| banco di viste | 76,4% (57,9–86,9) | +4,4 / +36,8 | 76,8% | 41,0% | 37,0% | 86,5% |
+| frame oggetto y = 60 | 55,1% | −10,1 / +12,5 | 55,5% | 19,7% | 22,2% | 81,5% |
+| τ = 0,95 | 53,3% | +1,5 / +9,2 | 53,5% | 44,3% | 22,2% | 65,1% |
+| conferma 3 s | 48,4% | −7,9 / +6,7 | 48,5% | 45,9% | 18,5% | 61,6% |
+| top50 | 47,9% | −7,0 / +9,7 | 48,3% | 21,3% | 11,1% | 66,3% |
+| riferimento | 46,7% (40,3–73,4) | — | 46,8% | 44,3% | 14,8% | 49,7% |
+| frame oggetto y = 360 | 45,7% | −15,7 / +6,5 | 46,1% | 6,6% | 14,8% | 69,8% |
+| conferma 3 s + tetto + λ 1e-2 | 44,9% | −10,5 / +5,9 | 45,3% | 11,5% | 7,4% | 66,1% |
+| conferma 3 s + λ 3e-2 | 44,4% | −10,2 / +6,2 | 44,8% | 16,4% | 3,7% | 67,8% |
+| frame oggetto y = 180 | 39,7% | −21,6 / +7,6 | 40,1% | 9,8% | 14,8% | 71,5% |
+
+Caso: 15,0%. Fasce = tempo dall'ultima associazione della track giusta. IC per bootstrap sui tratti continui (asimmetrici: pochi tratti lunghi dominano).
+
+## Lettura
+
+1. **Le alternative senza fusione battono tutte le memorie fuse**, con differenze il cui intervallo esclude lo zero (ultima vista, banco). Nessuna regola di conferma o oblio porta la memoria fusa vicino a loro; solo τ = 0,95 è significativamente, ma di poco, meglio del riferimento.
+2. **Il criterio fissato è dominato dai casi banali:** 7088 detection su 7176 hanno la track giusta vista meno di 2 s prima, dove l'ultima vista è praticamente la stessa nuvola. Nei ritorni dopo assenza (88 casi in tutto) il quadro cambia: 2–60 s memoria fusa e τ 0,95 ≈ 44%, banco 41%, ultima vista 21%; oltre 60 s banco 37%, gli altri ≤ 22%. Troppo pochi casi per decidere.
+3. **La scala aggiunge molto**, soprattutto alle varianti a viste.
+
+## Punti morti del tagliere ([tavola](tavola_tagliere.png), [script](tavola_tagliere.py))
+
+| Variante | Esito sulla copia ruotata |
+|---|---|
+| riferimento, conferma 3 s | resta confermata fino alla fine (due rettangoli sovrapposti) |
+| τ = 0,95 | dopo u1200 un solo rettangolo: la ricerca globale ha riallineato (contrario alla previsione) |
+| λ 3e-2 | a u1200 un solo rettangolo; dopo la lunga assenza (frame 38 812) memoria quasi azzerata |
+| tetto + λ 1e-2 | copia ancora presente a u1200; dopo l'assenza memoria azzerata |
+| frame oggetto y = 180 / 360 | la vecchia posa esce dai confermati (un solo rettangolo ruotato) e la memoria sopravvive all'assenza |
+| frame oggetto y = 60 | la vecchia posa esce, ma la memoria si riduce alla sola parte vista di recente (fino a ~1200 punti) |
+
+Eliminare i fantasmi è possibile (orologio dell'oggetto, y = 180–360), ma **non migliora la classifica**: il limite del segnale D2 non sono le copie, ma il confronto fra una vista parziale e una forma fusa più completa.
+
+## Limiti
+
+Un video, 7% delle osservazioni, identità definite dai nomi, etichetta IDF1 a posteriori; scelte di sviluppo su P01_01. Le fasce di ritorno dopo assenza hanno 61 e 27 casi.
+
+**Nota di riproducibilità (27 nov).** Rifacendo in locale (numpy 1.26/scipy 1.15) gli aggiornamenti della memoria di riferimento: tagliere, sedano, rubinetto, cassetto identici bit per bit al 795639; carota identica fino all'aggiornamento 1200, poi lo stato finale diverge (3761 contro 3925 punti); coltello finale 663 contro 729. Non dipende dall'intreccio delle track; causa probabile: versioni diverse delle librerie fra PC e HPC (non verificata). I confronti vanno fatti sempre nello stesso ambiente.

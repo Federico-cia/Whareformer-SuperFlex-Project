@@ -1,91 +1,295 @@
-# Memoria geometrica a viste per Whareformer
+# Geometric View Memory for Whareformer
 
-Progetto di Computer Vision — Marco Lazzeri e Federico Ciacio.
+**Marco Lazzeri and Federico Ciacio** - Computer Vision project, Bocconi University
 
-Studiamo se la forma 3D osservata aiuta a riconoscere un oggetto quando ricompare dopo un'assenza nei video
-EPIC-KITCHENS. A Whareformer preaddestrato aggiungiamo un **banco di descrittori geometrici per track** e una
-calibrazione esterna dei punteggi di associazione. Le reti restano congelate.
+![Geometric view memory for Whareformer - shape-based association in egocentric video.](assets/readme/copertina.png)
 
-**Stato:** implementazione e regressioni locali verificate; valutazione finale HPC da acquisire.
-Le verifiche software disponibili non dimostrano un miglioramento di IDF1 o mPCL.
+[Overview](#overview) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)
 
-## Percorso di lettura
+## Overview
 
-1. [Metodo e contributo del gruppo](docs/METODO.md).
-2. [Risultati disponibili, verifiche e risultati HPC attesi](results/README.md).
-3. [Dati e riproduzione](pipeline/DATI_E_RIPRODUZIONE.md), poi [sezioni e comandi](pipeline/README.md).
-4. [Protocollo di valutazione](pipeline/PROTOCOLLO_VALUTAZIONE.md).
+This project investigates whether observed 3D shape provides useful evidence for object association in long egocentric videos. We extend pretrained [Whareformer](https://github.com/JacobChalk/Whareformer), which associates objects through appearance and 3D position, with a causal memory of geometric view descriptors. All neural networks remain frozen.
 
-## Metodo corrente
+The final representation is a **view bank**: each track stores descriptors of individual observations, and a query is compared with its closest stored view. On the evaluated temporal test, the bank ranks the target track first for **46/99 eligible returns (46.5%)**, compared with **21/99 (21.2%)** for the latest view alone. However, the fitted geometric score correction reduces tracking IDF1 from **73.12% to 68.68%**. The experiments therefore distinguish the discriminative value of shape memory from the effectiveness of the tested integration.
 
-Per ogni track conserviamo descrittori D2 di viste ammesse, al massimo una ogni 0,5 s, senza oblio.
-D2 descrive la distribuzione delle distanze fra coppie di punti della nuvola normalizzata.
-La distanza detection→track è il minimo sul banco. Ogni frame consulta la memoria precedente e la aggiorna
-soltanto dopo l'associazione.
+**Evaluation scope:** one video, P01_01, through frame 87,915; results acquired on 30 November 2026. The test is a held-out temporal segment of a video used to train Whareformer. It evaluates our memory and calibration choices within that video, rather than generalization to unseen videos. Target identities follow annotation names.
 
-```mermaid
-flowchart TD
-    I["RGB, maschere VISOR e EPIC-Fields"] --> G["Profondità DA, scala e nuvole per oggetto"]
-    F["Feature e checkpoint ufficiali Whareformer"] --> W["Baseline W0"]
-    G --> M["Replay causale del banco di viste"]
-    W --> M
-    M --> C["Calibrazione b,w sul solo sviluppo"]
-    C --> T["Tracking con banco e correzione geometrica"]
-    F --> T
-    G --> T
-    W --> E["Valutazione: intero tratto e test temporale"]
-    T --> E
-    M --> E
+## Method
+
+![Geometry extraction, comparison with previous-frame view banks, score correction, assignment and subsequent memory update.](assets/readme/pipeline.png)
+
+### Geometry and view descriptors
+
+Object point clouds are obtained from RGB frames, VISOR masks and Depth Anything depth estimates, using EPIC-Fields cameras and scene geometry. An affine transformation aligns monocular depth to the scene reference for each frame: `depth_scene ≈ α · depth_DA + β`. Valid object pixels are then backprojected. EPIC-Fields units are not certified in metres.
+
+Each cloud is represented by a D2 shape descriptor. We select **1,024 points by deterministic farthest-point sampling**, centre the sample, normalize its RMS radius, and sort **16,384 sampled point-pair distances**. Descriptor distance is the mean absolute difference between the two sorted vectors. This construction removes translation, rotation and absolute scale; it remains sensitive to visibility and partial surface coverage.
+
+The final run uses all valid DA pixels (`source`). Earlier paired DA/MoGE experiments used their common valid pixels (`common`); results from these preprocessing policies are kept separate.
+
+### Causal view memory
+
+For each track, the bank retains at most one accepted descriptor every **0.5 s**, without forgetting. Query-to-track distance is the minimum distance to that bank. Lightweight admission checks require a valid cloud and sufficient support; descriptor publication also depends on the configured update gate. These checks do not independently verify identity.
+
+Every detection in frame `t` reads the memory available before that frame. Accepted views are inserted **after assignment** and become available at `t+1`. Diagnostic replay follows W0 associations; active tracking updates memory along its own predicted associations. The final lightweight path uses neither ICP registration nor point-cloud fusion.
+
+### Association scores
+
+We apply an external correction to Whareformer logits:
+
+```text
+z′ = z + m · (b − w · d)
 ```
 
-Il replay W0 genera gli esempi di calibrazione. Il tracking corretto ricostruisce invece la propria memoria
-lungo le proprie associazioni: eventuali divergenze da W0 entrano nel ciclo causale.
-Il confronto è **W0 / solo bias / bias + distanza**. I coefficienti sono stimati sullo sviluppo;
-le metriche del test conservano la storia precedente del tracker e valutano soltanto l'intervallo riservato.
+Here `d` is geometric distance and `m` indicates a valid detection–track comparison. The new-track candidate and pairs without geometry receive no direct correction. The coefficients `b` and `w` are fitted on development data; network weights remain fixed. We compare W0, a separately fitted bias-only correction, and bias plus D2 distance.
 
-## Esecuzione
+Implementation: [view memory](pipeline/memoria_leggera.py), [calibration](pipeline/sections/correzione.py), [tracking](pipeline/sections/tracking.py). The [evaluation protocol](pipeline/PROTOCOLLO_VALUTAZIONE.md) specifies target construction and metric conventions.
 
-La ricetta CPU è in [environment.yml](environment.yml). I prerequisiti esterni sono descritti nella
-[guida dei dati](pipeline/DATI_E_RIPRODUZIONE.md): il clone non include dataset, checkpoint o sorgenti degli autori.
+## Memory development
+
+The initial plan was to reconstruct a persistent object shape with SuperFlex and use it to improve association. Development moved through learned admission, position-dependent states and point-cloud fusion before selecting separate view descriptors. The change addressed two observed difficulties: persistent surface duplicates after motion, and the mismatch between a partial query and an accumulated shape.
+
+The table records all memory designs, including proposals that were not adopted. These stages are not a controlled factorial study; numerical comparisons are reported separately below.
+
+| Design | Representation | Evidence and subsequent decision |
+|---|---|---|
+| **1. Two-view SuperFlex FIFO** | The two latest meshes per oracle-associated track; minimum D2 distance | Initial calibration pilot on 66 examples. Preserved as a historical experiment. |
+| **2. Single shape with learned admission** | Register observations, verify admission, accumulate weighted points | Implemented prototype; admission reliability on real video remained unvalidated. |
+| **3. Position-state memory, option A** | Separate position states, reprojection checks and a persistent shape | Discontinued because of architectural complexity and difficult error recovery. |
+| **4. Fused point memory** | Object-centred points, camera-pose initialization, ICP/global registration and DenStream-style point weights | Motion could leave persistent confirmed duplicates; fused-shape D2 performed poorly in the extended comparison. |
+| **5. Visibility-aware point memory** | `depth` and `mask` variants count observed versus expected visibility | Retained as reconstruction diagnostics; excluded from the final association path. |
+| **6. Confirmation and forgetting variants** | Delayed confirmation, faster decay, weight caps, object-frame clocks, registration threshold and top50 output | Some variants removed duplicates, but separate-view descriptors achieved better overall development ranking. |
+| **7. Latest view** | D2 of the most recent observation | Strong reference for immediate continuity; weaker on eligible returns. |
+| **8. View bank - selected** | Separate key-view descriptors; minimum distance; no forgetting | Selected on development returns and fixed before the temporal test. |
+| **9. Bank + latest view** | Minimum over the bank and the most recent observation | Retained as an ablation; not selected retrospectively from test results. |
+| **10. Descriptor bank with appearance-style forgetting** | Proposed `FeatureDenStream` clustering of D2 descriptors | Not adopted: forgetting could discard old views needed after long absences. |
+
+### Reconstruction diagnostics
+
+![Single-view SuperFlex example: RGB, observed cloud and reconstructed mesh for a chopping board.](assets/readme/superflex_tagliere_poster.png)
+
+*Single-observation output, frame 3,608. Cloud and mesh use the same view and scale. The example documents reconstruction behaviour, not 3D accuracy or tracking performance. [Selection procedure and provenance](results/readme_20261130/fonti/esempi_superflex.txt).*
+
+<details>
+<summary>Additional SuperFlex example</summary>
+
+![Single-view SuperFlex example for a tap at frame 4,092.](assets/readme/superflex_rubinetto_poster.png)
+
+These two examples belong to six distinct annotation names selected in hash order from the available archive prefix, without quality filtering. The sample is not representative. Input quality, preprocessing and reconstruction effects are not isolated.
+
+</details>
+
+![Four fused chopping-board memories at the same frame and update, using common projection and scale.](assets/readme/fusione_tagliere.png)
+
+*Development snapshots under identical W0 associations, frame 4,894, update 1,200. All saved points are shown: dark blue denotes confirmed points; light blue denotes tentative points. Forgetting changes the retained surface, but visual cleanup alone does not establish better association. [Snapshot provenance](results/readme_20261130/fonti/tagliere_provenienza.json).*
+
+### Experiments behind the final choice
+
+The initial replay used **8,106 clouds** and **7,176 common eligible detections**, approximately 7% of the video’s observations. Latest-view and view-bank descriptors achieved 90.6% and 76.4% overall top-1 ranking, versus 46.7% for the fused reference. However, 7,088/7,176 cases followed a target-track observation within 2 s: the aggregate mainly measured short-term continuity.
+
+<details>
+<summary>All eleven outputs in the initial development comparison</summary>
+
+| Output | Change from the reference | Overall top-1 |
+|---|---|---:|
+| Latest view | Most recent observation only | 90.6% |
+| View bank | Separate view descriptors | 76.4% |
+| Object clock, y = 60 | Weight half-life of 60 object frames without reinforcement | 55.1% |
+| Global-search threshold, τ = 0.95 | More frequent global registration | 53.3% |
+| Confirmation after 3 s | Delayed point confirmation | 48.4% |
+| top50 output | Selection by strength and recency | 47.9% |
+| Fused reference | Original confirmation and decay | 46.7% |
+| Object clock, y = 360 | Weight half-life of 360 object frames | 45.7% |
+| Confirmation 3 s + cap 30 + λ = 0.01/s | Weight cap and faster decay | 44.9% |
+| Confirmation 3 s + λ = 0.03/s | Faster decay | 44.4% |
+| Object clock, y = 180 | Weight half-life of 180 object frames | 39.7% |
+
+Uniform-candidate chance was 15.0%. The reference exactly reproduced all 67,061 distances from the original diagnostic run. These figures describe overall development ranking, not object-return accuracy or tracking. Historical gap strata used the subsequently corrected track-absence definition. [Source report](results/readme_20261130/fonti/sviluppo_7pct.txt) and [CSV](results/readme_20261130/varianti_sviluppo_7pct.csv).
+
+</details>
+
+The extended replay used **39,938 clouds** and also tested **τ = 0.95 + object clock y = 60**. Inspection showed that 89.7% of 845 apparent track returns occurred while the same annotation name had been observed on another track within 2 s. We therefore corrected the definition to **absence of the object name across all tracks**. This correction was made after inspecting development data and before the final test.
+
+![Development ranking on 89 eligible object returns: fused memory 11.2%, latest view 23.6%, view bank 38.2%.](assets/readme/scelta_memoria_sviluppo.png)
+
+On the corrected **89 eligible returns**, the bank achieved **38.2%**, latest view **23.6%**, and fused memory **11.2%**; uniform-candidate chance was 6.6%. Historical intervals resample cases, rather than the stretches used in the final test. Other fused variants were not reevaluated under the corrected definition. These results motivated the bank selection; they are development evidence, not final test results. [Extended analysis](results/readme_20261130/fonti/sviluppo_30pct.txt).
+
+## Evaluation
+
+![Temporal protocol: development blocks 0–118 and evaluated test blocks 119–192, with tracker history retained.](assets/readme/protocollo.png)
+
+| Quantity | Evaluated scope |
+|---|---|
+| Memory selection | Development blocks 0–55 |
+| Calibration | Blocks 0–118; frames < 52,741 |
+| Temporal test | Blocks 119–192; frames 52,741–87,915 |
+| Processed prefix | 29,617 annotated frames; 99,209 observations |
+| Cloud availability, prefix | 95,799 / 99,209 = **96.56%** |
+| Tracking test | 11,953 annotated frames; **38,015 observations** |
+| Eligible geometric ranking, test | 30,519 / 38,015 = **80.28%** |
+| Eligible returns, test | **99 detections in 31 stretches**, object absent > 2 s |
+
+Ranking requires the target among at least two candidates with valid geometric distances. The 7,496 excluded test observations have an unmatched or geometrically unavailable target. Cloud availability and ranking eligibility therefore measure different coverage conditions.
+
+Ranking targets use a retrospective name-to-track matching of W0 on the processed prefix. Calibration targets are constructed separately from development data only. Name-based targets are proxies for identity, rather than independent annotations of persistent physical instances. Final ranking intervals use **2,000 stretch-level bootstrap samples**, with fractional credit for exact ties.
+
+**IDF1** measures identity agreement on test observations. **mPCL** follows Whareformer’s temporal consistency evaluator, restricted to test anchors and targets while retaining pre-test history. Unsupported timescales contribute zero under the original convention. These temporally restricted values should not be compared directly with full-video scores.
+
+## Results
+
+### Geometric ranking
+
+![Test return ranking for the view bank, latest view and bank plus latest view, with 95% confidence intervals.](assets/readme/ranking_test.png)
+
+| Memory | Return top-1 | 95% CI | All eligible test detections |
+|---|---:|---:|---:|
+| **View bank - selected** | **46/99 = 46.5%** | 36.4–56.8% | 46.5% |
+| Latest view | 21/99 = 21.2% | 12.1–31.7% | **54.9%** |
+| Bank + latest view | 46/99 = 46.5% | 36.4–56.8% | 50.4% |
+| Uniform-candidate chance | 2.6% expected | — | 2.6% expected |
+
+All three memories share the same detection/candidate/target hash. The observed bank–latest-view difference on returns is **25.25 percentage points**; a paired confidence interval for that difference was not computed. Equal aggregate scores for the two bank variants do not establish equivalent decisions.
+
+Returns account for only **0.324%** of eligible detections. Overall accuracy is consequently dominated by recent observations, where latest-view matching is stronger:
+
+| Object absence | Detections | View bank | Latest view |
+|---|---:|---:|---:|
+| ≤ 2 s | 30,420 | 46.5% | **55.0%** |
+| > 2 s and ≤ 60 s | 73 | **53.4%** | 26.0% |
+| > 60 s | 26 | **26.9%** | 7.7% |
+
+The long-gap result is **7/26 successes**. Across all eligible detections, bank top-3 is **73.74%** and distance AUC is **0.8506**; neither is a tracking metric or a return-only result.
+
+<details>
+<summary>Per-object analysis</summary>
+
+![View-bank top-1 for all 22 annotation names, with sample counts.](assets/readme/risultati_per_oggetto.png)
+
+Detection-weighted top-1 is **46.48%**, compared with an exploratory equal-name mean of **27.85%** across 22 names; no interval was estimated for the latter. Four names account for 73.62% of detections. This heterogeneity does not identify a single failure mechanism. [Full per-object table](results/final/tables/per_object_test.csv).
+
+</details>
+
+### Active tracking
+
+![Test IDF1 and mPCL for W0, separately fitted bias-only correction, and bias plus D2.](assets/readme/tracking_test.png)
+
+| Method | IDF1 ↑ | mPCL ↑ |
+|---|---:|---:|
+| **W0** | **73.12%** | 56.47% |
+| Refit bias only | 71.07% | **57.67%** |
+| Bias + D2 | 68.68% | 55.84% |
+
+The fitted distance correction reduces IDF1 by **4.44 percentage points** and mPCL by **0.63 points** relative to W0. Bias-only and bias-plus-distance models have different fitted intercepts; their difference does not isolate the effect of distance at fixed bias. Tracking confidence intervals are unavailable. The test supports **117 of 145 mPCL timescales**; the remaining 28 contribute zero.
+
+The fit gives `b = −0.619513` and `w = 14.661816`; bias-only gives `b = −1.046264`. With nonnegative distances, the correction is negative on valid pairs, while the new-track candidate receives no direct penalty. This may contribute to altered track creation, but the experiments do not establish a causal explanation for the tracking loss. Lower development cross-entropy did not translate into better test association.
+
+[Result files and provenance](results/final/RESULTS.md) - [Ranking CSV](results/final/tables/reidentification_test.csv) - [Tracking CSV](results/final/tables/tracking_test.csv).
+
+## Reproduction
+
+### Verify the published result tables
 
 ```bash
+python tools/reproduce_results.py --check
+```
+
+This standard-library check verifies source hashes and all four final CSV tables. It does not rerun inference or bootstrap estimation.
+
+### Setup
+
+```bash
+git clone --branch pipeline-finale https://github.com/Federico-cia/Whareformer-SuperFlex-Project.git
+cd Whareformer-SuperFlex-Project
 conda env create -f environment.yml
 conda activate cv-memoria-geometrica
-python -m pipeline --config configs/p01_01.yaml --controlla
-python -m pipeline --config configs/p01_01.yaml
 ```
 
-`--controlla` pianifica senza scrivere file. Il calcolo richiede i dati acquisiti e il blocco che fissa il confine
-sviluppo/test. Per la correzione solo bias usare una nuova run:
+The repository includes project code and selected evidence. Datasets, checkpoints and the original Whareformer source are external. The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) specifies inputs, intermediate formats and access conditions; Whareformer source is pinned to `82dd349957e1f04f92a2979b4c92c2f3fed445c5`. The CPU recipe has not been validated as a fresh end-to-end installation.
+
+### Run the pipeline
 
 ```bash
-python -m pipeline --config configs/p01_01.yaml --imposta run.nome=p01_01_solo_bias --imposta tracking.calibrazione=solo_b
+# Inspect the execution plan without producing outputs
+python -m pipeline --config configs/p01_01_finale.yaml --controlla
+
+# Run after obtaining the required inputs
+python -m pipeline --config configs/p01_01_finale.yaml
+
+# Fit and evaluate a separate bias-only run
+python -m pipeline --config configs/p01_01_solo_bias.yaml
 ```
 
-La pipeline usa i percorsi relativi `data/P01_01/` e registra configurazione, input, codice e prodotti.
-Il collaudo completo dell'ambiente di produzione e delle sezioni GPU/renderer sarà documentato con gli esiti HPC;
-i due ambienti delle verifiche locali sono descritti nei [risultati](results/README.md).
+The [final configuration](configs/p01_01_finale.yaml) fixes the evaluated endpoint at frame 87,915 and the test boundary at frame 52,741. It starts from precomputed geometry. Bias-only and alternative-memory runs reuse compatible W0 and calibration outputs. After the main and bias-only runs, execute the alternatives before producing comparative figures:
 
-## Organizzazione
+```bash
+python -m pipeline --config configs/p01_01_ultima_vista.yaml
+python -m pipeline --config configs/p01_01_banco_recente.yaml
+python -m pipeline --config configs/p01_01_finale.yaml --imposta sezioni.figure=on
+```
 
-| Percorso | Ruolo |
+Sections record configuration, source, environment and product hashes. Original HPC receipts are tied to the run package; new inference produces receipts for the current code revision. See the [complete reproduction guide](docs/RIPRODUZIONE.md), [pipeline commands](pipeline/README.md) and [run provenance](results/final/provenance.json).
+
+To regenerate the five scientific figures from included summaries and selected snapshots, with NumPy, Matplotlib and the requested font available:
+
+```bash
+python assets/readme/genera_figure.py
+```
+
+<details>
+<summary>Recorded configuration, runtime and execution status</summary>
+
+| Component | Evaluated setting |
 |---|---|
-| [pipeline/](pipeline/README.md) | Ingresso corrente, preparazione dei dati, memoria, calibrazione, tracking e valutazione |
-| [configs/](configs/README.md) | Configurazioni riproducibili e modelli di configurazione |
-| [integration_prototype/](integration_prototype/README.md) | Implementazioni di supporto e strumenti di confronto; il nome della cartella è storico |
-| [SuperFlex/src/shape_tools](SuperFlex/README.md) | Libreria geometrica usata dalla pipeline; esperimenti SuperFlex distinti dal metodo corrente |
-| [contributi/](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) | Stimatore di calibrazione riusato e materiale originale attribuito a Federico |
-| [results/](results/README.md) | Accesso alle evidenze, distinguendo risultati scientifici e test software |
-| [docs/](docs/METODO.md) | Descrizione scientifica e provenienza |
-| [context/](context/README.md) | Memoria di progetto e storia, separate dal percorso di valutazione |
-| [Whareformer/](Whareformer/README.md), [mappa_interattiva/](mappa_interattiva/README.md) | Contributi e rappresentazioni di fasi precedenti, conservati come storia |
+| Geometry | DA `source` clouds; precomputed intermediates |
+| Memory | `banco_viste`, `riferimento`, `leggera`; ≤ 1 key view / 0.5 s; no forgetting |
+| Descriptor | FPS 1,024; RMS normalization; 16,384 distances |
+| Tracking | Active; frozen networks; four Torch threads; seed 1311 |
+| Calibration | `b_e_w`; regularization 0.001; development only |
+| Evaluation | Test begins at frame 52,741; 2,000 stretch bootstraps; seed 20261127 |
+| Reconstruction | `tavole: off`; no ICP fusion in the lightweight path |
 
-## Evidenze ancora attese dall'HPC
+| Stage | Recorded elapsed time |
+|---|---:|
+| W0 | 119.1 s |
+| Bank replay under W0 | 13,035.8 s, approximately 3 h 37 min |
+| Active bias + D2 tracking | 14,211.9 s, approximately 3 h 57 min |
+| Active bias-only tracking | 14,640.7 s, approximately 4 h 4 min |
 
-- Collaudo della catena da RGB e del runtime di produzione.
-- Risultati del test: confronti, copertura, incertezza, esempi qualitativi e costi misurati.
-- Export dell'ambiente effettivo e manifest degli intermedi della run valutata.
+The bank stores 3,457 views, at most 685 on one track. Times include input reading, memory management and export, but exclude depth/cloud production. Parallel executions and stage differences prevent interpreting these values as a controlled speed benchmark.
 
-Il test è un segmento temporale di P01_01, video già usato nel training della rete Whareformer: non misura la
-generalizzazione dell'intero sistema a video nuovi. La ricostruzione fusa e SuperFlex sono confronti storici;
-la memoria del metodo corrente è il banco di viste. [Storia e attribuzioni](docs/STORIA_E_PROVENIENZA.md).
+Job 798681 completed the main evaluated stages and timed out during the first bias-only attempt. Job 799615 completed the remaining comparisons, bias-only run `p01_01_finale_solo_b2`, figures and transfer. Blocks 193–215 are outside the evaluated prefix. Environment exports were acquired; fresh-machine reproduction remains unverified.
+
+</details>
+
+## Limitations
+
+The main constraints are the single-video temporal split, name-based identity targets, conditional ranking coverage and small return sample. First occurrences receive an infinite gap in the implementation; the available summaries do not establish whether any eligible returns are first occurrences already matched to an existing track.
+
+Geometric ambiguity arises from partial visibility, depth/alignment errors, scale normalization and possible track contamination. Minimum distance also depends on bank size. The reported reconstruction examples provide no ground-truth 3D accuracy assessment, and the acquired run reuses geometry rather than validating the full chain from RGB.
+
+The negative tracking result applies to the tested external correction. Learning to combine shape with appearance and position, comparing visible surfaces, retaining scale, and bounding bank growth are research directions requiring new development and independent evaluation.
+
+## Repository
+
+| Path | Purpose |
+|---|---|
+| [pipeline/](pipeline/README.md) | Current execution path, memory, calibration and evaluation |
+| [configs/](configs/README.md) | Example configurations |
+| [tests/](docs/ARCHITETTURA.md) | Pipeline and integration regression tests |
+| [tools/](docs/RIPRODUZIONE.md) | Result verification, test runner and publication checks |
+| [results/final/](results/final/RESULTS.md) | Canonical final results, raw summaries, tables, environment and provenance |
+| [results/readme_20261130/](results/readme_20261130/README.md) | Historical development evidence and selected point snapshots |
+| [assets/readme/](assets/readme/README.md) | Figures and rendering script |
+| [integration_prototype/](integration_prototype/README.md) | Supporting implementations and reconstruction comparisons |
+| [SuperFlex/](SuperFlex/README.md) | Geometry utilities and historical reconstruction tools |
+| [contributi/](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) | Attributed calibration contribution |
+| [context/](context/README.md) | Decision history and earlier experiments |
+
+The [existing interactive map](mappa_interattiva/README.md) represents historical option A. The current pipeline is shown above. Supporting historical reports retain their original scope, terminology and language.
+
+## References
+
+- [Whareformer: Learning to Track What is Where in Long Egocentric Videos](https://github.com/JacobChalk/Whareformer) - pretrained tracker, features, checkpoint and evaluator.
+- [SuperFlex: Deformable Superquadrics for Point Cloud Decomposition](https://superflex3d.github.io/) - reconstruction approach explored during development.
+- [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2), [EPIC-KITCHENS](https://epic-kitchens.github.io/), [VISOR](https://epic-kitchens.github.io/VISOR/) and [EPIC-Fields](https://epic-kitchens.github.io/epic-fields/) - depth estimation, video, masks and scene geometry.
+
+Marco developed the geometric memory and P01_01 production/analysis; Federico contributed Whareformer integration and the calibration estimator. The final method reuses the supplied reconstructed `fit` and `ce` functions with [explicit attribution](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md). External code, weights and data remain subject to their original terms.

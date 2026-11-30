@@ -1,0 +1,26 @@
+# Prime immagini delle nuove forme SuperFlex allineate
+
+23 novembre 2026, richiesta di Marco. [Tavola RGB → nuvola → mesh](confronto_nuove_ricostruzioni.jpg), [provenienza e checksum](manifest.json). Output effettivi del job **786329**, non le ricostruzioni storiche delle slide. Nessuna inferenza, modifica della pipeline o nuova esecuzione HPC.
+
+## Recupero e campionamento
+
+Letti i primi 32 MiB del TAR `04_superquadriche/da_allineata/superquadriche_osservazioni_allineate.tar` direttamente da Drive tramite rclone già configurato, in sola lettura. Il prefisso è intenzionalmente incompleto, non è una copia integra del TAR. Recuperati file completi `reconstruction.ply` e `result.json`; scelti i primi sei nomi benchmark distinti in ordine di hash query tra le mesh complete con stato ready nel prefisso, senza filtro qualitativo. Non è un campione casuale rappresentativo delle 8106 forme.
+
+| Oggetto benchmark | Frame | Punti della nuvola |
+|---|---:|---:|
+| chopping board | 3608 | 2270 |
+| tap | 4092 | 1556 |
+| celery | 1064 | 1452 |
+| sink | 4226 | 36527 |
+| drawer | 3282 | 13841 |
+| courgette | 4546 | 1547 |
+
+SHA256 delle sei mesh coincidente con `result.json`; checkpoint robust `5bd1ba98…`, config `ff468f8b…`, seed 42 in tutte le ricevute, coerenti con il job. Il controllo riguarda i membri recuperati, non un nuovo MD5 dell'intero TAR.
+
+Nuvole dalla copia locale v2, RGB/maschera dall'export indicizzato di 8126 osservazioni; join per observation_key e tag SHA256 usato dal generatore. Mesh già denormalizzate in coordinate scena dal worker. Nuvola e mesh ricevono la stessa inversa della posa camera, la stessa rotazione obliqua e la stessa scala per riga. Nessuna registrazione adattata alla mesh, smoothing o modifica della forma. Bounding box arancione ricavato dalla maschera; per la visualizzazione si mostrano al massimo 10000 punti della nuvola. Script riproducibile: [preview_new_aligned_superflex_20261123.py](../../scripts/preview_new_aligned_superflex_20261123.py).
+
+## Osservazione qualitativa e limiti
+
+Le forme nuove non risolvono automaticamente la scarsa fedeltà osservata in precedenza: tagliere molto ispessito, rubinetto trasformato in volumi separati arrotondati, sedano in un volume compatto, lavello senza cavità riconoscibile, cassetto molto semplificato, zucchina in volumi grossolani con componente laterale. Anche le nuvole di ingresso mostrano parzialità, occlusioni e possibili distorsioni; questa tavola non separa le loro cause dall'effetto del modello o del preprocessing. Non quantifica fedeltà sull'intero archivio né utilità dei descrittori per il tracking.
+
+Le immagini sono **forme di singole osservazioni**, non ricostruzioni da memoria multivista. Il successo ready/8106 indica produzione conclusa, non accuratezza geometrica. Restano validi l'[audit e il controllo di equivalenza GPU](../../AUDIT_SUPERFLEX_PAPER_CODICE_20261123.md); nessuna conclusione causale nuova sull'origine degli errori.

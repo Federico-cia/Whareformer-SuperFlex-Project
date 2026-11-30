@@ -1,0 +1,30 @@
+{
+  "derivato_selezionato": "Solo quattro istantanee del tagliere; tutti i punti salvati, nessuna modifica della geometria. PCA dal riferimento u0100.",
+  "fonti": [
+    {
+      "origine": "outputs/varianti_memoria_20261127/out_795639/snapshots_riferimento.npz",
+      "sha256": "8a54dfca58036ebcb1c58affd4d49459a0dba7c6b6e4ebd80c3d290b82f47656",
+      "track": "4",
+      "snapshot": "u1200"
+    },
+    {
+      "origine": "outputs/varianti_memoria_20261127/out_795639/snapshots_tau_0.95.npz",
+      "sha256": "c34b9bcf47937fef3e84980c7f0e7c57b44bbef9efadf9e041f639628f338ebc",
+      "track": "4",
+      "snapshot": "u1200"
+    },
+    {
+      "origine": "outputs/varianti_memoria_20261127/out_795639/snapshots_frame_oggetto_y60.npz",
+      "sha256": "f93dd596d87825dde8059937e98e4dcdd46edfbb3eacc58a850469ec4bcc20c6",
+      "track": "4",
+      "snapshot": "u1200"
+    },
+    {
+      "origine": "outputs/varianti_memoria_20261127/out_795639/snapshots_frame_oggetto_y180.npz",
+      "sha256": "5958bb2081d96beddaaf515907334e0db5448bc9669f04124c0aa1512a22aa89",
+      "track": "4",
+      "snapshot": "u1200"
+    }
+  ],
+  "sha256_derivato": "443e0da2a753baed7b51cdd535fa9ef1fbcf20af3a1ec5eea8c396f7ef28aadb"
+}

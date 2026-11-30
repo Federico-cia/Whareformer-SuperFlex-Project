@@ -1,0 +1,86 @@
+{
+  "varianti_sviluppo_7pct": [
+    {
+      "variante": "Ultima vista",
+      "top1_percent": 90.6,
+      "n": 7176
+    },
+    {
+      "variante": "Banco di viste",
+      "top1_percent": 76.4,
+      "n": 7176
+    },
+    {
+      "variante": "Orologio oggetto y=60",
+      "top1_percent": 55.1,
+      "n": 7176
+    },
+    {
+      "variante": "Ricerca globale τ=0,95",
+      "top1_percent": 53.3,
+      "n": 7176
+    },
+    {
+      "variante": "Conferma 3 s",
+      "top1_percent": 48.4,
+      "n": 7176
+    },
+    {
+      "variante": "Uscita top50",
+      "top1_percent": 47.9,
+      "n": 7176
+    },
+    {
+      "variante": "Memoria fusa di riferimento",
+      "top1_percent": 46.7,
+      "n": 7176
+    },
+    {
+      "variante": "Orologio oggetto y=360",
+      "top1_percent": 45.7,
+      "n": 7176
+    },
+    {
+      "variante": "Conferma 3 s + tetto 30 + λ=0,01",
+      "top1_percent": 44.9,
+      "n": 7176
+    },
+    {
+      "variante": "Conferma 3 s + λ=0,03",
+      "top1_percent": 44.4,
+      "n": 7176
+    },
+    {
+      "variante": "Orologio oggetto y=180",
+      "top1_percent": 39.7,
+      "n": 7176
+    }
+  ],
+  "sviluppo_30pct_corretto": [
+    {
+      "memoria": "Memoria fusa",
+      "top1_percent": 11.2,
+      "ic95": [
+        5.6,
+        18.0
+      ]
+    },
+    {
+      "memoria": "Ultima vista",
+      "top1_percent": 23.6,
+      "ic95": [
+        15.7,
+        32.6
+      ]
+    },
+    {
+      "memoria": "Banco di viste",
+      "top1_percent": 38.2,
+      "ic95": [
+        28.1,
+        48.3
+      ]
+    }
+  ],
+  "provenance": "Historical development values only. Test plots read canonical results/final/raw summaries."
+}
