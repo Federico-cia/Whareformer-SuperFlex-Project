@@ -37,7 +37,7 @@ def build(video, feature_dir, checkpoint, config, source, out, fps=60):
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f'STOP: {out} esiste già e non è vuota (nessuna sovrascrittura)')
     out.mkdir(parents=True, exist_ok=True)
-    ann = json.loads((feature_dir / 'object_annotations.json').read_text())['video_annotations']
+    ann = json.loads((feature_dir / 'object_annotations.json').read_text(encoding='utf-8'))['video_annotations']
     with open(feature_dir / '2D_feat_masked_PCA_256d.pkl', 'rb') as f:
         app_by = pickle.load(f)          # file dell'archivio ufficiale degli autori
     with open(feature_dir / '3D_feat_aligned.pkl', 'rb') as f:
@@ -57,7 +57,7 @@ def build(video, feature_dir, checkpoint, config, source, out, fps=60):
     if [f['frame_index'] for f in frames] != sorted(f['frame_index'] for f in frames):
         raise SystemExit('STOP: frame non in ordine temporale')
     np.savez(out / 'features.npz', app=np.concatenate(apps), loc=np.concatenate(locs))
-    (out / 'frames.json').write_text(json.dumps(frames))
+    (out / 'frames.json').write_text(json.dumps(frames), encoding='utf-8')
     shutil.copy2(checkpoint, out / 'whareformer.pt')
     shutil.copy2(config, out / 'effective_config.yaml')
     shutil.copytree(source, out / 'original_src', ignore=shutil.ignore_patterns('__pycache__', '.git'))
@@ -68,7 +68,7 @@ def build(video, feature_dir, checkpoint, config, source, out, fps=60):
                                                                 '3D_feat_aligned.pkl')},
                     checkpoint_sha256=sha(out / 'whareformer.pt'), config_sha256=sha(out / 'effective_config.yaml'),
                     builder='pipeline/prepara_bundle.py')
-    (out / 'input_manifest.json').write_text(json.dumps(manifest, indent=2))
+    (out / 'input_manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     return manifest
 
 

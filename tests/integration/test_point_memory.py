@@ -1,4 +1,4 @@
-"""Tests for point_memory.py (T20, D16/D17). Run from integration_prototype/.
+"""Tests for point_memory.py (T20, D16/D17). Run with python tools/run_tests.py --suite integration.
 
 The FrameCoordinator integration test needs shape_tools on PYTHONPATH
 (e.g. PYTHONPATH=../shared_exports/p01_01_correction_v1); it is skipped otherwise.
@@ -18,7 +18,7 @@ from scipy.spatial.transform import Rotation
 from point_memory import (PointMemoryConfig, PointObservation, PointShapeMemory, PointStream,
                           PointMemoryUpdater, icp, kabsch, median_spacing, overlap, voxelize)
 
-DENSTREAM = (Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parent.parent / 'Whareformer-repo' / 'src')) / 'tracking'
+DENSTREAM = (Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parents[2] / 'Whareformer-repo' / 'src')) / 'tracking'
              / 'tracker' / 'memory' / 'denstream.py')
 
 
@@ -389,7 +389,7 @@ class VariantSwitches(unittest.TestCase):
 class CoordinatorIntegration(unittest.TestCase):
     def setUp(self):
         try:
-            import test_frame_coordinator as harness
+            from tests.integration import test_frame_coordinator as harness
         except ImportError as error:
             self.skipTest(f'FrameCoordinator harness unavailable: {error}')
         self.harness = harness

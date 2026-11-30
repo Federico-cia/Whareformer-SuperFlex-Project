@@ -40,15 +40,14 @@ Dalla radice del clone, nell'ambiente CPU con le dipendenze del progetto:
 
 ```bash
 python -m pip install -e './SuperFlex[images]'
-python -m pip install -r integration_prototype/requirements-test.txt
+python -m pip install -r requirements-test.txt
 ```
 
 Sorgente Whareformer esterno al commit dichiarato nella [guida dei dati](../pipeline/DATI_E_RIPRODUZIONE.md).
 Per i test della demo SuperFlex predisporre anche quel sorgente, senza includerlo nella repository.
 
 ```bash
-cd integration_prototype
-WHAREFORMER_SRC=/percorso/Whareformer/src SUPERFLEX_SRC=/percorso/SuperFlex PYTHONPATH=../SuperFlex/src python -m unittest discover -p 'test_*.py'
+WHAREFORMER_SRC=/percorso/Whareformer/src SUPERFLEX_SRC=/percorso/SuperFlex python tools/run_tests.py --suite integration --strict-skips
 ```
 
 Il comando usa variabili d'ambiente della shell POSIX; su Windows impostarle nella propria shell.

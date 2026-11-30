@@ -115,7 +115,7 @@ def esegui(cfg, run_dir, out):
     train = build_rows(export, train_match, frame_max=split)
     test = build_rows(export, test_match, frame_min=test_start)
     for name, part in (('esempi_addestramento.jsonl', train), ('esempi_test.jsonl', test)):
-        (out / name).write_text(''.join(json.dumps(r) + '\n' for r in part))
+        (out / name).write_text(''.join(json.dumps(r) + '\n' for r in part), encoding='utf-8')
     if not train:
         raise SystemExit('STOP: nessun esempio di addestramento')
     b, w, scale, res = F.fit(train, reg=c['regolarizzazione'])
@@ -128,8 +128,8 @@ def esegui(cfg, run_dir, out):
                   d0=b / w if w > 0 else None, ottimizzazione=dict(successo=bool(res.success), messaggio=str(res.message)),
                   addestramento=evaluate(F, train, params), test=evaluate(F, test, params))
     (out / 'parametri_bw.json').write_text(json.dumps(dict(b=b, w=w, d0=report['d0'], b_solo=bb, mediana_distanze=scale,
-                                                           frame_fine_addestramento=split), indent=1))
-    (out / 'correzione.json').write_text(json.dumps(report, indent=1, default=str))
+                                                           frame_fine_addestramento=split), indent=1), encoding='utf-8')
+    (out / 'correzione.json').write_text(json.dumps(report, indent=1, default=str), encoding='utf-8')
     fmt = lambda x: '-' if x is None else f'{x:.4f}'
     lines = ['# Correzione di Federico (b, w)', '', f"b = {b:.6f}, w = {w:.6f} (solo b: {bb:.6f}); addestramento fino al "
              f"frame {split}.", '', '| Parte | Esempi (Nuova track) | CE base | CE solo b | CE b+w | Acc. base | Acc. b+w | '
@@ -140,6 +140,7 @@ def esegui(cfg, run_dir, out):
         lines.append(f"| {part} | {e['esempi']} ({e['nuova_track']}) | {fmt(e['base']['ce'])} | {fmt(e['solo_b']['ce'])} | "
                      f"{fmt(e['b_e_w']['ce'])} | {fmt(e['base']['accuratezza'])} | {fmt(e['b_e_w']['accuratezza'])} | "
                      f"{ch.get('n', '-')} ({ch.get('corrette_prima', '-')} → {ch.get('corrette_dopo', '-')}) |")
-    (out / 'correzione.md').write_text('\n'.join(lines) + '\n')
-    print('\n'.join(lines), flush=True)
+    (out / 'correzione.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    from ..util import print_report
+    print_report('\n'.join(lines))
     return ['parametri_bw.json', 'esempi_addestramento.jsonl', 'esempi_test.jsonl', 'correzione.json', 'correzione.md']

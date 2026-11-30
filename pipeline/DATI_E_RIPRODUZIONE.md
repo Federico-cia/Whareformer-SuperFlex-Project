@@ -42,16 +42,15 @@ del proprio remoto e `ingressi.rclone` con il proprio eseguibile. Il nome `gdriv
 accesso pubblico. Il lettore verifica hash e dimensioni senza dover scaricare tutti gli archivi in anticipo;
 ogni TAR viene poi verificato durante la lettura. [Formato degli hash rclone](https://rclone.org/commands/rclone_lsjson/).
 
-La presenza attuale di tutti i blocchi e degli output finali su Drive **non è stata verificata durante la
-correzione locale**. I checksum e la copertura degli output finali devono essere acquisiti dai manifest della produzione HPC.
+La run finale acquisita usa i blocchi 0–192; il test copre 119–192. [Riepiloghi, checksum, ambiente e limiti](../results/final/RESULTS.md) sono nel clone. La presenza attuale degli intermedi completi e dei JSONL su Drive resta da verificare; i riepiloghi locali non sostituiscono gli input per una nuova inferenza.
 Se il blocco 119 manca, la run si ferma prima dell'inferenza: il confine non si sposta sui dati disponibili.
 
 ## Comandi
 
 ```bash
-python -m pipeline --config configs/p01_01.yaml --controlla
-python -m pipeline --config configs/p01_01.yaml
-python -m pipeline --config configs/p01_01.yaml --imposta run.nome=p01_01_solo_bias --imposta tracking.calibrazione=solo_b
+python -m pipeline --config configs/p01_01_finale.yaml --controlla
+python -m pipeline --config configs/p01_01_finale.yaml
+python -m pipeline --config configs/p01_01_solo_bias.yaml
 ```
 
 Il primo comando non scrive output. Gli altri richiedono input effettivamente acquisiti; il confine sviluppo/test è
@@ -61,5 +60,4 @@ base dei risultati del test. Per confronti tra memorie usare lo stesso insieme d
 Per partire da RGB su un altro video, compilare tutti i percorsi in `configs/esempio_video_nuovo.yaml`, compresi
 i settings del task, le maschere VISOR, il mapping e la mesh EPIC-Fields. Le sezioni profondità e scala richiedono
 rispettivamente GPU/CUDA con i pesi DA già in cache alla revisione configurata, e renderer OSMesa. Questi ambienti
-e i loro collaudi HPC restano distinti dalla verifica CPU locale. L'ambiente completo della run finale deve essere
-esportato e conservato con i risultati; non viene dedotto dalle versioni dei soli test.
+e i loro collaudi HPC restano distinti dalla verifica CPU locale. L'[ambiente effettivo della run finale](../results/final/environment/) è stato acquisito con i risultati, insieme alle versioni registrate nelle ricevute; non deriva dalle versioni dei soli test. La reinstallazione su macchina nuova non è stata verificata.

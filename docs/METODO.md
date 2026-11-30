@@ -61,7 +61,7 @@ al primo frame del blocco di produzione 119; il confine viene ricavato dai metad
 Il matching nome→track che costruisce i target del fit utilizza solo lo sviluppo; il matching del test
 serve esclusivamente alla sua valutazione retrospettiva.
 
-Confronti previsti sullo stesso tratto: W0, calibrazione solo bias, bias + distanza geometrica;
+Confronti eseguiti sullo stesso tratto fino al blocco 192: W0, calibrazione solo bias, bias + distanza geometrica;
 per il descrittore, banco di viste e alternative dichiarate. IDF1 e mPCL misurano le associazioni;
 il ranking geometrico misura quanto spesso il target è il più vicino fra le candidate eleggibili.
 Copertura, esclusioni, credito frazionario per pareggi e incertezza sono parte dell'interpretazione.
@@ -73,5 +73,5 @@ Il target usa la convenzione per nomi del benchmark, non annotazioni nuove di id
 P01_01 è training della rete preaddestrata: il segmento riservato valuta le scelte del gruppo nello stesso
 video. Registrazione, profondità stimata, parzialità e associazioni errate possono contaminare la memoria.
 Il minimo sul banco dipende anche dal numero di viste disponibili.
-I test software non dimostrano beneficio di tracking; le conclusioni di efficacia attendono i risultati HPC.
+I test software non dimostrano beneficio di tracking; il [test finale](../results/final/RESULTS.md) mostra un vantaggio nel ranking dei ritorni e un peggioramento del tracking con b/w.
 [Quali evidenze sono già disponibili](../results/README.md).

@@ -12,7 +12,7 @@ import unittest
 import numpy as np
 
 try:
-    import test_frame_coordinator as harness
+    from tests.integration import test_frame_coordinator as harness
     from point_memory_pipeline import PointMemoryLogitAdapter, PointMemoryPipeline, d2_distance, shape_feature
     from shape_adapter import FusionConfig
     from shape_tools.memory import MemoryConfig, ShapeMemory
@@ -21,7 +21,7 @@ except ImportError as error:          # pragma: no cover - environment dependent
     AVAILABLE = str(error)
 
 from point_memory import PointObservation
-from test_point_memory import view
+from tests.integration.test_point_memory import view
 
 
 @unittest.skipIf(AVAILABLE, f'shape_tools/harness unavailable: {AVAILABLE}')

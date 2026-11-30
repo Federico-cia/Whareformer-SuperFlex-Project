@@ -1,0 +1,25 @@
+{
+  "unchanged_computation": [
+    "pipeline/clouds.py",
+    "pipeline/collaudo_monte.py",
+    "pipeline/prepara_bundle.py",
+    "pipeline/produzione_nuvole.py",
+    "pipeline/produzione_scala.py",
+    "pipeline/run.py",
+    "pipeline/sections/correzione.py",
+    "pipeline/sections/figure.py",
+    "pipeline/sections/ingressi.py",
+    "pipeline/sections/memoria.py",
+    "pipeline/sections/profondita.py",
+    "pipeline/sections/scala.py",
+    "pipeline/sections/tavole.py",
+    "pipeline/sections/tracking.py",
+    "pipeline/sections/valutazione.py",
+    "pipeline/sections/whareformer.py",
+    "pipeline/util.py"
+  ],
+  "expected_hash_handling_changes": [
+    "pipeline/provenance.py",
+    "pipeline/sections/nuvole.py"
+  ]
+}

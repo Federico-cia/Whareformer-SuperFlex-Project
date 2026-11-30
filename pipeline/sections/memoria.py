@@ -164,7 +164,7 @@ def esegui(cfg, run_dir, out):
     summary.update(memoria=dict(variante=cfg['memoria']['variante'], uscita=cfg['memoria']['uscita'],
                                 accettazione=cfg['memoria']['accettazione'], parametri=C.memory_parameters(cfg)),
                    nuvole=clouds.hashes)
-    (out / 'riepilogo.json').write_text(json.dumps(summary, indent=1, default=str))
+    (out / 'riepilogo.json').write_text(json.dumps(summary, indent=1, default=str), encoding='utf-8')
     print(json.dumps({k: summary[k] for k in ('frames', 'seconds', 'memory_statuses', 'viste_nel_banco')}), flush=True)
     produced = ['export_pm.jsonl', 'riepilogo.json']
     if snap_dir is not None:

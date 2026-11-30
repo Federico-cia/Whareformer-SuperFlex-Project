@@ -1,18 +1,40 @@
-"""Refresh the publication inventory after all checks, without including itself recursively."""
+"""Aggiorna gli hash dei soli file pubblicabili, rispettando le esclusioni di Git.
+
+Eseguire alla fine dell'integrazione, anche dopo modifiche al README.
+Uso: python tools/build_publication_inventory.py --date YYYY-MM-DD
+"""
+import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {'.git', '__pycache__', '.pytest_cache', '.ruff_cache', 'backup', '.venv', 'venv'}
-target = ROOT / 'context/evidence/publication_inventory.json'
-rows = []
-for path in sorted(ROOT.rglob('*')):
-    if not path.is_file() or any(x in EXCLUDED for x in path.relative_to(ROOT).parts) or path == target:
-        continue
-    if path.suffix in {'.pyc', '.log', '.tmp', '.partial'}:
-        continue
-    data = path.read_bytes()
-    rows.append({'path': path.relative_to(ROOT).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
-with target.open('w', encoding='utf-8', newline='\n') as stream:
-    stream.write(json.dumps({'schema': 2, 'date': '2026-11-28', 'base_commit': 'f239ecdb1bc33404cd74baa91e24ec5cf1a950bc', 'scope': 'End-to-end pipeline (pipeline/, configs/), current integration_prototype (superseded modules removed, kept in history), colleague b/w calibration preserved in contributi/, updated memory. No raw data, weights, HPC scripts, personal access or backups.', 'files': rows}, indent=2) + '\n')
-print(f'Inventory: {len(rows)} files')
+TARGET = ROOT / 'context/evidence/publication_inventory.json'
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--date', required=True)
+    args = parser.parse_args(argv)
+    # Git esclude input, pesi, output locali e cache anche dopo nuove run.
+    output = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+                            cwd=ROOT, check=True, capture_output=True).stdout
+    rows = []
+    for name in sorted(set(output.decode('utf-8').split('\0')) - {''}):
+        path = ROOT / name
+        if path == TARGET or not path.is_file():
+            continue
+        data = path.read_bytes()
+        rows.append(dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+    base = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout.strip()
+    manifest = dict(schema=2, date=args.date, base_commit=base,
+                    scope='Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.',
+                    files=rows)
+    TARGET.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print(f'Inventory: {len(rows)} files')
+
+
+if __name__ == '__main__':
+    main()

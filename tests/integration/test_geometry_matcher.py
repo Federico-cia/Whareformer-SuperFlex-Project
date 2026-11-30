@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 
 from geometry_matcher import GeometryConfig, GeometryMatcher, REPRESENTATIONS
-from test_shape_adapter import SOURCE, feature
+from tests.integration.test_shape_adapter import SOURCE, feature
 
 
 class ArrayTensor:

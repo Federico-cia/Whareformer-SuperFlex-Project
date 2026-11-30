@@ -9,6 +9,12 @@ PROTOTYPE = ROOT / 'integration_prototype'
 SHAPE_TOOLS = ROOT / 'SuperFlex' / 'src'           # shape_tools nel repository; nel pacchetto HPC sta nella radice
 
 
+def print_report(text):
+    """Stampa anche su terminali legacy; il resoconto su file resta UTF-8 integrale."""
+    encoding = getattr(sys.stdout, 'encoding', None) or 'utf-8'
+    print(text.encode(encoding, errors='backslashreplace').decode(encoding), flush=True)
+
+
 def python_paths():
     """Percorsi da dare ai processi figli: radice, integration_prototype e, se presente, SuperFlex/src."""
     paths = [ROOT, PROTOTYPE]

@@ -1,0 +1,4 @@
+# Controlli CPU; ambiente HPC registrato in results/final/environment/.
+-r integration_prototype/requirements-test.txt
+PyYAML==6.0.3
+matplotlib==3.11.2

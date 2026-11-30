@@ -74,5 +74,5 @@ def esegui(cfg, run_dir, out):
             index.append(f"| {tid} | {name} | {fin.get('updates', '?')} | {fin.get('active', '?')}/{fin.get('confirmed', '?')} | {fn} |")
         except Exception as e:
             index.append(f'| {tid} | errore | | {type(e).__name__}: {e} | |')
-    (out / 'INDICE.md').write_text('\n'.join(index) + '\n')
+    (out / 'INDICE.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
     return produced + ['INDICE.md']

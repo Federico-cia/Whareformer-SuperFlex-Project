@@ -27,7 +27,7 @@ def block_source(source, rclone='rclone'):
         for r in rows:
             if not r['Name'].endswith('.tar') or not r['Name'][:-4].isdigit():
                 continue
-            md5 = r.get('Hashes', {}).get('MD5')
+            md5 = {k.lower(): v for k, v in (r.get('Hashes') or {}).items()}.get('md5')
             if not md5:
                 raise SystemExit(f"STOP: hash MD5 assente per {source}/{r['Name']}")
             out[r['Name'][:-4]] = dict(size=r['Size'], md5=md5.lower())

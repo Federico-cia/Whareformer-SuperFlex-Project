@@ -1,28 +1,35 @@
 # Stato corrente della consegna
 
-Aggiornato il 29 novembre 2026. Questa pagina descrive la versione corrente; per il contenuto scientifico
-vedere [metodo](../../docs/METODO.md), [risultati](../../results/README.md) e
-[protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md).
+Aggiornato il **30 novembre 2026**. Metodo in [METODO](../../docs/METODO.md), struttura in
+[ARCHITETTURA](../../docs/ARCHITETTURA.md), evidenze in [risultati finali](../../results/final/RESULTS.md).
 
-## Metodo fissato
+## Metodo e risultati acquisiti
 
-Banco di viste D2 per track, senza oblio; correzione esterna b,w con reti congelate. Target del fit costruiti
-sul solo sviluppo. Test temporale dal primo frame del blocco 119 di P01_01, con storia precedente conservata.
-Il confronto include W0, solo bias e bias + distanza. Nessun miglioramento di tracking è ancora dimostrato.
+Banco D2 di viste senza oblio, accettazione leggera; calibrazione esterna b/w con reti congelate.
+Sviluppo 0–118, test temporale 119–192 di P01_01: 99 ritorni eleggibili in 31 tratti.
+Banco top-1 46,5%, ultima vista 21,2%. Tracking test IDF1/mPCL: W0 73,12/56,47%;
+solo bias 71,07/57,67%; b/w 68,68/55,84%. La calibrazione completa peggiora W0.
+Nessuna nuova selezione dopo il test; il confronto solo bias ristimato non isola w a b fisso.
 
-## Concluso
+## Disponibile nella versione locale
 
-- Implementazione della pipeline corrente e correzioni del protocollo documentate.
-- Regressioni locali: 132 test senza skip; baseline registrata intera riprodotta e controllo reale del prefisso.
-- Separazione editoriale fra metodo corrente, risultati, verifiche e storia; README e commenti allineati al codice.
-- Pubblicazione sul ramo `pipeline-finale`; il ramo `main` è distinto e non viene aggiornato da questo lavoro.
+Run 798681 e completamento 799615 acquisiti: frame finale 87.915, copertura nuvole 96,56%
+del prefisso. JSON, figure, ambiente, provenienza e tabelle rigenerabili pubblicabili in `results/final/`.
+24/24 prodotti locali verificati; undici JSONL restano esterni. Codice e test riordinati,
+correzione MD5/md5 riportata e portabilità UTF-8 corretta. [Interventi e verifiche](../../docs/CONSOLIDAMENTO_FINALE_20261130.md).
+
+La base pubblica del ramo `pipeline-finale` è a42df16; questo consolidamento è locale.
+README principale gestito separatamente da Marco. Storia, contributi originali e mappa preservati;
+main non modificato. [Riproduzione](../../docs/RIPRODUZIONE.md).
 
 ## Dipendenze residue
 
-Restano le evidenze della produzione HPC: collaudi della catena completa, risultati sul test con copertura
-esplicita, costi e qualitativi, ambiente effettivo e manifest degli output condivisi. Gli incarichi puntuali sono
-solo nel [TODO](TODO.md). Gli stati dei job presenti nei resoconti sono osservazioni datate, non monitoraggio live.
+Accesso agli intermedi completi e licenze/manifest, reinstallazione su macchina nuova,
+collaudi HPC a monte/equivalenza, blocchi 193–215 se si vuole estendere il perimetro.
+Integrazione del README e pubblicazione coerente ancora da concludere; incarichi nel [TODO](TODO.md).
+Non sono nuove inferenze né un monitoraggio live dei job.
 
-Le limitazioni di profondità stimata, nomi del benchmark e test interno allo stesso video sono parte del
-[protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md), non problemi dichiarati risolti dai test software.
-La fotografia precedente e il backlog di ricerca sono nell'[archivio](../archive/memoria_pre_editoriale_20261129/README.md).
+P01_01 appartiene al training Whareformer: il test è temporale nello stesso video.
+Il ranking è condizionato alla presenza del target e usa matching W0 retrospettivo diagnostico.
+Risultati e test software non dimostrano generalizzazione indipendente o accuratezza della ricostruzione 3D.
+La [storia precedente](../archive/memoria_pre_editoriale_20261129/README.md) conserva il backlog di ricerca.

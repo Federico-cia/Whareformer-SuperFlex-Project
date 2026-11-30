@@ -1,18 +1,23 @@
-# Attività aperte per la consegna della repository
+# Attività aperte per la consegna
 
-Aggiornato il 29 novembre 2026. Le correzioni software e il riordino editoriale sono conclusi.
-Questa checklist contiene solo dipendenze della validazione HPC; il
-[backlog precedente](../archive/memoria_pre_editoriale_20261129/TODO.txt) conserva integralmente la storia.
+Aggiornato il **30 novembre 2026**. Risultati finali del prefisso, figure, costi ed export d'ambiente
+sono acquisiti; codice e struttura consolidati localmente. [Evidenze](../../results/final/RESULTS.md),
+[consolidamento](../../docs/CONSOLIDAMENTO_FINALE_20261130.md). Il
+[backlog precedente](../archive/memoria_pre_editoriale_20261129/TODO.txt) conserva la storia.
 
-- [ ] **T27.a — Produzione e collaudi HPC:** acquisire gli esiti della catena da RGB e dell'equivalenza,
-  controllare copertura, continuità dei blocchi, preprocessing e fallimenti. Nessun esito live implicito.
-- [ ] **T27.b — Valutazione finale:** dopo T27.a, acquisire W0 / solo bias / bias + distanza e confronti
-  geometrici appaiati, con test temporale, copertura e intervalli dichiarati.
-- [ ] **T27.c — Figure e costi finali:** dopo T27.b, inserire in [results/](../../results/README.md) le tabelle,
-  i qualitativi e le durate della stessa run, indicando l'eventuale orizzonte parziale.
-- [ ] **T27.d — Ambiente e intermedi della run:** acquisire export dell'ambiente effettivo, manifest/checksum
-  e collegamenti agli output della produzione valutata; verificare l'accesso ai prodotti pubblicati.
+- [ ] **T27.a — Collaudi a monte/equivalenza:** acquisire gli esiti HPC prima di dichiarare
+  verificata l'esecuzione completa dai dati originali. Se si estende la valutazione al video intero,
+  servono blocchi 193–215 e nuove evidenze dichiarate separatamente dal prefisso corrente.
+- [ ] **T27.d — Intermedi e accesso:** verificare accessibilità, manifest e condizioni di condivisione
+  di dati/nuvole e undici JSONL non presenti localmente. Gli hash dei riepiloghi e delle ricevute
+  non equivalgono a una verifica remota degli input.
+- [ ] **T27.e — Ambiente su macchina nuova:** verificare installazione e riproduzione;
+  gli export effettivi sono acquisiti, la ricetta CPU resta distinta dall'ambiente CUDA.
+- [ ] **T17.repo — Integrazione e pubblicazione:** integrare il README gestito nell'altra chat,
+  aggiornare l'inventario, controllare i riferimenti e pubblicare preservando i contributi concorrenti.
+  Questo consolidamento non aggiorna main né invia il report.
 
-Gli script del cluster sono avviati da Marco; non sono distribuiti nel clone. Nessuna di queste righe
-autorizza un nuovo job o un cambiamento della memoria, del confine di test o del criterio di selezione.
-Le estensioni a nuovi video e i metodi precedenti restano contesto di ricerca, non risultati già ottenuti.
+T27.b (risultati test sul prefisso) e la parte quantitativa/figure/costi di T27.c sono concluse:
+[risultati e limiti](../../results/final/RESULTS.md). Ulteriori qualitativi di fusione non sono stati
+prodotti dalla run corrente; non attribuirle le ricostruzioni storiche.
+Gli script HPC sono avviati da Marco; questa checklist non autorizza nuovi job o modifiche del protocollo.

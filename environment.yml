@@ -2,8 +2,9 @@
 # scoring numerico e inferenza CPU verificati in due ambienti locali distinti, descritti nei risultati.
 # Ambiente della pipeline (sezioni ingressi, whareformer, memoria, correzione, tracking, valutazione, figure, nuvole).
 # Versioni fissate: quelle dei test di integration_prototype (requirements-test.txt). Le versioni esatte dell'ambiente
-# della run finale sono registrate in ogni FATTO.json e in runs/ambiente_conda.yml: questo file va allineato a quelle
-# prima del merge su main.
+# della run finale sono in results/final/environment/ e results/final/provenance.json.
+# Questa resta una ricetta CPU distinta dall’ambiente CUDA effettivo (torch 2.6.0+cu124);
+# non è un lockfile della run finale né una reinstallazione già verificata.
 name: cv-memoria-geometrica
 channels:
   - pytorch

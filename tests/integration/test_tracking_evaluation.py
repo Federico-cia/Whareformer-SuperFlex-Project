@@ -12,7 +12,7 @@ import os
 from tracking_evaluation import EvaluationPolicy, OriginalTrackingEvaluator, results_from_rows, evaluate_report
 
 
-SOURCE=Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parents[1]/'Whareformer-repo/src'))
+SOURCE=Path(os.environ.get('WHAREFORMER_SRC', Path(__file__).resolve().parents[2]/'Whareformer-repo/src'))
 HAS_MOTMETRICS=importlib.util.find_spec('motmetrics') is not None
 
 

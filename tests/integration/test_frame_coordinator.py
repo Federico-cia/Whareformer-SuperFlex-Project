@@ -8,8 +8,8 @@ import numpy as np
 
 from frame_coordinator import FrameCoordinator, GeometryDecision
 from geometry_matcher import GeometryMatcher, GeometryConfig
-from test_geometry_matcher import original_matcher
-from test_shape_adapter import SOURCE, feature
+from tests.integration.test_geometry_matcher import original_matcher
+from tests.integration.test_shape_adapter import SOURCE, feature
 
 
 class ControlledTrack:

@@ -9,7 +9,7 @@ import numpy as np
 from shape_adapter import ShapeLogitAdapter, FusionConfig
 from shape_tools.memory import MemoryConfig
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(os.environ.get('WHAREFORMER_SRC', ROOT / 'Whareformer-repo/src')) / 'tracking/tracker/matcher/matcher_types.py'
 
 

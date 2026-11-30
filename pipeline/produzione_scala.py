@@ -36,7 +36,7 @@ def sha(p):
 
 def symbols(path, names, ns):
     """Importa solo le funzioni/classi indicate dal sorgente originale (senza le sue dipendenze non usate)."""
-    tree = ast.parse(Path(path).read_text())
+    tree = ast.parse(Path(path).read_text(encoding='utf-8'))
     nodes = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name in names]
     if {n.name for n in nodes} != set(names):
         raise SystemExit(f'STOP: {names} non trovati in {path}')
@@ -96,10 +96,10 @@ def main():
     symbols(utils / 'epic_utils.py', ['qvec2rotmat', 'colmap_pose_to_c2w'], ns)
     symbols(utils / 'models.py', ['PyrenderScene'], ns)
     mesh_sha = sha(a.mesh)
-    batches = json.loads((a.task / 'batches.json').read_text())
+    batches = json.loads((a.task / 'batches.json').read_text(encoding='utf-8'))
     by_rgb = {}
     for path in batches:                      # maschere di tutti gli oggetti di ogni immagine
-        for r in json.loads(Path(path).read_text())['observations']:
+        for r in json.loads(Path(path).read_text(encoding='utf-8'))['observations']:
             by_rgb.setdefault(Path(r['rgb']).name, set()).add(r['mask'])
     lo, hi = (map(int, a.blocchi.split('-')) if a.blocchi else (0, len(batches) - 1))
     a.out.mkdir(parents=True, exist_ok=True)
@@ -109,7 +109,7 @@ def main():
         if target.exists():
             continue
         started, records = time.time(), []
-        rows = json.loads(Path(batches[b]).read_text())['observations']
+        rows = json.loads(Path(batches[b]).read_text(encoding='utf-8'))['observations']
         frames = {}
         for r in rows:
             frames.setdefault(r['rgb_sha256'], r)
@@ -143,7 +143,7 @@ def main():
                 rec.update(status='failed', error=repr(e)[:300])
             records.append(rec)
         tmp = target.with_suffix('.tmp')
-        tmp.write_text(''.join(json.dumps(x) + '\n' for x in records))
+        tmp.write_text(''.join(json.dumps(x) + '\n' for x in records), encoding='utf-8')
         tmp.replace(target)
         print(json.dumps(dict(block=B, frames=len(records), ok=sum(x.get('status') == 'ok' for x in records),
                               align_valid=sum(bool(x.get('align_valid')) for x in records),

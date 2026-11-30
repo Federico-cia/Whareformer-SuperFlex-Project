@@ -39,7 +39,10 @@ def input_signature(cfg, run_dir):
         exe = str(resolve(rc)) if any(c in str(rc) for c in '/$~') else rc
         rows = json.loads(subprocess.run([exe, 'lsjson', f"{p['drive_base']}/02_profondita/da", '--files-only', '--hash', '--include', '*.tar'],
                                        capture_output=True,text=True,check=True).stdout)
-        result['drive'] = {r['Name']: dict(size=r['Size'], md5=r.get('Hashes',{}).get('MD5')) for r in rows}
+        result['drive'] = {
+            r['Name']: dict(size=r['Size'], md5={k.lower(): v for k, v in (r.get('Hashes') or {}).items()}.get('md5'))
+            for r in rows
+        }
         if any(not r['md5'] for r in result['drive'].values()):
             raise SystemExit('STOP: hash mancanti negli archivi di profondità')
     return result

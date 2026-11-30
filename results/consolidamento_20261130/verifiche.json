@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "python": "3.11.9",
+  "pipeline_and_integration": {
+    "run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "geometric_library": {
+    "run": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "map": {
+    "nodes": 39,
+    "edges": 53,
+    "fields": 828,
+    "status": "passed; read-only"
+  },
+  "final_tables": {
+    "count": 4,
+    "status": "byte-identical regeneration; source hashes verified"
+  },
+  "code_continuity": {
+    "ast_unchanged_after_isolating_io_changes": 17,
+    "remote_hash_readers_changed": 2
+  },
+  "environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "PyYAML": "6.0.3",
+    "pandas": "2.3.3",
+    "motmetrics": "1.4.0",
+    "matplotlib": "3.11.2",
+    "trimesh": "4.6.8"
+  },
+  "limits": [
+    "Local Windows checks with pre-existing CPU dependencies and external author sources; not a new installation.",
+    "No new GPU inference, final prediction recomputation or remote CI execution.",
+    "Initial native Windows report encoding failure corrected before successful final run."
+  ],
+  "repository": {
+    "local_links": 870,
+    "python_sources": 110,
+    "hashes": 525,
+    "errors": 0
+  },
+  "configurations": {
+    "count": 4,
+    "final_frame": 87915,
+    "test_first_frame": 52741,
+    "dry_run": "passed without new output directories"
+  }
+}

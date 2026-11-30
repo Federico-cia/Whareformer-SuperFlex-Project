@@ -37,7 +37,7 @@ def task_dir(cfg, run_dir):
         return resolve(p['task'])
     rec = section_dir(cfg, run_dir, 'profondita') / 'profondita.json'
     if rec.exists():
-        return resolve(json.loads(rec.read_text())['task'])
+        return resolve(json.loads(rec.read_text(encoding='utf-8'))['task'])
     raise SystemExit('STOP: indicare produzione.task o eseguire la sezione «profondita»')
 
 

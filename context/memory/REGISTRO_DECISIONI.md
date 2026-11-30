@@ -126,3 +126,14 @@ Il 22 novembre autorizzato un prototipo con simulazioni e registrazione per vist
 ## D26 — Percorso di lettura scientifico e separazione della storia (29 novembre 2026)
 
 **Richiesta di Marco:** sistemare chiarezza, README e commenti e aggiornare pipeline-finale; lasciare aperte solo le dipendenze HPC della consegna. README, metodo, protocollo e risultati costituiscono il percorso principale. Cronologia, contributi originali e checklist precedenti sono preservati e qualificati come storia; le estensioni non sono dichiarate eseguite o annullate. L'intervento non modifica il metodo o il codice eseguibile. Le dipendenze residue della consegna sono nel TODO; i limiti metodologici restano espliciti. [Intervento e verifiche](../../docs/RIORDINO_EDITORIALE_20261129.md).
+
+## D30 — Consolidamento finale di codice e struttura (30 novembre 2026)
+
+**Richiesta di Marco:** preparare la repository definitiva dopo i risultati finali, lasciando il README
+principale all'altra chat. **Scelte operative attuate:** test separati, moduli scientifici mantenuti
+stabili, risultati e ambiente organizzati con provenienza, configurazioni sul prefisso realmente
+valutato e tabelle rigenerabili; riportata la correzione MD5/md5 della run e corretta la portabilità
+UTF-8. Motivo: leggibilità e riproducibilità secondo i criteri del corso, preservando la continuità
+con le run. D22–D25 e la scelta del banco restano invariati; nessuna selezione dopo il test,
+nuova inferenza, conclusione di generalizzazione o merge su main implicito.
+[Interventi, prove e limiti](../../docs/CONSOLIDAMENTO_FINALE_20261130.md).

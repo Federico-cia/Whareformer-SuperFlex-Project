@@ -19,7 +19,8 @@ def check():
     errors = []
     links = 0
     for path in ROOT.rglob("*.md"):
-        if any(part in {".git", ".venv", "venv", "__pycache__"} for part in path.parts):
+        if any(part in {".git", ".venv", "venv", "__pycache__", ".external", "data", "runs", "outputs"}
+               for part in path.relative_to(ROOT).parts):
             continue
         text = path.read_text(encoding="utf-8-sig")
         for match in LINK.finditer(text):
@@ -50,6 +51,8 @@ def check():
     sources += list((ROOT / "SuperFlex/src/shape_tools").glob("*.py"))
     sources += list((ROOT / "tools").glob("*.py"))
     sources += list((ROOT / 'pipeline').rglob('*.py'))
+    sources += list((ROOT / 'tests').rglob('*.py'))
+    sources += list((ROOT / 'SuperFlex/tests').glob('*.py'))
     sources += list((ROOT / 'contributi').glob('*/reconstructed_fit_bw.py'))
     for path in sources:
         try:

@@ -40,10 +40,10 @@ def esegui(cfg, run_dir, out):
     missing = [n for n in BUNDLE_FILES if not (bundle / n).exists()] + ([] if (bundle / 'original_src').is_dir() else ['original_src/'])
     if missing:
         raise SystemExit(f'STOP: bundle {bundle} incompleto, mancano {missing}')
-    plan = json.loads((bundle / 'input_manifest.json').read_text())
+    plan = json.loads((bundle / 'input_manifest.json').read_text(encoding='utf-8'))
     if plan.get('video') != cfg['video']['id']:
         raise SystemExit(f"STOP: il bundle è del video {plan.get('video')}, la configurazione dice {cfg['video']['id']}")
-    frames = json.loads((bundle / 'frames.json').read_text())
+    frames = json.loads((bundle / 'frames.json').read_text(encoding='utf-8'))
     last = cfg['video']['frame_finale'] or cfg['video']['orizzonte_valutazione']
     used = [r for r in frames if r['frame_index'] <= last]
     keys = {f"{plan['video']}/{r['frame']}__d{k}": a['name'] for r in used for k, a in enumerate(r['annotations'])}
@@ -63,6 +63,6 @@ def esegui(cfg, run_dir, out):
                nuvole=inv_clouds or 'prodotte dalla sezione «nuvole» di questa run', frame_annotati=len(used),
                ultimo_frame=used[-1]['frame_index'] if used else None, osservazioni=len(keys),
                osservazioni_con_nuvola=len(with_cloud) if with_cloud else None)
-    (out / 'inventario.json').write_text(json.dumps(inv, indent=1))
+    (out / 'inventario.json').write_text(json.dumps(inv, indent=1), encoding='utf-8')
     print(json.dumps({k: inv[k] for k in ('video', 'frame_annotati', 'osservazioni')}), flush=True)
     return produced + ['inventario.json']

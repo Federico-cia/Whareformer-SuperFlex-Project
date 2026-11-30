@@ -1,0 +1,30 @@
+{
+ "video": "P01_01",
+ "fps": 60,
+ "frames": 29617,
+ "ultimo_frame": 87915,
+ "osservazioni": 99209,
+ "osservazioni_con_nuvola": 95799,
+ "memoria": {
+  "variante": "riferimento",
+  "uscita": "banco_viste",
+  "parametri": {}
+ },
+ "runs": [
+  {
+   "mode": "active",
+   "frames": 29617,
+   "seconds": 14640.7,
+   "memory_statuses": {
+    "accepted": 95744,
+    "missing": 3410,
+    "too_few_cells": 55
+   },
+   "osservazioni_con_nuvola": 95799,
+   "tracks_with_memory": 65,
+   "tracks_gate_open": 58,
+   "tracks_with_published_descriptor": 58,
+   "name": "PM"
+  }
+ ]
+}

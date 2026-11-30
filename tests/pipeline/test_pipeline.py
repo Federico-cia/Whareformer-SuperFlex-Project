@@ -1,6 +1,6 @@
 """Test della pipeline che non richiedono Whareformer né dati: configurazione, regole delle sezioni, valutazione.
 
-Uso: python -m unittest discover -s pipeline/tests -t .
+Uso: python tools/run_tests.py --suite pipeline
 """
 import json
 import tempfile

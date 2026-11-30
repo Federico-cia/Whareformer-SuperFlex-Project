@@ -45,7 +45,7 @@ def correction(cfg):
     t = cfg['tracking']
     if t['peso'] != 'auto':
         return float(t['peso']), float(t['distanza_neutra']), 0.0
-    p = json.loads((section_dir(cfg, RUN_DIR['run_dir'], 'correzione') / 'parametri_bw.json').read_text())
+    p = json.loads((section_dir(cfg, RUN_DIR['run_dir'], 'correzione') / 'parametri_bw.json').read_text(encoding='utf-8'))
     if t.get('calibrazione', 'b_e_w') == 'solo_b':
         return 0.0, 0.0, float(p['b_solo'])
     return float(p['w']), 0.0, float(p['b'])
@@ -324,6 +324,6 @@ def esegui(cfg, run_dir, out):
                                   atteso_identico=mode == 'diagnostic')
         if mode == 'diagnostic' and differing:
             raise SystemExit(f'ERRORE: la modalità diagnostica ha cambiato le associazioni in {len(differing)} frame')
-    (out / 'riepilogo.json').write_text(json.dumps(report, indent=1, default=str))
+    (out / 'riepilogo.json').write_text(json.dumps(report, indent=1, default=str), encoding='utf-8')
     produced.append('riepilogo.json')
     return produced

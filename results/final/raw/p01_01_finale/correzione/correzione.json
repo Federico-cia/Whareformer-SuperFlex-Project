@@ -1,0 +1,117 @@
+{
+ "stimatore": "reconstructed_fit_bw.py di Federico (ricostruito, non originale), funzioni fit/ce invariate",
+ "etichette": "D24 rivista: matching separato su sviluppo e test; test usato solo per valutare",
+ "abbinamento_sviluppo": {
+  "bin/garbage can/recycling bin": "13",
+  "carrot": "3",
+  "celery": "1",
+  "chopping board": "4",
+  "coaster": "29",
+  "container": "25",
+  "cup": "24",
+  "cupboard": "11",
+  "drainer": "23",
+  "drawer": "5",
+  "fridge": "0",
+  "garbage bin": "16",
+  "glass": "28",
+  "hob": "10",
+  "kettle": "21",
+  "knife": "6",
+  "lid": "19",
+  "microwave": "22",
+  "olive oil bottle": "34",
+  "onion": "14",
+  "pan": "9",
+  "plate": "27",
+  "rice": "39",
+  "salt": "15",
+  "saucepan": "35",
+  "sink": "7",
+  "spatula": "2",
+  "table": "26",
+  "tap": "8",
+  "tofu box": "40",
+  "towel": "38",
+  "vegetable": "12",
+  "water": "33"
+ },
+ "abbinamento_test": {
+  "bin/garbage can/recycling bin": "13",
+  "bottle": "34",
+  "chopping board": "30",
+  "cupboard": "11",
+  "curry powder package": "37",
+  "drainer": "23",
+  "drawer": "5",
+  "glass": "46",
+  "hob": "10",
+  "knife": "6",
+  "lid": "19",
+  "pan": "35",
+  "rice bag": "39",
+  "saucepan": "36",
+  "sieve": "48",
+  "sink": "7",
+  "spatula": "44",
+  "spoon": "2",
+  "tofu": "40",
+  "tofu container": "14",
+  "top": "42",
+  "vegetable": "12",
+  "water": "33"
+ },
+ "frame_inizio_test": 52741,
+ "frame_fine_addestramento": 52741,
+ "b": -0.6195130291416245,
+ "w": 14.66181550954628,
+ "b_solo": -1.0462640628910005,
+ "mediana_distanze": 0.04193985242290578,
+ "d0": -0.04225350051214741,
+ "ottimizzazione": {
+  "successo": true,
+  "messaggio": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+ },
+ "addestramento": {
+  "base": {
+   "ce": 0.4355129055988633,
+   "accuratezza": 0.9375609038592363
+  },
+  "solo_b": {
+   "ce": 0.4279851968032699,
+   "accuratezza": 0.9374322013642464
+  },
+  "b_e_w": {
+   "ce": 0.41361611176752927,
+   "accuratezza": 0.9366783724650205
+  },
+  "decisioni_cambiate": {
+   "n": 64,
+   "corrette_prima": 54,
+   "corrette_dopo": 6
+  },
+  "esempi": 54389,
+  "nuova_track": 940
+ },
+ "test": {
+  "base": {
+   "ce": 1.1120287683673218,
+   "accuratezza": 0.835477671737077
+  },
+  "solo_b": {
+   "ce": 1.1139700111786193,
+   "accuratezza": 0.8354450995081594
+  },
+  "b_e_w": {
+   "ce": 1.1135641188284546,
+   "accuratezza": 0.8353473828214064
+  },
+  "decisioni_cambiate": {
+   "n": 14,
+   "corrette_prima": 8,
+   "corrette_dopo": 4
+  },
+  "esempi": 30701,
+  "nuova_track": 492
+ }
+}

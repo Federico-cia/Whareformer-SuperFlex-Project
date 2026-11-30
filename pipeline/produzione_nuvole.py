@@ -99,7 +99,7 @@ def build(B):
     manifest = Path(read(A.task_root / 'batches.json')[int(B)])
     rows = read(manifest)['observations']
     ab_path = alpha_beta_file(B)
-    ab = {r['rgb_sha256']: r for r in map(json.loads, ab_path.read_text().splitlines())
+    ab = {r['rgb_sha256']: r for r in map(json.loads, ab_path.read_text(encoding='utf-8').splitlines())
           if r.get('status') == 'ok' and r.get('align_valid')}
     depth_names = {f"{B}/da/{r['rgb_sha256'][:24]}/{n}" for r in rows for n in ('prediction.npz', 'report.json')}
     if A.depth_local:            # mappe prodotte dalla sezione «profondita» nel task (task/geometry/NNNN/da/...)
@@ -177,7 +177,7 @@ def build(B):
     np.savez_compressed(tmp / 'world_clouds_aligned_fullres.npz', **clouds)
     np.savez_compressed(tmp / 'campioni.npz', **{f'{k}__campione': v for k, v in samples.items()},
                         **{f'{k}__scala': np.array(v) for k, v in scales.items()})
-    with open(tmp / 'per_observation.jsonl', 'w') as f:
+    with open(tmp / 'per_observation.jsonl', 'w', encoding='utf-8') as f:
         for r in out_rows:
             f.write(json.dumps(r) + '\n')
     summary = dict(block=B, pixel_policy='source', observations=len(out_rows), ok=sum(r['status'] == 'ok' for r in out_rows),
@@ -186,13 +186,13 @@ def build(B):
                    total_points=int(sum(r.get('points', 0) for r in out_rows)), verifica_common=checks,
                    seconds=round(time.time() - started, 1),
                    dtype='float32 world coordinates (EPIC-Fields units, not certified metres); campioni float64')
-    (tmp / 'summary.json').write_text(json.dumps(summary, indent=1))
+    (tmp / 'summary.json').write_text(json.dumps(summary, indent=1), encoding='utf-8')
     final = A.out / B
     shutil.rmtree(final, ignore_errors=True)
     tmp.rename(final)
     if summary['ok'] == 0 and summary['failure_reasons'].get('da_depth_unavailable'):
         summary['caricamento'] = 'non caricato: archivio delle profondità non trovato su Drive (blocco da rifare)'
-        (final / 'summary.json').write_text(json.dumps(summary, indent=1))
+        (final / 'summary.json').write_text(json.dumps(summary, indent=1), encoding='utf-8')
     elif A.drive_dest:
         upload(B, final, summary)
     print(json.dumps(summary), flush=True)
@@ -217,7 +217,7 @@ def upload(B, folder, summary):
         return
     (A.out / 'caricati').mkdir(exist_ok=True)
     summary['caricamento'] = dict(drive=dest, md5=local.hexdigest())
-    (A.out / 'caricati' / f'{B}.json').write_text(json.dumps(summary, indent=1))
+    (A.out / 'caricati' / f'{B}.json').write_text(json.dumps(summary, indent=1), encoding='utf-8')
     shutil.rmtree(folder)
 
 

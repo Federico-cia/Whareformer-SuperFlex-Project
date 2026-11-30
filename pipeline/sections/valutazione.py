@@ -144,7 +144,7 @@ def esegui(cfg, run_dir, out):
         tr = section_dir(cfg, run_dir, 'tracking') / 'PM.jsonl'
         if cfg['sezioni']['tracking'] and cfg['tracking']['modalita'] == 'attiva' and tr.exists():
             runs['W0 + correzione'] = tr       # effetto della correzione sulle associazioni
-    plan = json.loads((bundle_dir(cfg, run_dir) / 'input_manifest.json').read_text())
+    plan = json.loads((bundle_dir(cfg, run_dir) / 'input_manifest.json').read_text(encoding='utf-8'))
     rows = {n: [json.loads(line) for line in open(p, encoding='utf-8')] for n, p in runs.items()}
     if v['frame_finale'] is not None:
         final, scope = (rows['W0'][-1]['frame_index'] if rows['W0'] else 0), 'diagnostic_prefix'
@@ -170,7 +170,7 @@ def esegui(cfg, run_dir, out):
     report['evidenza_identita'] = identity_evidence(export, match, *args)
     if c['frame_inizio_test'] is not None:
         report['evidenza_identita_test'] = identity_evidence(export, match, *args, frame_min=c['frame_inizio_test'])
-    (out / 'valutazione.json').write_text(json.dumps(report, indent=1, default=str))
+    (out / 'valutazione.json').write_text(json.dumps(report, indent=1, default=str), encoding='utf-8')
     fmt = lambda x: '-' if x is None else f'{100 * x:.1f}%'
     f2 = lambda x: '-' if x is None else f'{x:.2f}%'
     lines = ['# Valutazione', '', f"Memoria: uscita {cfg['memoria']['uscita']}, accettazione {cfg['memoria']['accettazione']}, "
@@ -188,6 +188,7 @@ def esegui(cfg, run_dir, out):
                      f"{fmt(r['top1'])} ({fmt(r['top1_ic95'][0])}–{fmt(r['top1_ic95'][1])}) | {fmt(r.get('caso'))} |")
         lines.append(f"| {part} | tutte le detection | {a['detection']} | {fmt(a['top1'])} ({fmt(a['top1_ic95'][0])}–"
                      f"{fmt(a['top1_ic95'][1])}) | {fmt(a['caso'])} |")
-    (out / 'valutazione.md').write_text('\n'.join(lines) + '\n')
-    print('\n'.join(lines), flush=True)
+    (out / 'valutazione.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    from ..util import print_report
+    print_report('\n'.join(lines))
     return ['valutazione.json', 'valutazione.md']

@@ -1,0 +1,10 @@
+absence,detections,memory,top1_percent
+<=2 s,30420,banco_viste,46.482577251808024
+>60 s,26,banco_viste,26.923076923076923
+fino a 60 s,73,banco_viste,53.42465753424658
+<=2 s,30420,ultima_vista,54.98685075608153
+>60 s,26,ultima_vista,7.6923076923076925
+fino a 60 s,73,ultima_vista,26.027397260273972
+<=2 s,30420,banco_recente,50.39776462853386
+>60 s,26,banco_recente,26.923076923076923
+fino a 60 s,73,banco_recente,53.42465753424658

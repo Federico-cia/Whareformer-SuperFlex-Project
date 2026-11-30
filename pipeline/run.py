@@ -117,7 +117,7 @@ def run(cfg, rifai=(), solo_controllo=False):
     cfg = resolve_split(cfg)
     run_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y%m%dT%H%M%S')
-    (run_dir / f'configurazione_{stamp}.json').write_text(json.dumps(cfg, indent=1))
+    (run_dir / f'configurazione_{stamp}.json').write_text(json.dumps(cfg, indent=1), encoding='utf-8')
     log = (run_dir / 'registro.jsonl').open('a', encoding='utf-8')
 
     def note(**kw):
@@ -172,7 +172,7 @@ def run(cfg, rifai=(), solo_controllo=False):
                    secondi=round(time.time() - t0, 1), versioni=versions(), codice=code_signature(module))
         if hasattr(module, 'input_signature'):
             rec['input_esterni'] = module.input_signature(cfg, run_dir)
-        done.write_text(json.dumps(rec, indent=1))
+        done.write_text(json.dumps(rec, indent=1), encoding='utf-8')
         results[name] = rec
         note(evento='sezione_fine', sezione=name, secondi=rec['secondi'], prodotti=len(produced))
     note(evento='fine')

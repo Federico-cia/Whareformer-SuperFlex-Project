@@ -42,10 +42,10 @@ def esegui(cfg, run_dir, out):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     reps = {}
-    own = json.loads((section_dir(cfg, run_dir, 'valutazione') / 'valutazione.json').read_text())
+    own = json.loads((section_dir(cfg, run_dir, 'valutazione') / 'valutazione.json').read_text(encoding='utf-8'))
     reps[label_of(own)] = own
     for lab, path in (cfg['figure'].get('confronta') or {}).items():
-        reps[lab] = json.loads((resolve(path) / 'valutazione' / 'valutazione.json').read_text())
+        reps[lab] = json.loads((resolve(path) / 'valutazione' / 'valutazione.json').read_text(encoding='utf-8'))
     part = 'evidenza_identita_test' if cfg['valutazione']['frame_inizio_test'] is not None else 'evidenza_identita'
     if any(part not in r for r in reps.values()):
         raise SystemExit('STOP: manca la valutazione del test in una delle run da confrontare')
@@ -94,5 +94,5 @@ def esegui(cfg, run_dir, out):
     ax.invert_yaxis(); ax.set_xlabel('track giusta al 1° posto (%)'); ax.set_xlim(0, 100)
     ax.set_title(f'Per oggetto — {label_of(own)} (tutte le detection)', fontsize=10)
     plt.tight_layout(); fig.savefig(out / 'per_oggetto.png', dpi=150); plt.close(fig)
-    (out / 'riepilogo_figure.json').write_text(json.dumps(dict(parte=part, dati=data), indent=1, default=str))
+    (out / 'riepilogo_figure.json').write_text(json.dumps(dict(parte=part, dati=data), indent=1, default=str), encoding='utf-8')
     return ['ri_identificazione.png', 'per_assenza.png', 'per_oggetto.png', 'riepilogo_figure.json']

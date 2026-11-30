@@ -50,7 +50,7 @@ class FolderClouds:
                 raise SystemExit(f'STOP: {obs} non trovato')
             self.hashes[str(folder)] = {n: hash_file(folder / n) for n in
                 ('per_observation.jsonl', 'world_clouds_aligned_fullres.npz')}
-            for line in obs.read_text().splitlines():
+            for line in obs.read_text(encoding='utf-8').splitlines():
                 r = json.loads(line)
                 if r.get('status') == 'ok' and r['key'] not in self.rows:
                     self.rows[r['key']], self._where[r['key']] = r, i
@@ -132,7 +132,7 @@ class BlockStream:
             from .provenance import files
             if files([local])[str(local.resolve())] != self.expected[B]:
                 raise SystemExit(f'STOP: contenuto del blocco {B} cambiato')
-        rows = [json.loads(l) for l in (folder / 'per_observation.jsonl').read_text().splitlines()]
+        rows = [json.loads(l) for l in (folder / 'per_observation.jsonl').read_text(encoding='utf-8').splitlines()]
         ok = {r['key']: r for r in rows if r.get('status') == 'ok'}
         frames = [r['frame'] for r in rows if 'frame' in r]
         if not frames:

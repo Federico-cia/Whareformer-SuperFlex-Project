@@ -45,14 +45,14 @@ def main():
     ap.add_argument('--drive-nuvole', required=True)
     ap.add_argument('--out', type=Path, required=True)
     a = ap.parse_args()
-    task = Path(json.loads((a.run / 'profondita' / 'profondita.json').read_text())['task'])
-    new_rows = {r['observation_key']: r for r in json.loads((task / 'inputs' / 'manifest.json').read_text())['observations']}
+    task = Path(json.loads((a.run / 'profondita' / 'profondita.json').read_text(encoding='utf-8'))['task'])
+    new_rows = {r['observation_key']: r for r in json.loads((task / 'inputs' / 'manifest.json').read_text(encoding='utf-8'))['observations']}
     report = {}
     # 1) osservazioni
     old_rows, old_block = {}, {}
-    batches = json.loads((a.vecchio_task / 'batches.json').read_text())
+    batches = json.loads((a.vecchio_task / 'batches.json').read_text(encoding='utf-8'))
     for b in map(int, a.blocchi_vecchi.split(',')):
-        for r in json.loads(Path(batches[b]).read_text())['observations']:
+        for r in json.loads(Path(batches[b]).read_text(encoding='utf-8'))['observations']:
             old_rows[r['observation_key']] = r; old_block[r['observation_key']] = f'{b:04d}'
     common = sorted(set(old_rows) & set(new_rows))
     fields = ('rgb_sha256', 'mask_pixel_sha256', 'intrinsics', 'camera_pose', 'category')
@@ -82,13 +82,13 @@ def main():
     old_ab = {}
     for d in a.alpha_beta_vecchi:
         for f in d.glob('block_*.jsonl'):
-            for line in f.read_text().splitlines():
+            for line in f.read_text(encoding='utf-8').splitlines():
                 r = json.loads(line)
                 if r.get('status') == 'ok':
                     old_ab.setdefault(r['rgb_sha256'], r)
     new_ab = {}
     for f in (a.run / 'scala' / 'alpha_beta').glob('block_*.jsonl'):
-        for line in f.read_text().splitlines():
+        for line in f.read_text(encoding='utf-8').splitlines():
             r = json.loads(line)
             if r.get('status') == 'ok':
                 new_ab[r['rgb_sha256']] = r
@@ -128,7 +128,7 @@ def main():
             if os_ is not None and np.array_equal(os_[name + '__campione'], new_clouds[name][1][name + '__campione']):
                 sm_same += 1
     report['nuvole'] = dict(identiche=cl_same, diverse=cl_diff, differenza_massima=cl_max, campioni_identici=sm_same)
-    a.out.write_text(json.dumps(report, indent=1))
+    a.out.write_text(json.dumps(report, indent=1), encoding='utf-8')
     print(json.dumps(report, indent=1))
 
 

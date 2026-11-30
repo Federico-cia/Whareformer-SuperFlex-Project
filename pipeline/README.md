@@ -24,14 +24,19 @@ La configurazione P01_01 usa il **banco di viste con accettazione leggera** e at
 L'uscita `memoria` (forma fusa) e le tavole richiedono `memoria.accettazione=completa`: sono un percorso
 di confronto/ricostruzione, distinto dal descrittore del banco definitivo.
 
+La [struttura del codice e dei test](../docs/ARCHITETTURA.md) distingue moduli, suite e storia.
+La configurazione finale riproduce i blocchi 0–192; `configs/p01_01.yaml` è l’esempio per il video completo.
+
+Le figure comparative si attivano dopo i confronti: [ordine completo di riproduzione](../docs/RIPRODUZIONE.md).
+
 ## Comandi dalla radice del clone
 
 ```bash
-python -m pipeline --config configs/p01_01.yaml --controlla
-python -m pipeline --config configs/p01_01.yaml
-python -m pipeline --config configs/p01_01.yaml --imposta run.nome=solo_bias --imposta tracking.calibrazione=solo_b
-python -m pipeline --config configs/p01_01.yaml --imposta run.nome=ultima_vista --imposta memoria.uscita=ultima_vista
-python -m pipeline --config configs/p01_01.yaml --rifai valutazione
+python -m pipeline --config configs/p01_01_finale.yaml --controlla
+python -m pipeline --config configs/p01_01_finale.yaml
+python -m pipeline --config configs/p01_01_finale.yaml --imposta run.nome=solo_bias --imposta tracking.calibrazione=solo_b
+python -m pipeline --config configs/p01_01_finale.yaml --imposta run.nome=ultima_vista --imposta memoria.uscita=ultima_vista
+python -m pipeline --config configs/p01_01_finale.yaml --rifai valutazione
 ```
 
 `--controlla` mostra il piano senza scrivere file. I comandi di calcolo presuppongono gli
@@ -43,7 +48,7 @@ le configurazioni di collaudo contengono percorsi del cluster da sostituire.
 `memoria.uscita=banco_viste` seleziona il banco senza oblio. `ultima_vista`, `banco_recente` e `memoria`
 rimangono confronti espliciti. Non cambiare la selezione sulla base dei risultati del test.
 Il confine è il primo frame del blocco 119; viene risolto dai metadati prima del calcolo.
-Il termine b−w*d è applicato alle sole coppie valide, anche con w=0; `solo_b` è l'ablation causale del bias.
+Il termine b−w*d è applicato alle sole coppie valide, anche con w=0; `solo_b` stima un calibratore solo bias distinto: il confronto con b/w non isola w a bias fisso.
 [Definizioni di target, metriche, pareggi, copertura e intervalli](PROTOCOLLO_VALUTAZIONE.md).
 
 ## Ricevute e ripartenza
@@ -56,6 +61,7 @@ Le vecchie ricevute non diventano valide cambiando la descrizione del metodo: co
 oppure usare una nuova run. Anche un cambio dei docstring modifica l'hash dei sorgenti, pur lasciando invariati
 il calcolo e i risultati; non sostituire il codice di una run già in corso.
 
-I [collaudi locali](../results/revisione_20261128/README.md) sono conclusi. La catena completa GPU/renderer,
-i risultati e l'ambiente della run finale restano dipendenze HPC.
+I [collaudi locali](../results/revisione_20261128/README.md) sono conclusi.
+I risultati finali sul prefisso e l’ambiente sono [acquisiti](../results/final/RESULTS.md).
+Restano aperti i collaudi della catena completa GPU/renderer e l’accessibilità degli intermedi completi.
 Gli [esperimenti e runner precedenti](../docs/STORIA_E_PROVENIENZA.md) non sono istruzioni alternative implicite.

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "scope": "Final HPC summaries and figures; raw result files byte-identical to local download. Environment and receipt metadata explicitly sanitised.",
+  "code_base_commit": "a42df16c98243732e4ba3dac9bbf4bd16fc7f8af",
+  "run_code_note": "Pacchetto HPC successivo alla correzione MD5/md5: SHA-256 in provenance.json. Nessuna equivalenza byte per byte con il ramo editoriale implicita.",
+  "files": [
+    {
+      "path": "environment/ambiente_conda.yml",
+      "bytes": 3777,
+      "sha256": "9b21d31e67bfaa63a50983d17f409ff76b25398126c37612be314f7976e768af"
+    },
+    {
+      "path": "environment/ambiente_pip.txt",
+      "bytes": 2405,
+      "sha256": "c9935aa2431a77f178b0e870622efd8d5e0b3406a06fd4848a48ed1890777c24"
+    },
+    {
+      "path": "figures/per_assenza.png",
+      "bytes": 36578,
+      "sha256": "91d14335accd95c8a8f99beb5ac2da33582ee1bdc58a93188b67811f5a140e2f"
+    },
+    {
+      "path": "figures/per_oggetto.png",
+      "bytes": 72627,
+      "sha256": "87d1c881d568d5fd237e3bec3d580b0f37b86b37c8711306fee205a4aafeb7c5"
+    },
+    {
+      "path": "figures/ri_identificazione.png",
+      "bytes": 65761,
+      "sha256": "ec46f748c523358b381549e92de06e6dd48aa741fcd8aba5a273a8d5c06ee730"
+    },
+    {
+      "path": "figures/riepilogo_figure.json",
+      "bytes": 7369,
+      "sha256": "0d81cf8cd227e2eaf40bb47a91ee78434b2d6608617a10fec0ffe8e10eccd599"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 159363,
+      "sha256": "70eebea1b6d95e062d23ddef2e29266ac1a588e6ba17f3fa05111f7eda40f5f5"
+    },
+    {
+      "path": "raw/p01_01_finale/correzione/correzione.json",
+      "bytes": 2470,
+      "sha256": "a5d80d8efffd27a88774f3f103c655640ebf06902fe3b0ac7f761062599665a3"
+    },
+    {
+      "path": "raw/p01_01_finale/correzione/parametri_bw.json",
+      "bytes": 193,
+      "sha256": "5248063c1e637dd734514e88f9ba73d55d7fa95b71ecad13b4b080d60b61caf1"
+    },
+    {
+      "path": "raw/p01_01_finale/memoria/riepilogo.json",
+      "bytes": 59478,
+      "sha256": "110cdbdeca828e661d22ff9eb5979c7aa0c74cbad9736b1640dc35cec7c54878"
+    },
+    {
+      "path": "raw/p01_01_finale/tracking/riepilogo.json",
+      "bytes": 564,
+      "sha256": "7632eca1e09d1f0f00888d0217c49a05668903124341c3ebb6cdb93de56d4598"
+    },
+    {
+      "path": "raw/p01_01_finale/valutazione/valutazione.json",
+      "bytes": 13728,
+      "sha256": "81005c02aff2ea5fe0cc1ce63354471fb532ef3bf8cf4d5b7fd1b4896e0d4ee8"
+    },
+    {
+      "path": "raw/p01_01_finale/whareformer/riepilogo.json",
+      "bytes": 71,
+      "sha256": "00727aff8356fe5a6d5a211fd60fe0c3f2a09a8875f89284bf495e2e7e33746b"
+    },
+    {
+      "path": "raw/p01_01_finale_banco_recente/memoria/riepilogo.json",
+      "bytes": 59480,
+      "sha256": "b7da7014cfe4480939fa315793ff962f8b2e4d7be30f9e5cf7d405a93c495f92"
+    },
+    {
+      "path": "raw/p01_01_finale_banco_recente/valutazione/valutazione.json",
+      "bytes": 10751,
+      "sha256": "a047bf9e7137a4dd1178e5c0ea1036ddf5475ce3b6a7b75972f2f12c23434719"
+    },
+    {
+      "path": "raw/p01_01_finale_solo_b2/tracking/riepilogo.json",
+      "bytes": 564,
+      "sha256": "b2044abd8fb69aa69a36204d92dfb0876d222bb82ccd6b5fc889cc73e88d12f7"
+    },
+    {
+      "path": "raw/p01_01_finale_solo_b2/valutazione/valutazione.json",
+      "bytes": 13727,
+      "sha256": "f5262e4c9144350e9e1a6a2fc9a8f14067962a3bab8b913d33dd6e54599411d3"
+    },
+    {
+      "path": "raw/p01_01_finale_ultima_vista/memoria/riepilogo.json",
+      "bytes": 59478,
+      "sha256": "87715989680290260f95a1da1a43178b2fa19e058975f2a8f4fc30b3d9190d98"
+    },
+    {
+      "path": "raw/p01_01_finale_ultima_vista/valutazione/valutazione.json",
+      "bytes": 10685,
+      "sha256": "8bcfcfb0d6cd173da36c0fd2b375ea22dc168541ef7a4de114a21558e33df61c"
+    }
+  ],
+  "configuration_sources": [
+    {
+      "path": "configs/p01_01_finale.yaml",
+      "source": "p01_01_finale/configurazione_20261130T021602.json",
+      "source_sha256": "8e7de0fa5994f3c1c3d550907d0f518727d631ce6f286edc99f5c88c613bc7cd",
+      "changes": [
+        "run.cartella",
+        "run.riusa (paths)",
+        "ingressi.bundle",
+        "ingressi.nuvole_blocchi",
+        "ingressi.rclone",
+        "figure.confronta (paths)",
+        "sezioni.figure: false until comparison runs are available; scheduling only"
+      ]
+    },
+    {
+      "path": "configs/p01_01_ultima_vista.yaml",
+      "source": "p01_01_finale_ultima_vista/configurazione_20261129T220714.json",
+      "source_sha256": "883ada10ba4c541655dc413a39ee622ee009b7167ea68f3854a8247ce47c97bf",
+      "changes": [
+        "run.cartella",
+        "run.riusa (paths)",
+        "ingressi.bundle",
+        "ingressi.nuvole_blocchi",
+        "ingressi.rclone",
+        "figure.confronta (paths)"
+      ]
+    },
+    {
+      "path": "configs/p01_01_banco_recente.yaml",
+      "source": "p01_01_finale_banco_recente/configurazione_20261129T220714.json",
+      "source_sha256": "bebeadedcb9b3c4f4479d70269c335404f2cb749423ceb64a7f2664638f72bab",
+      "changes": [
+        "run.cartella",
+        "run.riusa (paths)",
+        "ingressi.bundle",
+        "ingressi.nuvole_blocchi",
+        "ingressi.rclone",
+        "figure.confronta (paths)"
+      ]
+    },
+    {
+      "path": "configs/p01_01_solo_bias.yaml",
+      "source": "p01_01_finale_solo_b2/configurazione_20261129T220714.json",
+      "source_sha256": "da7f25674409ea76bab5ecfc27addcc3e080ba11783420628eca2346781c549f",
+      "changes": [
+        "run.cartella",
+        "run.riusa (paths)",
+        "ingressi.bundle",
+        "ingressi.nuvole_blocchi",
+        "ingressi.rclone",
+        "figure.confronta (paths)"
+      ]
+    }
+  ],
+  "environment_sources": [
+    {
+      "path": "environment/ambiente_conda.yml",
+      "source_sha256": "19ccd83e61b741f4b30cc3b2386f92e842f7ee5a0f5684587751a8b20717ba2f",
+      "changes": [
+        "omitted personal prefix and local SuperFlex editable path"
+      ]
+    },
+    {
+      "path": "environment/ambiente_pip.txt",
+      "source_sha256": "9fcf9cfd1349e2044eb607ea9205f7cad7b81e75df1a55ff97de2cc64eb2a909",
+      "changes": [
+        "omitted personal prefix and local SuperFlex editable path"
+      ]
+    }
+  ]
+}

@@ -21,16 +21,16 @@ scoring numerico e inferenza sono stati verificati in due ambienti locali distin
 Le [verifiche editoriali del 29 novembre](editoriale_20261129/README.md) attestano la separazione tra
 aggiornamenti dei commenti e modifiche del codice eseguibile.
 
-## Risultati scientifici attesi dalla run HPC
+## Risultati scientifici finali
 
-| Confronto sul test temporale | IDF1/mPCL | Ranking, copertura e IC | Qualitativi e costi |
-|---|---|---|---|
-| W0 / solo bias / bias + distanza | Da acquisire dalla stessa run | Da acquisire dalle stesse osservazioni eleggibili | Da acquisire dalla run valutata |
-| Banco di viste / alternative dichiarate | Associazioni W0 per la diagnostica | Confronto appaiato da acquisire | Esempi delle stesse sequenze |
+[Run finale P01_01](final/RESULTS.md): blocchi 0–192, test temporale 119–192.
+Banco di viste: 46/99 ri-identificazioni corrette al primo posto (46,5%; ultima vista 21,2%).
+Tracking test IDF1/mPCL: W0 73,12/56,47%; solo bias 71,07/57,67%; b+w 68,68/55,84%.
+Il ranking contiene segnale utile; il calibratore completo peggiora il tracking.
 
-Le celle in attesa non sono valori zero o risultati negativi. Una volta acquisiti gli output HPC, tabelle e
-figure devono indicare intervallo valutato, copertura delle nuvole, configurazione, ambiente e provenienza.
-La figura e la tabella definitive devono usare le stesse run del report.
+JSON originali, quattro tabelle CSV rigenerabili, figure, ambiente e manifest sono in `final/`.
+Copertura, target diagnostici, incertezza, prodotti esterni mancanti e limiti sono nel resoconto.
+Il test non è indipendente per video; non dimostra generalizzazione a nuove cucine.
 
 ## Risultati storici
 

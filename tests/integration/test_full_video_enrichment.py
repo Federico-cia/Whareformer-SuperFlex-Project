@@ -65,7 +65,7 @@ class PortableDriverTests(unittest.TestCase):
         import os
         import numpy as np
         from PIL import Image
-        runtime=Path(os.environ.get('SHAPE_RUNTIME',Path(__file__).parent/'runtime'))
+        runtime=Path(os.environ.get('SHAPE_RUNTIME',Path(__file__).resolve().parents[2]/'integration_prototype/runtime'))
         sys.path.insert(0,str(runtime))
         from shape_tools import pipeline
         with tempfile.TemporaryDirectory() as t:

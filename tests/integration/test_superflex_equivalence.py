@@ -35,7 +35,7 @@ class ContractTests(unittest.TestCase):
             self.assertIn('key_mismatch',compare_npz(a,b,1e-6,1e-5))
 
     def test_actual_demo_computation_is_preserved(self):
-        demo = Path(os.environ.get('SUPERFLEX_SRC', Path(__file__).resolve().parents[1]/'SuperFlex-repo')) / 'demo_viser.py'
+        demo = Path(os.environ.get('SUPERFLEX_SRC', Path(__file__).resolve().parents[2]/'SuperFlex-repo')) / 'demo_viser.py'
         if not demo.is_file():
             self.skipTest('Sorgente esterno SuperFlex assente; impostare SUPERFLEX_SRC per il controllo della demo')
         source=demo.read_text()

@@ -6,7 +6,7 @@ import numpy as np
 
 from point_memory import PointShapeMemory, PointObservation
 from visibility_memory import VisibilityConfig, VisibilityObservation, VisibilityPointMemory
-from test_point_memory import object_surface
+from tests.integration.test_point_memory import object_surface
 
 INTR = [220.0, 220.0, 228.0, 128.0]
 W, H = 456, 256

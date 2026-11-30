@@ -50,5 +50,5 @@ def esegui(cfg, run_dir, out):
         report['verifica_w0'] = dict(frame_diversi=len(diff), primi=diff[:20], secondi=s2['seconds'])
         if diff or len(rows) != len(pure):
             raise SystemExit(f'ERRORE: le associazioni differiscono da W0 puro in {len(diff)} frame')
-    (out / 'riepilogo.json').write_text(json.dumps(report, indent=1))
+    (out / 'riepilogo.json').write_text(json.dumps(report, indent=1), encoding='utf-8')
     return ['W0.jsonl', 'whareformer.jsonl', 'riepilogo.json']

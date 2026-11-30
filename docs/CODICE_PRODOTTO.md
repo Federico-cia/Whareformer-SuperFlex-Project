@@ -1,6 +1,7 @@
 # Codice corrente e strumenti di confronto
 
 L'ingresso supportato per la versione corrente è `python -m pipeline`.
+La [struttura dei moduli e dei test](ARCHITETTURA.md) definisce i confini del codice.
 Il [metodo](METODO.md) spiega il contributo; la [guida tecnica](../pipeline/README.md) elenca gli stadi.
 
 | Funzione | Implementazione corrente |

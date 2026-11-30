@@ -1,0 +1,88 @@
+# Run valutata: blocchi 0-192; test 119-192, dal frame 52741.
+# Parametri della run, con percorsi relativi al clone. Provenienza: results/final/manifest.json.
+run:
+  nome: p01_01_finale_solo_b2
+  cartella: runs
+  riusa:
+    ingressi: runs/p01_01_finale
+    whareformer: runs/p01_01_finale
+    memoria: runs/p01_01_finale
+    correzione: runs/p01_01_finale
+video:
+  id: P01_01
+  frame_finale: 87915
+  orizzonte_valutazione: null
+ingressi:
+  bundle: data/P01_01/bundle
+  nuvole_allineate: []
+  nuvole_blocchi: data/P01_01/nuvole_da_source
+  rclone: rclone
+  feature_ufficiali: null
+  checkpoint: null
+  config_whareformer: null
+  sorgente_whareformer: null
+  fps: 60
+sezioni:
+  ingressi: true
+  profondita: false
+  scala: false
+  nuvole: false
+  whareformer: true
+  memoria: true
+  tracking: true
+  correzione: true
+  valutazione: true
+  figure: false
+  tavole: false
+memoria:
+  variante: riferimento
+  parametri: {}
+  uscita: banco_viste
+  accettazione: leggera
+tracking:
+  modalita: attiva
+  peso: auto
+  distanza_neutra: 0.0
+  seme: 1311
+  calibrazione: solo_b
+  thread_torch: 4
+  esegui_w0: false
+  verifica_w0: false
+  istantanee: true
+  aggiornamenti_istantanee:
+  - 50
+  - 100
+  - 200
+  - 300
+  - 500
+  - 800
+  - 1200
+  max_punti_istantanea: 100000
+valutazione:
+  ri_identificazione_secondi: 2.0
+  bootstrap: 2000
+  seme: 20261127
+  sorgente: memoria
+  frame_inizio_test: 52741
+  blocco_inizio_test: 119
+produzione:
+  impostazioni: null
+  blocchi: null
+  python_prepara: null
+  mesh: null
+  profondita_da_drive: null
+  python_scala: null
+  task: null
+  alpha_beta: []
+  drive_base: null
+  drive_dest: null
+  archivi_locali: null
+  profondita_locale: false
+  processi: 6
+  verifica_common: true
+correzione:
+  frame_fine_addestramento: null
+  regolarizzazione: 0.001
+figure:
+  confronta: {}
+tavole: {}
