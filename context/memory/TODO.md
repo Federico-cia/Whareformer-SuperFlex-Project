@@ -13,10 +13,12 @@ sono acquisiti; codice e struttura consolidati localmente. [Evidenze](../../resu
   non equivalgono a una verifica remota degli input.
 - [ ] **T27.e — Ambiente su macchina nuova:** verificare installazione e riproduzione;
   gli export effettivi sono acquisiti, la ricetta CPU resta distinta dall'ambiente CUDA.
-- [ ] **T17.repo — Pubblicazione:** README e mappa approvati e integrati localmente;
+- [ ] **T17.repo — URL pubblico della mappa:** README e mappa pubblicati su `pipeline-finale`
+  dopo autorizzazione esplicita di Marco, verificati al commit `e10dd78`;
   [ambito della mappa e verifiche](../../docs/MAP_INTEGRATION_20261130.md). Pubblicare solo dopo
-  autorizzazione, definire e verificare l'URL pubblico della mappa prima del QR.
-  Marco ha richiesto esplicitamente di non fare ancora push. Main non modificato; nessun report inviato.
+  autorizzazione per ulteriori pubblicazioni. Definire e verificare l'URL pubblico della mappa prima
+  del QR. Il precedente divieto di push è superato dalla richiesta esplicita di pubblicazione.
+  Main non modificato da questa pubblicazione; nessun report inviato.
 
 T27.b (risultati test sul prefisso) e la parte quantitativa/figure/costi di T27.c sono concluse:
 [risultati e limiti](../../results/final/RESULTS.md). Ulteriori qualitativi di fusione non sono stati

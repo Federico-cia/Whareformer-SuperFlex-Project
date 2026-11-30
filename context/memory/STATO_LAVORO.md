@@ -29,8 +29,9 @@ Mappa storica, commenti e contributi originali preservati; main non modificato.
 
 Accesso agli intermedi completi e licenze/manifest, reinstallazione su macchina nuova,
 collaudi HPC a monte/equivalenza, blocchi 193–215 se si vuole estendere il perimetro.
-Pubblicazione coerente e URL della mappa ancora da concludere; nessun push autorizzato per questa
-integrazione. Incarichi nel [TODO](TODO.md).
+Marco ha successivamente autorizzato il push: README e mappa pubblicati e verificati su
+`pipeline-finale` al commit `e10dd78`. Main non modificato da questa pubblicazione.
+Restano hosting e verifica dell'URL della mappa prima del QR. Incarichi nel [TODO](TODO.md).
 Non sono nuove inferenze né un monitoraggio live dei job.
 
 P01_01 appartiene al training Whareformer: il test è temporale nello stesso video.

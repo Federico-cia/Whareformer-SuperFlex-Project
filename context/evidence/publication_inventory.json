@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-11-30",
-  "base_commit": "7dbc141d55ce71616cb0215c65cd8ec0080fc2ee",
+  "base_commit": "e10dd78857c259b5bf02f5e36e2ed67cc0744794",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -1751,8 +1751,8 @@
     },
     {
       "path": "context/memory/REGISTRO_DECISIONI.md",
-      "bytes": 29097,
-      "sha256": "9a2f7fd656a4dfed210a0a4008979443f8d107213dddf6c3926cfe351132fe15"
+      "bytes": 29292,
+      "sha256": "dc63371c1e02899ea5ec17ecf1e923798e9b127c82fcdc7d429b1e82ec06fb5f"
     },
     {
       "path": "context/memory/ROADMAP.md",
@@ -1766,8 +1766,8 @@
     },
     {
       "path": "context/memory/STATO_LAVORO.md",
-      "bytes": 2520,
-      "sha256": "7339e01cb199057af23a967e74ddb79aa3a47213fd60215c99a36d12d623f3ae"
+      "bytes": 2642,
+      "sha256": "34b645b2671ab6186999c251ae48aba88c3349e5329007b67b0d3a8a22a45d63"
     },
     {
       "path": "context/memory/STORIA_MEMORIA_GEOMETRICA.md",
@@ -1776,8 +1776,8 @@
     },
     {
       "path": "context/memory/TODO.md",
-      "bytes": 1875,
-      "sha256": "3fbf5b00468451f9be801e64ffe46e4824bab4fb22b9b13282b1802fb5629708"
+      "bytes": 2039,
+      "sha256": "fcd7a4a03210529c5932aed2fe1f6a7d92f4663a13f0023a20b802763397166a"
     },
     {
       "path": "contributi/federico_calibrazione_bw_20261128/LEGGIMI.md",
@@ -1921,8 +1921,8 @@
     },
     {
       "path": "docs/MAP_INTEGRATION_20261130.md",
-      "bytes": 4170,
-      "sha256": "17583a5234cecf1a9f363eb8d1d044a349c924589552424705d1096726451f99"
+      "bytes": 4514,
+      "sha256": "70ab34360dbb4377d786a73912aa1eb48b6f506c2b638acb5ffe2cce458b6552"
     },
     {
       "path": "docs/METODO.md",

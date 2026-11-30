@@ -135,7 +135,9 @@ Richiesta l'integrazione in `pipeline-finale` preservando il consolidamento para
 La mappa corrente vive in `mappa_poster/`, riusa le figure del README e collega l'opzione A
 conservata integralmente in `mappa_interattiva/`. Nessuna revisione scientifica o selezione sul test.
 [Ambito e verifiche](../../docs/MAP_INTEGRATION_20261130.md),
-[README integrato](../../docs/README_INTEGRATION_20261130.md). Hosting/QR e pubblicazione restano aperti.
+[README integrato](../../docs/README_INTEGRATION_20261130.md). Successiva richiesta esplicita di
+Marco: eseguire il push. Pubblicazione verificata su `pipeline-finale` in `e10dd78`, senza modificare
+main; il precedente divieto di push è superato. Hosting e verifica dell'URL per i QR restano aperti.
 
 ## D30 — Consolidamento finale di codice e struttura (30 novembre 2026)
 
