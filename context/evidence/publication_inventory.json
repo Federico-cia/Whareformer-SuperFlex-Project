@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-11-30",
-  "base_commit": "a42df16c98243732e4ba3dac9bbf4bd16fc7f8af",
+  "base_commit": "cab840b4a2aa4eb86456ad826240ba6945d43b7c",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -2306,18 +2306,18 @@
     },
     {
       "path": "results/consolidamento_20261130/calcolo_invariato.json",
-      "bytes": 752,
-      "sha256": "701ed7e4d64d255a7510edad904f2296f69088432c3f98467fe860f94f50e516"
+      "bytes": 728,
+      "sha256": "721137a0a006a10e80dc151f0154c5aa1f2aeb0db3311b7ffc78aa0fe46a48a7"
     },
     {
       "path": "results/consolidamento_20261130/test_completi.json",
-      "bytes": 72,
-      "sha256": "534ddbc97617395e47bacfa87f3e81a22c179451bd497f82a16578543dd5e23b"
+      "bytes": 66,
+      "sha256": "03c98a1a96d5585245c19d6df5178fbf6599704c2f7d2165e9db6bbe69bf5290"
     },
     {
       "path": "results/consolidamento_20261130/test_pipeline.json",
-      "bytes": 71,
-      "sha256": "597866d4e37c3a0fc64572fac13de18dad6ff2753326164aca1a276ccd89f5aa"
+      "bytes": 65,
+      "sha256": "76651f04ebcd8e3210fdef6e5ddda1ef4c0a538401c8b6a3405089387bc37869"
     },
     {
       "path": "results/consolidamento_20261130/verifiche.json",
@@ -2531,8 +2531,8 @@
     },
     {
       "path": "tests/integration/test_geometry_matcher.py",
-      "bytes": 8237,
-      "sha256": "4d0d8dbfe541013bf18b23cc7735d7b0ed2b05074084ba272fe6fb83247d0db5"
+      "bytes": 8053,
+      "sha256": "fd7402e79df147699c490d9795d38ac08d2d87fff965fb0670dd5c37b7fea77d"
     },
     {
       "path": "tests/integration/test_geometry_retention.py",
@@ -2626,8 +2626,8 @@
     },
     {
       "path": "tools/run_tests.py",
-      "bytes": 1643,
-      "sha256": "79133dcf5e47ecc8600bffe6d8aa16d1ce0104b889a043339989bf52607414e8"
+      "bytes": 1657,
+      "sha256": "6383a23cf2f7e2e8ce706d57f869b449b16bab94268bc56d501a79d6fb0f9507"
     }
   ]
 }

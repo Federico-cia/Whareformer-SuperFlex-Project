@@ -29,7 +29,7 @@ def main(argv=None):
                    skipped=[dict(test=str(test), reason=reason) for test, reason in result.skipped])
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+        args.output.write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(summary))
     return int(not result.wasSuccessful() or (args.strict_skips and bool(result.skipped)))
 
