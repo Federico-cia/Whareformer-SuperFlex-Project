@@ -26,3 +26,5 @@ All existing scientific code, tests, configurations, final results, figures, his
 - Repository link, Python syntax, inventory and preservation checks completed after the final editorial changes.
 
 These are local structural and browser checks, not a fresh installation, a physical-phone test, a remote-data audit or public-site validation. No push, main merge, hosting configuration or QR publication is included.
+
+Editorial follow-up requested by Marco: each section, diagram block and concept card now has a single title, without an introductory caption or subtitle. Necessary distinctions, such as a selected memory, an unadopted proposal or previous-frame state, are included in that title. Scientific content and the historical map remain unchanged.
