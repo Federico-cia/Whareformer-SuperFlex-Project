@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-11-30",
-  "base_commit": "e10dd78857c259b5bf02f5e36e2ed67cc0744794",
+  "base_commit": "211c8603186ce8d55c0e7854077e7095b9dac6a9",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -15,9 +15,14 @@
       "sha256": "6f8f055b5172de4dbd0af9e2e9ff28c3a5e71e1bc45d8e20b4b813effba875ed"
     },
     {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 1339,
+      "sha256": "20ffaf0e7b39f08adf657baf8cbea736a3095dead2fac4dc0d5c837f0d19a25f"
+    },
+    {
       "path": ".gitignore",
-      "bytes": 640,
-      "sha256": "a594b6ca5e693ca0d43912bfd47ac6af07044cd6669077e9d70e8664d9051dff"
+      "bytes": 648,
+      "sha256": "579de8e28c2519c1466ee3083551daf1b61c46269397c5284ff7f741b86c9936"
     },
     {
       "path": "AGENTS.md",
@@ -1930,6 +1935,11 @@
       "sha256": "b2c19121a467c8b5fc6dcab8db0d41d242b3c64de173d45052b1efabe0438663"
     },
     {
+      "path": "docs/PUBLIC_MAP.md",
+      "bytes": 2023,
+      "sha256": "dd74ac99ce0e3f102a1b6fa7557c6cc20059b18f31e911bc13d2af0315c22576"
+    },
+    {
       "path": "docs/README_INTEGRATION_20261130.md",
       "bytes": 2019,
       "sha256": "356b87668bc47c539e6ec7f78a73ccb93b3389f53ddbfd6dbf0f1ee96201572a"
@@ -2281,8 +2291,8 @@
     },
     {
       "path": "mappa_poster/README.md",
-      "bytes": 2625,
-      "sha256": "2f0c97c9da669eaf0d309cbd71d08a111b966cc8ffba4fb28707b18dc44373f9"
+      "bytes": 2805,
+      "sha256": "43825b9421adf1bfd48eb7f8a4b000fa87c87d5915ad69d6038e5f2678392333"
     },
     {
       "path": "mappa_poster/app.js",
@@ -2818,6 +2828,11 @@
       "path": "tests/pipeline/test_remote_hashes.py",
       "bytes": 2001,
       "sha256": "1f1b9df4701e12736885d253d14bad5776c1df8fee762e4ad1c05e331e7a9489"
+    },
+    {
+      "path": "tools/build_poster_site.py",
+      "bytes": 2443,
+      "sha256": "a78ea3ddae32823c40f9ae6254044259b09aeaa744fbd4b6239f2a7e643aca68"
     },
     {
       "path": "tools/build_publication_inventory.py",

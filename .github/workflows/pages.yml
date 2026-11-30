@@ -1,0 +1,56 @@
+name: Publish interactive poster map
+
+on:
+  push:
+    branches: [pipeline-finale]
+    paths:
+      - mappa_poster/**
+      - assets/readme/*.png
+      - tools/build_poster_site.py
+      - tools/check_poster_map.cjs
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: poster-map-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate map and canonical result tables
+        run: node tools/check_poster_map.cjs
+      - name: Build the static map package
+        run: python tools/build_poster_site.py
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy the map
+        id: deployment
+        uses: actions/deploy-pages@v4

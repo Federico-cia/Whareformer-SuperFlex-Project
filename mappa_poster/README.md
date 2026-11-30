@@ -8,6 +8,8 @@ Download or clone this repository, then open [index.html](index.html) in a brows
 
 A GitHub file page displays the HTML source. A public website address for the poster QR has not yet been configured or verified as part of this integration.
 
+The [Pages workflow and first-activation instructions](../docs/PUBLIC_MAP.md) prepare public hosting from `pipeline-finale`. First activation requires a repository administrator.
+
 ## Explore
 
 - **What we added:** inputs at the top, track output at the bottom. Grey blocks are inherited from Whareformer and remain static. Coloured blocks open explanations of observed geometry, D2 descriptors, view memory, geometric comparison, score correction and causal updates.
