@@ -42,3 +42,5 @@ jobs:
         run: python tools/check_repository.py
       - name: Check the preserved interactive map
         run: node tools/check_map.cjs
+      - name: Check the current poster map and its result tables
+        run: node tools/check_poster_map.cjs

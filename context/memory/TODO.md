@@ -13,9 +13,10 @@ sono acquisiti; codice e struttura consolidati localmente. [Evidenze](../../resu
   non equivalgono a una verifica remota degli input.
 - [ ] **T27.e — Ambiente su macchina nuova:** verificare installazione e riproduzione;
   gli export effettivi sono acquisiti, la ricetta CPU resta distinta dall'ambiente CUDA.
-- [ ] **T17.repo — Integrazione e pubblicazione:** integrare il README gestito nell'altra chat,
-  aggiornare l'inventario, controllare i riferimenti e pubblicare preservando i contributi concorrenti.
-  Questo consolidamento non aggiorna main né invia il report.
+- [ ] **T17.repo — Pubblicazione:** README e mappa approvati e integrati localmente;
+  [ambito della mappa e verifiche](../../docs/MAP_INTEGRATION_20261130.md). Pubblicare solo dopo
+  autorizzazione, definire e verificare l'URL pubblico della mappa prima del QR.
+  Marco ha richiesto esplicitamente di non fare ancora push. Main non modificato; nessun report inviato.
 
 T27.b (risultati test sul prefisso) e la parte quantitativa/figure/costi di T27.c sono concluse:
 [risultati e limiti](../../results/final/RESULTS.md). Ulteriori qualitativi di fusione non sono stati

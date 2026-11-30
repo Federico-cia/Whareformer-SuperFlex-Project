@@ -127,6 +127,16 @@ Il 22 novembre autorizzato un prototipo con simulazioni e registrazione per vist
 
 **Richiesta di Marco:** sistemare chiarezza, README e commenti e aggiornare pipeline-finale; lasciare aperte solo le dipendenze HPC della consegna. README, metodo, protocollo e risultati costituiscono il percorso principale. Cronologia, contributi originali e checklist precedenti sono preservati e qualificati come storia; le estensioni non sono dichiarate eseguite o annullate. L'intervento non modifica il metodo o il codice eseguibile. Le dipendenze residue della consegna sono nel TODO; i limiti metodologici restano espliciti. [Intervento e verifiche](../../docs/RIORDINO_EDITORIALE_20261129.md).
 
+## D28 — README e mappa per il poster (30 novembre 2026)
+
+**Approvati da Marco:** README inglese illustrato e seconda versione della mappa, con flusso
+discendente, Whareformer statico e secondario, aggiunte interattive e storia delle dieci memorie.
+Richiesta l'integrazione in `pipeline-finale` preservando il consolidamento parallelo, senza push.
+La mappa corrente vive in `mappa_poster/`, riusa le figure del README e collega l'opzione A
+conservata integralmente in `mappa_interattiva/`. Nessuna revisione scientifica o selezione sul test.
+[Ambito e verifiche](../../docs/MAP_INTEGRATION_20261130.md),
+[README integrato](../../docs/README_INTEGRATION_20261130.md). Hosting/QR e pubblicazione restano aperti.
+
 ## D30 — Consolidamento finale di codice e struttura (30 novembre 2026)
 
 **Richiesta di Marco:** preparare la repository definitiva dopo i risultati finali, lasciando il README

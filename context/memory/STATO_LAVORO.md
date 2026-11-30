@@ -18,15 +18,19 @@ del prefisso. JSON, figure, ambiente, provenienza e tabelle rigenerabili pubblic
 24/24 prodotti locali verificati; undici JSONL restano esterni. Codice e test riordinati,
 correzione MD5/md5 riportata e portabilità UTF-8 corretta. [Interventi e verifiche](../../docs/CONSOLIDAMENTO_FINALE_20261130.md).
 
-La base pubblica del ramo `pipeline-finale` è a42df16; questo consolidamento è locale.
-README principale gestito separatamente da Marco. Storia, contributi originali e mappa preservati;
-main non modificato. [Riproduzione](../../docs/RIPRODUZIONE.md).
+Il consolidamento di codice, README inglese illustrato e mappa corrente è integrato localmente
+su `pipeline-finale`. [Mappa per il poster](../../mappa_poster/README.md): Whareformer statico,
+aggiunte del progetto interattive, storia delle dieci memorie e risultati distinti dal tracking.
+Mappa storica, commenti e contributi originali preservati; main non modificato.
+[Integrazione della mappa](../../docs/MAP_INTEGRATION_20261130.md),
+[integrazione del README](../../docs/README_INTEGRATION_20261130.md), [riproduzione](../../docs/RIPRODUZIONE.md).
 
 ## Dipendenze residue
 
 Accesso agli intermedi completi e licenze/manifest, reinstallazione su macchina nuova,
 collaudi HPC a monte/equivalenza, blocchi 193–215 se si vuole estendere il perimetro.
-Integrazione del README e pubblicazione coerente ancora da concludere; incarichi nel [TODO](TODO.md).
+Pubblicazione coerente e URL della mappa ancora da concludere; nessun push autorizzato per questa
+integrazione. Incarichi nel [TODO](TODO.md).
 Non sono nuove inferenze né un monitoraggio live dei job.
 
 P01_01 appartiene al training Whareformer: il test è temporale nello stesso video.

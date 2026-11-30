@@ -4,7 +4,7 @@
 
 ![Geometric view memory for Whareformer - shape-based association in egocentric video.](assets/readme/copertina.png)
 
-[Overview](#overview) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)
+[Overview](#overview) - [Interactive map](#interactive-map) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)
 
 ## Overview
 
@@ -13,6 +13,10 @@ This project investigates whether observed 3D shape provides useful evidence for
 The final representation is a **view bank**: each track stores descriptors of individual observations, and a query is compared with its closest stored view. On the evaluated temporal test, the bank ranks the target track first for **46/99 eligible returns (46.5%)**, compared with **21/99 (21.2%)** for the latest view alone. However, the fitted geometric score correction reduces tracking IDF1 from **73.12% to 68.68%**. The experiments therefore distinguish the discriminative value of shape memory from the effectiveness of the tested integration.
 
 **Evaluation scope:** one video, P01_01, through frame 87,915; results acquired on 30 November 2026. The test is a held-out temporal segment of a video used to train Whareformer. It evaluates our memory and calibration choices within that video, rather than generalization to unseen videos. Target identities follow annotation names.
+
+## Interactive map
+
+The [interactive research map](mappa_poster/README.md) separates the original Whareformer tracker from our added geometric memory, follows the ten memory designs, and connects the final method to its evidence and limitations. Download or clone the repository and open [mappa_poster/index.html](mappa_poster/index.html) in a browser. The public website address for the poster QR is pending.
 
 ## Method
 
@@ -279,12 +283,14 @@ The negative tracking result applies to the tested external correction. Learning
 | [results/final/](results/final/RESULTS.md) | Canonical final results, raw summaries, tables, environment and provenance |
 | [results/readme_20261130/](results/readme_20261130/README.md) | Historical development evidence and selected point snapshots |
 | [assets/readme/](assets/readme/README.md) | Figures and rendering script |
+| [mappa_poster/](mappa_poster/README.md) | Current interactive research map, memory evolution and evidence |
+| [mappa_interattiva/](mappa_interattiva/README.md) | Preserved historical option-A map and approved comments |
 | [integration_prototype/](integration_prototype/README.md) | Supporting implementations and reconstruction comparisons |
 | [SuperFlex/](SuperFlex/README.md) | Geometry utilities and historical reconstruction tools |
 | [contributi/](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) | Attributed calibration contribution |
 | [context/](context/README.md) | Decision history and earlier experiments |
 
-The [existing interactive map](mappa_interattiva/README.md) represents historical option A. The current pipeline is shown above. Supporting historical reports retain their original scope, terminology and language.
+The [historical interactive map](mappa_interattiva/README.md) represents option A and remains unchanged. The [current map](mappa_poster/README.md) describes the final lightweight pipeline. Supporting historical reports retain their original scope, terminology and language.
 
 ## References
 

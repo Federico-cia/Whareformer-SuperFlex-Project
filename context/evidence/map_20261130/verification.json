@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "b53fb8ded010ed03966ceea95b840dcf033c8e07",
+  "publication": "local_only_no_push",
+  "pipeline_and_integration": {
+    "run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "geometry_library": {
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0,
+    "run": 11
+  },
+  "canonical_csv_tables_verified": 4,
+  "historical_map": {
+    "approved_fields": 828,
+    "nodes": 39,
+    "writes": 0,
+    "edges": 53
+  },
+  "poster_map": {
+    "source_references": 24,
+    "interactive_concepts": 21,
+    "figure_references": 6,
+    "canonical_table_checks": "passed"
+  },
+  "browser": {
+    "errors": [],
+    "cards": 84,
+    "figures": 24,
+    "widths": [
+      1600,
+      1440,
+      390,
+      320
+    ],
+    "checks": [
+      "Inputs above all processes; outputs below all processes",
+      "Inherited tracker has no interactive nodes",
+      "All 21 concepts open at each width",
+      "All six illustrated concepts decode and enlarge at each width",
+      "Escape closes figures",
+      "Memory-history and correction-results crosslinks",
+      "No page or text overflow",
+      "Full-width pale-blue conclusion"
+    ]
+  },
+  "preservation": {
+    "approved_styles_and_content_identical": true,
+    "approved_app_change": "shared_image_paths_only",
+    "base_tracked_files": 563,
+    "unexpected_changes": 0,
+    "scientific_code_tests_configs_final_results_images_and_historical_map": "byte_identical_to_base"
+  },
+  "limitations": [
+    "Existing CPU environment and external author sources; no fresh installation",
+    "No new inference, metric or bootstrap computation",
+    "No physical-phone, public-site or remote-input verification"
+  ]
+}

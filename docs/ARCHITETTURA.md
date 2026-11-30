@@ -21,6 +21,8 @@ usano parametri della run e percorsi relativi al clone.
 | `SuperFlex/`, `Whareformer/`, `context/archive/` | Contributi precedenti e storia scientifica; ambito distinto dal metodo corrente |
 | `results/final/raw/`, `tables/`, `figures/`, `environment/` | Evidenze finali, tabelle derivate, figure e ambiente osservato |
 | `tools/` | Verifiche della repository e ricostruzione delle tabelle |
+| `mappa_poster/` | Mappa corrente statica: baseline distinta dalle aggiunte, storia e risultati |
+| `mappa_interattiva/` | Mappa storica opzione A, con commenti conservati senza modifiche |
 | `data/`, `runs/` | Input esterni e nuovi output locali, esclusi da Git |
 
 I moduli scientifici di `integration_prototype` mantengono posizione e import per preservare i
@@ -55,6 +57,7 @@ python tools/run_tests.py --strict-skips
 python -m unittest discover -s SuperFlex/tests
 python tools/check_repository.py
 node tools/check_map.cjs
+node tools/check_poster_map.cjs
 ```
 
 Per la suite completa impostare `WHAREFORMER_SRC` e `SUPERFLEX_SRC` ai sorgenti originali indicati
