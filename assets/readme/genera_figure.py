@@ -53,7 +53,11 @@ plt.rcParams.update({'font.family':'Times New Roman','font.size':11,'text.color'
     'axes.edgecolor':'#D8E4E7','svg.fonttype':'path','savefig.facecolor':'white'})
 def save(fig,name):
     fig.patch.set_edgecolor('#000000');fig.patch.set_linewidth(.7)
-    for ext in ['png','svg']:fig.savefig(OUT/f'{name}.{ext}',dpi=180,facecolor='white')
+    for ext in ['png','svg']:
+        target=OUT/f'{name}.{ext}'
+        fig.savefig(target,dpi=180,facecolor='white')
+        if ext=='svg':
+            target.write_text('\n'.join(line.rstrip() for line in target.read_text(encoding='utf8').splitlines())+'\n',encoding='utf8',newline='\n')
     plt.close(fig)
 def header(fig,kicker,title,subtitle):
     fig.text(.055,.96,kicker,fontsize=10,color='#953734',weight='bold',va='top')
