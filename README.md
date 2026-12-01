@@ -48,7 +48,9 @@ Geometry enters **before Whareformer's original softmax and assignment**, throug
 z′ = z + m · (b − w · d)
 ```
 
-Here `d` is geometric distance and `m` indicates a valid detection–track comparison. Bias `b` shifts geometrically valid existing-track scores; nonnegative weight `w` penalizes distance. New-track and unavailable-geometry pairs receive no direct correction.
+Here `d` is the distance produced by the memory, and `m=1` marks a valid geometric comparison. Bias `b` is a shared offset for valid pairs; it can be positive or negative. Weight `w` sets the penalty per unit distance; `w ≥ 0` prevents rewarding larger shape mismatches. New Track and pairs without geometry receive no direct correction.
+
+With the fitted `b = −0.619513` and `w = 14.661816`, every valid pair loses score, even at zero distance. Larger distances strengthen the penalty and can redirect assignment to another track or New Track. Partial views or depth errors can also increase distance, so rejecting a correct match may fragment identities. These are **logit shifts before softmax**, not proportional changes in probability.
 
 | Calibration step | Final implementation |
 |---|---|
@@ -58,6 +60,8 @@ Here `d` is geometric distance and `m` indicates a valid detection–track compa
 | Objective | Mean corrected-softmax cross-entropy + L2 regularization 0.001; L-BFGS-B, `w ≥ 0` |
 | Numerical scaling | Optimize `u = w · s`, where `s` is the median positive development distance; penalize `b² + u²` |
 | Evaluation | Separate temporal test; independently refitted bias-only control and full causal tracking |
+
+**L-BFGS-B** is the numerical optimizer: it iteratively adjusts the scalar coefficients to minimize the stated objective while respecting parameter bounds. Here it enforces `w ≥ 0`; `b` is unrestricted. Fitting uses development data only, and the coefficients stay fixed during test.
 
 The original assignment procedure receives the corrected logits. Its predicted assignments then determine memory updates for the next frame, so active correction can change both future candidates and stored views. Diagnostic replay retains W0 assignments. [Full fitting procedure and offline diagnostics](docs/METODO.md#calibration-data-and-objective).
 
