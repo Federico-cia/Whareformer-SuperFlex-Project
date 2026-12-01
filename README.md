@@ -136,7 +136,11 @@ Ranking requires the target among at least two candidates with valid geometric d
 
 Ranking targets use a retrospective name-to-track matching of W0 on the processed prefix. Calibration targets are constructed separately from development data only. Name-based targets are proxies for identity, rather than independent annotations of persistent physical instances. Final ranking intervals use **2,000 stretch-level bootstrap samples**, with fractional credit for exact ties.
 
-**IDF1** measures identity agreement on test observations. **mPCL** follows Whareformer’s temporal consistency evaluator, restricted to test anchors and targets while retaining pre-test history. Unsupported timescales contribute zero under the original convention. These temporally restricted values should not be compared directly with full-video scores.
+**IDF1 (identity F1)** measures identity preservation across observations: it balances identity precision and recall after globally matching predicted tracks to annotated identities. Fragmenting one object into multiple tracks or confusing different objects lowers the score.
+
+**mPCL (mean Percentage of Correct Locations)** measures 3D localization over time: a query is correct when the tracked location is within **30 cm** of the reference; a missing track counts as incorrect. Correct-location percentages are averaged across temporal offsets. This is spatial localization, not D2 shape similarity. **Higher is better for both metrics.**
+
+Our evaluation restricts observations and localization queries to the temporal test while retaining pre-test history. Unsupported mPCL timescales contribute zero under the original convention. These temporally restricted values should not be compared directly with full-video scores.
 
 ## Results
 

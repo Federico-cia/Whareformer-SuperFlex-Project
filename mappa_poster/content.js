@@ -344,7 +344,7 @@ const VIEWS={
       {
         "id": "r4",
         "title": "Active tracking",
-        "text": "W0 is Whareformer without geometric correction. IDF1 measures identity agreement; mPCL measures temporal consistency across timescales. Higher is better for both. The corrections act before assignment, so this evaluates the running tracker.",
+        "text": "W0 is Whareformer without geometric correction. IDF1 (identity F1) measures identity preservation across observations, penalizing fragmented or confused identities. mPCL (mean Percentage of Correct Locations) measures 3D localization: positions within 30 cm of the reference count as correct, averaged across temporal offsets; missing tracks count as incorrect. Higher is better for both.",
         "extra": "<table><tr><th>Tracker</th><th>IDF1 ↑</th><th>mPCL ↑</th></tr><tr><td>W0</td><td>73.12%</td><td>56.47%</td></tr><tr><td>Refitted bias only</td><td>71.07%</td><td>57.67%</td></tr><tr><td>Bias + D2</td><td>68.68%</td><td>55.84%</td></tr></table>",
         "output": "Bias + D2 changes IDF1 by −4.44 percentage points and mPCL by −0.63 points relative to W0.",
         "limit": "No tracking confidence intervals are available. mPCL restricts anchors and targets to test while retaining history; 117/145 timescales have support, the others contribute zero.",
