@@ -273,7 +273,7 @@ const VIEWS={
         "source": "results/final/raw/p01_01_finale/correzione/correzione.json",
         "image": "calibration_loss.png",
         "imageFolder": "map",
-        "caption": "Canonical fixed-W0 calibration losses, not active tracking metrics. Lower cross-entropy is better.",
+        "caption": "Cross-entropy (CE) penalizes low probability for the correct assignment; lower is better. Each row is one eligible object observation with fixed baseline candidates, not an active tracking outcome.",
         "related": [
           [
             "results",
@@ -286,7 +286,7 @@ const VIEWS={
             "Read the temporal-test protocol →"
           ]
         ],
-        "extra": "<table><tr><th>Fixed W0 rows</th><th>n</th><th>Baseline CE</th><th>Bias + D2 CE</th></tr><tr><td>Development</td><td>54,389</td><td>0.4355</td><td>0.4136</td></tr><tr><td>Test</td><td>30,701</td><td>1.1120</td><td>1.1136</td></tr></table>"
+        "extra": "<table><tr><th>Fixed W0 sample</th><th>Observations</th><th>Baseline CE</th><th>Bias + D2 CE</th></tr><tr><td>Development</td><td>54,389</td><td>0.4355</td><td>0.4136</td></tr><tr><td>Test</td><td>30,701</td><td>1.1120</td><td>1.1136</td></tr></table>"
       },
       {
         "id": "c4",
@@ -316,7 +316,7 @@ const VIEWS={
         "id": "r1",
         "title": "Protocol and coverage",
         "text": "Memory selection uses blocks 0–55; calibration uses blocks 0–118. Test blocks 119–192 cover frames 52,741–87,915, retaining earlier tracker history.",
-        "output": "Test: 11,953 annotated frames and 38,015 observations. Ranking is eligible for 30,519/38,015 (80.28%). Prefix cloud availability is 95,799/99,209 (96.56%).",
+        "output": "Test: 38,015 object observations across 11,953 annotated frames. Of these observations, 30,519 (80.28%) allow geometric ranking. Across the full processed prefix, valid clouds are available for 95,799 of 99,209 observations (96.56%).",
         "limit": "P01_01 was used to train Whareformer. This temporal test does not establish generalization to unseen videos. The processed prefix is not the full video.",
         "image": "protocollo.png",
         "caption": "Development and temporal test have distinct roles; network weights remain frozen.",
@@ -325,27 +325,27 @@ const VIEWS={
       {
         "id": "r2",
         "title": "Eligible object returns",
-        "text": "A return requires the annotation name to have been absent across all tracks for more than 2 s, and its target to be among at least two candidates with valid geometry. The three memories use identical eligible detections, candidates and targets.",
-        "output": "99 eligible detections in 31 stretches; uniform-candidate chance ≈ 2.6%.",
+        "text": "The 99 cases are object observations after >2 s annotation-name absence across all tracks, with the correct track among at least two geometrically valid candidates. Top-1 counts how often geometry ranks that track first, using identical cases for each memory.",
+        "output": "The 99 observations span 31 temporal segments, not 99 distinct objects or independent events. Choosing uniformly among candidates gives ≈ 2.6% expected top-1.",
         "limit": "Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; their possible inclusion cannot be quantified from the available extract.",
-        "extra": "<table><tr><th>Memory</th><th>Top-1</th><th>95% CI</th></tr><tr><td>View bank</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr><tr><td>Latest view</td><td>21/99 = 21.2%</td><td>12.1–31.7%</td></tr><tr><td>Bank + latest</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr></table>",
+        "extra": "<table><tr><th>Memory</th><th>Correct first / observations</th><th>95% interval</th></tr><tr><td>View bank</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr><tr><td>Latest view</td><td>21/99 = 21.2%</td><td>12.1–31.7%</td></tr><tr><td>Bank + latest</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr></table>",
         "image": "ranking_test.png",
-        "caption": "2,000 stretch-level bootstrap samples. No paired confidence interval for the bank–latest difference is available.",
+        "caption": "Bars show correct-first percentages; intervals estimate uncertainty by resampling 31 segments (2,000 draws). No paired interval for the bank–latest difference is available.",
         "source": "results/final/RESULTS.md"
       },
       {
         "id": "r3",
         "title": "Continuity versus return",
-        "text": "Across all 30,519 eligible test detections, top-1 is 46.48% for the bank, 54.9% for latest view and 50.4% for bank + latest.",
+        "text": "Across all 30,519 geometrically eligible test observations, the correct track ranks first in 46.48% with the bank, 54.9% with latest view and 50.4% with bank + latest.",
         "output": "The bank is better on the defined return subset; latest view is better on the aggregate dominated by continuity.",
-        "limit": "Eligible returns are only 99/30,519 cases. Beyond 60 s the bank retrieves 7/26 targets, so long-absence performance remains limited.",
+        "limit": "The return subset contains only 99 of these 30,519 observations. After >60 s absence, the bank ranks the correct track first in 7 of 26 observations (26.9%).",
         "source": "results/final/RESULTS.md"
       },
       {
         "id": "r4",
         "title": "Active tracking",
-        "text": "The independently fitted bias and bias+D2 corrections are applied before Whareformer assignment. The distance correction does not improve the baseline on this temporal test.",
-        "extra": "<table><tr><th>Tracker</th><th>IDF1</th><th>mPCL</th></tr><tr><td>W0</td><td>73.12%</td><td>56.47%</td></tr><tr><td>Refitted bias only</td><td>71.07%</td><td>57.67%</td></tr><tr><td>Bias + D2</td><td>68.68%</td><td>55.84%</td></tr></table>",
+        "text": "W0 is Whareformer without geometric correction. IDF1 measures identity agreement; mPCL measures temporal consistency across timescales. Higher is better for both. The corrections act before assignment, so this evaluates the running tracker.",
+        "extra": "<table><tr><th>Tracker</th><th>IDF1 ↑</th><th>mPCL ↑</th></tr><tr><td>W0</td><td>73.12%</td><td>56.47%</td></tr><tr><td>Refitted bias only</td><td>71.07%</td><td>57.67%</td></tr><tr><td>Bias + D2</td><td>68.68%</td><td>55.84%</td></tr></table>",
         "output": "Bias + D2 changes IDF1 by −4.44 percentage points and mPCL by −0.63 points relative to W0.",
         "limit": "No tracking confidence intervals are available. mPCL restricts anchors and targets to test while retaining history; 117/145 timescales have support, the others contribute zero.",
         "image": "tracking_test.png",

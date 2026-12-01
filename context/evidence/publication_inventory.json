@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-01",
-  "base_commit": "63264d3f0ffd39d980337aa9169be1958fb8ce41",
+  "base_commit": "9e442418023cd424d2541f2006b8cbf77e80f166",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -1651,18 +1651,18 @@
     },
     {
       "path": "mappa_poster/app.js",
-      "bytes": 13216,
-      "sha256": "39074fd4ec4f5de01a58209bd38a01889f48dec66be79119818a169bb6bffc76"
+      "bytes": 13423,
+      "sha256": "dd87bdf940588eac7d26eca2c349fba41e6be7221fdd71fd198797acecb27e1a"
     },
     {
       "path": "mappa_poster/content.js",
-      "bytes": 21383,
-      "sha256": "22d21a58f5216d19ceda2e58398e4f69e1e751310c89cbcd7932fc9e6701fd3c"
+      "bytes": 21905,
+      "sha256": "a31678ba9c5ee33bd1a07b730bde9ad89b0383259ece978a3b48529850b2a150"
     },
     {
       "path": "mappa_poster/index.html",
-      "bytes": 2246,
-      "sha256": "2dbaf0090423b88a9ff51cb70e1575f1e0a17c750b5eb9979ae365aaecb37c80"
+      "bytes": 2359,
+      "sha256": "1324aabf6fc522859a6ec1b7285b2dce8b92917e71a7780c03f31f90b58f8286"
     },
     {
       "path": "mappa_poster/style.css",
