@@ -38,15 +38,28 @@ For each track, the bank retains at most one accepted descriptor every **0.5 s**
 
 Every detection in frame `t` reads the memory available before that frame. Accepted views are inserted **after assignment** and become available at `t+1`. Diagnostic replay follows W0 associations; active tracking updates memory along its own predicted associations. The final lightweight path uses neither ICP registration nor point-cloud fusion.
 
-### Association scores
+### Whareformer integration and calibration
 
-We apply an external correction to Whareformer logits:
+Federico contributed the initial observation-to-geometry linkage and calibrated score-correction approach. His pilot used two recent SuperFlex views per oracle-associated track, with 66 exported examples split chronologically into 53 training and 13 validation rows. The final pipeline reuses his supplied `fit` and `ce` functions, but refits them on the selected DA view bank; the pilot rows are not final training or test data. [Contribution and provenance](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
+
+Geometry enters **before Whareformer's original softmax and assignment**, through an inference-time adapter around the frozen matcher. Detection keys and actual candidate track IDs align the geometric-distance matrix with the original logits. This changes association scores during tracking, rather than relabelling completed tracks afterwards:
 
 ```text
 z′ = z + m · (b − w · d)
 ```
 
-Here `d` is geometric distance and `m` indicates a valid detection–track comparison. The new-track candidate and pairs without geometry receive no direct correction. The coefficients `b` and `w` are fitted on development data; network weights remain fixed. We compare W0, a separately fitted bias-only correction, and bias plus D2 distance.
+Here `d` is geometric distance and `m` indicates a valid detection–track comparison. Bias `b` shifts geometrically valid existing-track scores; nonnegative weight `w` penalizes distance. New-track and unavailable-geometry pairs receive no direct correction.
+
+| Calibration step | Final implementation |
+|---|---|
+| Examples | W0 candidate logits, view-bank distances and validity masks; 54,389 development rows |
+| Targets | Development-only annotation-name-to-track matching; target candidate if present, otherwise New Track |
+| Learned parameters | Only `b,w`; neural network weights stay frozen |
+| Objective | Mean corrected-softmax cross-entropy + L2 regularization 0.001; L-BFGS-B, `w ≥ 0` |
+| Numerical scaling | Optimize `u = w · s`, where `s` is the median positive development distance; penalize `b² + u²` |
+| Evaluation | Separate temporal test; independently refitted bias-only control and full causal tracking |
+
+The original assignment procedure receives the corrected logits. Its predicted assignments then determine memory updates for the next frame, so active correction can change both future candidates and stored views. Diagnostic replay retains W0 assignments. [Full fitting procedure and offline diagnostics](docs/METODO.md#calibration-data-and-objective).
 
 Implementation: [view memory](pipeline/memoria_leggera.py), [calibration](pipeline/sections/correzione.py), [tracking](pipeline/sections/tracking.py). The [evaluation protocol](pipeline/PROTOCOLLO_VALUTAZIONE.md) specifies target construction and metric conventions.
 

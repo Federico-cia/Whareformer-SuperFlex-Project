@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-01",
-  "base_commit": "c81ae7fcd42561612a3af4154fb94b7db5ae6ab1",
+  "base_commit": "6d949e4d4a1a37d917023ba49cd2556216e4fa8c",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21646,
-      "sha256": "83a2809312e44630fe82c7cfdeb78d09f193e302ff4751a911949706fa9f702a"
+      "bytes": 23419,
+      "sha256": "439ffd3f0144524375626e53599eba8b46bffb7af23e720279bf9f270dac0e9b"
     },
     {
       "path": "SuperFlex/.gitignore",
@@ -777,7 +777,7 @@
     {
       "path": "context/documentation_audit.csv",
       "bytes": 73049,
-      "sha256": "a0882d8392830e63ef388d2a880c1c08dfdf9cf7f44ae372e3ac6568ac7944af"
+      "sha256": "5b68663699d300e5b87df9115a94bcdebd7c2583863961457b1792517f888df7"
     },
     {
       "path": "context/evidence/aligned_20261122/summary.json",
@@ -866,8 +866,8 @@
     },
     {
       "path": "context/evidence/documentation_review.json",
-      "bytes": 1242,
-      "sha256": "72044cc47eaa53e21efd491c9b6565bb292e0b6904838e8569afe33b1fd8f05b"
+      "bytes": 1381,
+      "sha256": "69f40d416dc4f8a08584dab9007fb95c396cba02174c892e99bc8274c5d1c776"
     },
     {
       "path": "context/evidence/frontend_20261114/asset_inventory.json",
@@ -1281,8 +1281,8 @@
     },
     {
       "path": "docs/METODO.md",
-      "bytes": 2842,
-      "sha256": "8e7cbf24e174651128cd38b68f7ec92e7210564838bb847aa3a24129472cf0f5"
+      "bytes": 5892,
+      "sha256": "9f500a1d84311b24bdd16473bb1387ba6b064f290a46177b88159c28c890cb3b"
     },
     {
       "path": "docs/PUBLIC_MAP.md",
