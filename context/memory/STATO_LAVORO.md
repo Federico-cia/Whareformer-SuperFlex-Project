@@ -31,7 +31,7 @@ Accesso agli intermedi completi e licenze/manifest, reinstallazione su macchina 
 collaudi HPC a monte/equivalenza, blocchi 193–215 se si vuole estendere il perimetro.
 Marco ha successivamente autorizzato il push: README e mappa pubblicati e verificati su
 `pipeline-finale` al commit `e10dd78`. Main non modificato da questa pubblicazione.
-Restano hosting e verifica dell'URL della mappa prima del QR. Incarichi nel [TODO](TODO.md).
+[Mappa pubblica](https://federico-cia.github.io/Whareformer-SuperFlex-Project/) attivata e verificata il 1 dicembre: HTTPS anonimo, desktop e touch simulato a tre larghezze. [QR definitivi](../../assets/qr/README.md) della mappa e repo riletti con decoder indipendente. Nessuna prova fisica su telefono; [evidenza](../evidence/pages_20261201/verification.json). Incarichi residui nel [TODO](TODO.md).
 Non sono nuove inferenze né un monitoraggio live dei job.
 
 P01_01 appartiene al training Whareformer: il test è temporale nello stesso video.

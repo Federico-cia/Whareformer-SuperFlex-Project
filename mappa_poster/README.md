@@ -4,11 +4,11 @@ This map accompanies the poster and explains the final geometric view-memory sys
 
 ## Open the map
 
-Download or clone this repository, then open [index.html](index.html) in a browser. Keep the repository folders together: the map reuses the figures in [assets/readme/](../assets/readme/README.md). Local browsing works without a server or network connection; links to code and evidence on GitHub require internet access.
+Open the [public interactive map](https://federico-cia.github.io/Whareformer-SuperFlex-Project/). For offline use, download or clone this repository, then open [index.html](index.html) in a browser. Keep the repository folders together: the map reuses the figures in [assets/readme/](../assets/readme/README.md). Local browsing works without a server or network connection; links to code and evidence on GitHub require internet access.
 
-A GitHub file page displays the HTML source. A public website address for the poster QR has not yet been configured or verified as part of this integration.
+The public website was deployed and verified on 1 December 2026. [Print-ready poster QR codes](../assets/qr/README.md) link directly to the map and repository. A GitHub HTML file page still displays source rather than executing the map.
 
-The [Pages workflow and first-activation instructions](../docs/PUBLIC_MAP.md) prepare public hosting from `pipeline-finale`. First activation requires a repository administrator.
+The [Pages workflow and maintenance instructions](../docs/PUBLIC_MAP.md) maintain public hosting from `pipeline-finale`.
 
 ## Explore
 

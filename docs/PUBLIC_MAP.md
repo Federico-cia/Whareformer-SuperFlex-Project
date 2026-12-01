@@ -1,12 +1,14 @@
 # Public map hosting
 
+**Live map:** [https://federico-cia.github.io/Whareformer-SuperFlex-Project/](https://federico-cia.github.io/Whareformer-SuperFlex-Project/). Deployed and verified on 1 December 2026, workflow run `46523052970`, attempt 3. [QR files](../assets/qr/README.md) and [verification receipt](../context/evidence/pages_20261201/verification.json). Anonymous desktop and touch-emulated mobile checks passed; no physical-phone test is claimed.
+
 The map is packaged by `tools/build_poster_site.py` and deployed by [the Pages workflow](../.github/workflows/pages.yml) on pushes to `pipeline-finale` that change the map, its figures or deployment files. The website contains only the four map files, six reused PNG figures, an entry page and `.nojekyll`. Scientific data, source trees and the historical editor are not copied into the website.
 
 ## First activation
 
 A repository administrator must open [Settings - Pages](https://github.com/Federico-cia/Whareformer-SuperFlex-Project/settings/pages) and select **Build and deployment - Source - GitHub Actions**. Writing repository files does not grant permission to enable Pages. If the `github-pages` environment has a deployment branch restriction, allow `pipeline-finale`.
 
-After activation, rerun the latest **Publish interactive poster map** workflow. A successful deployment returns the actual website URL. The expected project-site address is `https://federico-cia.github.io/Whareformer-SuperFlex-Project/`; this is not evidence that the site is live.
+For subsequent releases, rerun **Publish interactive poster map** or push a change matched by its paths. Preserve the current URL and allow `pipeline-finale` in the `github-pages` deployment branch rules. Initial activation and branch authorization were completed before the successful release.
 
 ## Release checks
 

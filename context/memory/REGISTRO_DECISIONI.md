@@ -137,7 +137,7 @@ conservata integralmente in `mappa_interattiva/`. Nessuna revisione scientifica 
 [Ambito e verifiche](../../docs/MAP_INTEGRATION_20261130.md),
 [README integrato](../../docs/README_INTEGRATION_20261130.md). Successiva richiesta esplicita di
 Marco: eseguire il push. Pubblicazione verificata su `pipeline-finale` in `e10dd78`, senza modificare
-main; il precedente divieto di push è superato. Hosting e verifica dell'URL per i QR restano aperti.
+main; il precedente divieto di push è superato. Il 1 dicembre Federico attiva Pages e autorizza `pipeline-finale` nell’ambiente: deployment riuscito al tentativo 3, sito pubblico verificato e due QR definitivi disponibili. [Evidenza](../evidence/pages_20261201/verification.json). Test mobile con touch simulato, non prova fisica; nessuna variazione scientifica.
 
 ## D30 — Consolidamento finale di codice e struttura (30 novembre 2026)
 

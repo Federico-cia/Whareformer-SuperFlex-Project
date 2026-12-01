@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-01",
+  "url": "https://federico-cia.github.io/Whareformer-SuperFlex-Project/",
+  "workflow_url": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/actions/runs/46523052970",
+  "attempt": 3,
+  "deployed_source_commit": "d8cdab8e974983f8289d238dc6c7b2b5d6a489fd",
+  "deployment_conclusion": "success",
+  "public_site": {
+    "url": "https://federico-cia.github.io/Whareformer-SuperFlex-Project/",
+    "anonymous": true,
+    "https_errors_ignored": false,
+    "assets": [
+      {
+        "path": "mappa_poster/app.js",
+        "status": 200,
+        "sha256": "a167d341dc71d079afa2d033e3768fd96f278cd0829eb4ea7b703104fd7b07b4",
+        "matches_repository": true
+      },
+      {
+        "path": "mappa_poster/content.js",
+        "status": 200,
+        "sha256": "7a45db89246c01bb76fa86a6b39778daf25f602f40f47cc14b7d405f7dad6cc2",
+        "matches_repository": true
+      },
+      {
+        "path": "mappa_poster/style.css",
+        "status": 200,
+        "sha256": "f54903fa356b6df8a1e4b0d924ce7414e17c76bd6fefe5e88557e947f78c824e",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/superflex_tagliere_poster.png",
+        "status": 200,
+        "sha256": "42558a6348c2f82594c00ab39ebbcdce6b82c76219514361d0eb6ae9b24b6ca7",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/fusione_tagliere.png",
+        "status": 200,
+        "sha256": "bdbe999a1007f72a38f51cd5d5848428cf82de7a05040cd954f4bebe9f9941bc",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/scelta_memoria_sviluppo.png",
+        "status": 200,
+        "sha256": "35170aed1b3ce4674d449c7f75602f447ee51b565252efa2b0ec163474be07d4",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/protocollo.png",
+        "status": 200,
+        "sha256": "0834cce98502f88af180b7cd4180ee82ba500d2902d634363af0d7f5d192a832",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/ranking_test.png",
+        "status": 200,
+        "sha256": "b4600b2cac54d31f750557da52c6bfd186d61503418094db3e80c8762679ff4b",
+        "matches_repository": true
+      },
+      {
+        "path": "assets/readme/tracking_test.png",
+        "status": 200,
+        "sha256": "2cc24055e0f35e0b2636bf96bf0adbb2182c2b673429005cbbcdda34e3a3c7c0",
+        "matches_repository": true
+      },
+      {
+        "url": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/tree/pipeline-finale",
+        "status": 200
+      },
+      {
+        "url": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/tree/pipeline-finale/mappa_interattiva",
+        "status": 200
+      }
+    ],
+    "errors": [],
+    "entry_http_status": 200,
+    "final_url": "https://federico-cia.github.io/Whareformer-SuperFlex-Project/mappa_poster/index.html#method/overview"
+  },
+  "mobile": {
+    "scope": "public GitHub Pages site over HTTPS, anonymous fresh contexts",
+    "engine": "Chromium/Edge with mobile viewport and touch emulation",
+    "physical_phone_test": false,
+    "widths": [
+      360,
+      390,
+      430
+    ],
+    "cards_tapped": 63,
+    "figures_tapped": 18,
+    "errors": []
+  },
+  "qr": {
+    "repository": {
+      "url": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/tree/pipeline-finale",
+      "png": "assets/qr/repository.png",
+      "svg": "assets/qr/repository.svg",
+      "caption": "Code and results",
+      "pixels": 1272,
+      "quiet_zone_modules": 4,
+      "error_correction": "Q",
+      "decoder": "zxing-cpp 2.3.0",
+      "decode_checks": [
+        {
+          "pixels": 1272,
+          "blur_radius": 0,
+          "exact_url_match": true
+        },
+        {
+          "pixels": 360,
+          "blur_radius": 0,
+          "exact_url_match": true
+        },
+        {
+          "pixels": 240,
+          "blur_radius": 0.4,
+          "exact_url_match": true
+        }
+      ]
+    },
+    "map": {
+      "url": "https://federico-cia.github.io/Whareformer-SuperFlex-Project/",
+      "png": "assets/qr/map.png",
+      "svg": "assets/qr/map.svg",
+      "caption": "Interactive map",
+      "pixels": 1176,
+      "quiet_zone_modules": 4,
+      "error_correction": "Q",
+      "decoder": "zxing-cpp 2.3.0",
+      "decode_checks": [
+        {
+          "pixels": 1176,
+          "blur_radius": 0,
+          "exact_url_match": true
+        },
+        {
+          "pixels": 360,
+          "blur_radius": 0,
+          "exact_url_match": true
+        },
+        {
+          "pixels": 240,
+          "blur_radius": 0.4,
+          "exact_url_match": true
+        }
+      ]
+    }
+  },
+  "pipeline_tests": {
+    "run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "geometry_tests_passed": 11,
+  "canonical_tables_verified": 4,
+  "historical_map_preserved": true
+}

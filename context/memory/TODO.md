@@ -13,14 +13,11 @@ sono acquisiti; codice e struttura consolidati localmente. [Evidenze](../../resu
   non equivalgono a una verifica remota degli input.
 - [ ] **T27.e — Ambiente su macchina nuova:** verificare installazione e riproduzione;
   gli export effettivi sono acquisiti, la ricetta CPU resta distinta dall'ambiente CUDA.
-- [ ] **T17.repo — URL pubblico della mappa:** README e mappa pubblicati su `pipeline-finale`
-  dopo autorizzazione esplicita di Marco, verificati al commit `e10dd78`;
-  [ambito della mappa e verifiche](../../docs/MAP_INTEGRATION_20261130.md). Pubblicare solo dopo
-  autorizzazione per ulteriori pubblicazioni. Definire e verificare l'URL pubblico della mappa prima
-  del QR. Il precedente divieto di push è superato dalla richiesta esplicita di pubblicazione.
-  Main non modificato da questa pubblicazione; nessun report inviato.
+
 
 T27.b (risultati test sul prefisso) e la parte quantitativa/figure/costi di T27.c sono concluse:
 [risultati e limiti](../../results/final/RESULTS.md). Ulteriori qualitativi di fusione non sono stati
 prodotti dalla run corrente; non attribuirle le ricostruzioni storiche.
 Gli script HPC sono avviati da Marco; questa checklist non autorizza nuovi job o modifiche del protocollo.
+
+T17.repo conclusa il 1 dicembre: [mappa pubblica](https://federico-cia.github.io/Whareformer-SuperFlex-Project/), [due QR definitivi](../../assets/qr/README.md) e [verifiche](../evidence/pages_20261201/verification.json).
