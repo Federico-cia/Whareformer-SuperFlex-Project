@@ -2,6 +2,8 @@
 
 **Marco Lazzeri and Federico Ciacio** - Computer Vision project, Bocconi University
 
+**[Explore the interactive map - method, memory evolution and results](https://federico-cia.github.io/Whareformer-SuperFlex-Project/)**
+
 ![Geometric view memory for Whareformer - shape-based association in egocentric video.](assets/readme/copertina.png)
 
 [Overview](#overview) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)

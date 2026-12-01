@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-11-30",
-  "base_commit": "86205c5bdd3bb0b95b92eb6fbb5f366ae8f57f27",
+  "date": "2026-12-01",
+  "base_commit": "b53fb8ded010ed03966ceea95b840dcf033c8e07",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 23311,
-      "sha256": "3a2f1e3a8d95007aba6eb947767f0661ed101f3c69ee93b69701405459e2c908"
+      "bytes": 23448,
+      "sha256": "1bea28eddbe831c364a31f6822d9828e05800e48e162918a664cac7885795cfb"
     },
     {
       "path": "SuperFlex/.gitignore",
