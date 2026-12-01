@@ -1,77 +1,32 @@
-# Metodo e contributo
+# Method
 
-## Domanda
+We test whether observed 3D shape helps rank an object's track after absence, then evaluate an external geometric correction in causal Whareformer tracking. These are separate questions.
 
-La memoria della forma osservata contiene evidenza utile per riconoscere la track di un oggetto dopo
-un'assenza? E quale effetto ha una correzione geometrica calibrata sulle associazioni di Whareformer?
-Si distinguono **potere discriminante della geometria** ed **effetto sul tracking causale**.
+![Causal geometry integration](../assets/readme/pipeline.png)
 
-## Componenti riusate e contributo del gruppo
+## Representation
 
-Whareformer fornisce tracker, matcher preaddestrato, feature ufficiali e convenzioni del valutatore.
-Depth Anything fornisce profondità monoculare; EPIC-Fields fornisce il riferimento della scena.
-Il gruppo realizza preparazione e allineamento delle nuvole, memoria causale, descrittori e integrazione
-esterna dei punteggi, protocollo e analisi. Lo stimatore b,w riusato è il contributo ricostruito e dichiarato
-di Federico: [provenienza](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
-Non si addestrano nuovamente le reti e non si rivendica una nuova architettura neurale.
+Whareformer supplies the pretrained matcher, appearance/position features and evaluator. VISOR supplies masks; Depth Anything estimates depth; EPIC-Fields supplies cameras and the scene reference. Networks remain frozen. Our contribution is memory-system design, integration and evaluation, using existing geometric descriptors.
 
-## Input e geometria
+Per frame, affine alignment maps DA depth into the scene reference. Valid object pixels are backprojected with policy `source`; historical `common` clouds used only pixels also valid for MoGE. Scene units are not certified in metres.
 
-Gli input sono frame RGB, maschere VISOR e relativo mapping temporale, pose/intrinseci e ricostruzione
-EPIC-Fields, feature e checkpoint ufficiali di Whareformer. Rilevamento e segmentazione non sono il contributo
-valutato: si utilizzano osservazioni e maschere fornite dal benchmark.
+D2 uses 1,024 deterministic farthest-point samples, centring, RMS-radius normalization and 16,384 sorted point-pair distances. Descriptor distance is mean absolute difference. Translation, rotation and absolute scale are removed; partial visibility remains a source of ambiguity.
 
-La profondità DA viene allineata alla profondità della scena con una trasformazione affine per frame,
-`depth_scena ≈ alpha * depth_DA + beta`, stimata sullo sfondo disponibile. Le maschere selezionano i pixel
-validi dell'oggetto, retroproiettati nel riferimento della scena. Le unità EPIC-Fields non sono certificate
-in metri. La pipeline corrente usa tutti i pixel validi DA (`source`); i dati storici `common` usavano
-soltanto i pixel validi anche per MoGE. Confronti tra varianti devono usare lo stesso preprocessing.
+Each track retains separate view descriptors, at most one accepted key view every 0.5 s, without forgetting. Query-to-track distance is the minimum over the bank. Lightweight admission checks cloud validity and support; publication requires the configured update gate. These checks do not verify identity. The final path uses neither ICP fusion nor SuperFlex completion.
 
-## Banco di viste
+## Causal integration
 
-Per ogni vista ammessa, il descrittore D2 usa un campione deterministico FPS di 1024 punti, centrato e
-normalizzato per raggio RMS, e 16384 distanze fra coppie di punti. Il vettore delle distanze ordinate
-rappresenta la forma parziale. La distanza fra due descrittori è la media delle differenze assolute.
-La normalizzazione elimina la scala assoluta; le distanze fra punti non dipendono dalla rotazione rigida.
-Viste parziali e forme simili possono comunque produrre confronti ambigui.
+```text
+Read previous memory → compare → correct scores → assign → update for the next frame
+z′ = z + m · (b − w · d)
+```
 
-Ogni track conserva un banco senza oblio: al massimo una nuova vista ogni 0,5 s.
-La distanza di una detection dalla track è la minima distanza dai descrittori del banco.
-I controlli leggeri verificano la validità della nuvola e il supporto geometrico; la pubblicazione del banco
-richiede il gate di aggiornamenti validi configurato. Non è una certificazione indipendente dell'identità.
+`m` marks a valid geometric pair. New-track and unavailable-geometry pairs receive no direct correction. The [attributed calibration estimator](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) fits only `b,w` on development data. Bias-only is independently refitted.
 
-La memoria a punti con fusione rimane un supporto per confronti e ricostruzioni qualitative.
-La sua nuvola fusa non è il descrittore della memoria definitiva.
+Diagnostic replay follows W0 assignments. Active correction follows its own predictions, which affect future memory. Every detection reads the memory preceding its frame; accepted updates become visible only afterwards.
 
-## Calibrazione e ciclo causale
+## Evaluation and limits
 
-La correzione esterna dei logit è `z' = z + m * (b - w*d)`, dove `d` è la distanza geometrica e `m` indica
-una coppia con distanza valida. Nuova track e coppie prive di geometria non ricevono il termine diretto.
-`w=0` è ammesso. Le reti restano congelate; si stimano soltanto i coefficienti della calibrazione.
+The [protocol](../pipeline/PROTOCOLLO_VALUTAZIONE.md) fixes targets, split and uncertainty. On P01_01, the temporal test covers blocks 119–192 while retaining earlier tracker history. This video was used to train Whareformer; the evaluation does not establish unseen-video generalization. Annotation names are identity proxies.
 
-Tutte le detection del frame leggono la memoria precedente. Le viste correnti entrano nel banco dopo
-l'assegnazione e sono disponibili dal frame successivo. In modalità diagnostica il peso è zero e si
-conservano le associazioni W0. In modalità attiva le nuove associazioni modificano gli aggiornamenti futuri:
-la valutazione dell'effetto richiede il tracking completo, non il solo argmax offline.
-
-## Sviluppo, test e confronti
-
-La selezione della memoria e il fit della calibrazione appartengono allo sviluppo. Su P01_01 il test inizia
-al primo frame del blocco di produzione 119; il confine viene ricavato dai metadati prima del calcolo.
-Il matching nome→track che costruisce i target del fit utilizza solo lo sviluppo; il matching del test
-serve esclusivamente alla sua valutazione retrospettiva.
-
-Confronti eseguiti sullo stesso tratto fino al blocco 192: W0, calibrazione solo bias, bias + distanza geometrica;
-per il descrittore, banco di viste e alternative dichiarate. IDF1 e mPCL misurano le associazioni;
-il ranking geometrico misura quanto spesso il target è il più vicino fra le candidate eleggibili.
-Copertura, esclusioni, credito frazionario per pareggi e incertezza sono parte dell'interpretazione.
-[Definizioni esatte delle metriche](../pipeline/PROTOCOLLO_VALUTAZIONE.md).
-
-## Limiti delle conclusioni
-
-Il target usa la convenzione per nomi del benchmark, non annotazioni nuove di identità fisica persistente.
-P01_01 è training della rete preaddestrata: il segmento riservato valuta le scelte del gruppo nello stesso
-video. Registrazione, profondità stimata, parzialità e associazioni errate possono contaminare la memoria.
-Il minimo sul banco dipende anche dal numero di viste disponibili.
-I test software non dimostrano beneficio di tracking; il [test finale](../results/final/RESULTS.md) mostra un vantaggio nel ranking dei ritorni e un peggioramento del tracking con b/w.
-[Quali evidenze sono già disponibili](../results/README.md).
+The [results](../results/final/RESULTS.md) show stronger ranking on eligible returns but lower tracking IDF1 with the tested correction. Partial surfaces, geometry errors, bank size and incorrect assignments limit interpretation. [Memory development](STORIA_E_PROVENIENZA.md) explains why separate views replaced fused shapes.

@@ -1,80 +1,57 @@
-# Risultati finali P01_01
+# Final results: P01_01
 
-Run 798681 e completamento 799615, analizzati il 30 novembre 2026. Il banco di viste migliora il
-ranking geometrico nei ritorni dopo assenza; la calibrazione completa peggiora il tracking sul test.
-I [JSON originali](raw/), le [tabelle CSV](tables/), le [figure della run](figures/), l'[ambiente](environment/)
-e la [provenienza](provenance.json) sono conservati separatamente.
+The view bank improves geometric ranking on eligible returns. The tested external correction reduces tracking IDF1. These conclusions concern different evaluations.
 
-## Perimetro
+[Raw summaries](raw/) - [CSV tables](tables/) - [Run figures](figures/) - [Environment](environment/) - [Provenance](provenance.json)
 
-Blocchi **0–192**, frame finale **87.915**; sviluppo 0–118, test **119–192**, dal frame **52.741**.
-Non è il video completo (0–215). Il test contiene 11.953 frame annotati e 38.015 osservazioni.
-Nuvole disponibili per 95.799/99.209 osservazioni del prefisso (96,56%); ranking eleggibile per
-30.519/38.015 detection test (80,28%). Le 7.496 escluse non rientrano nell'accuratezza di ranking.
+## Evaluated scope
 
-La memoria è il banco D2 senza oblio, con accettazione leggera e nuvole DA `source`.
-La run non esegue fusione/ICP né rigenera profondità, scala o nuvole dai dati originali.
+| Quantity | Scope |
+|---|---|
+| Processed prefix | Blocks 0–192; final frame 87,915 |
+| Development / temporal test | Blocks 0–118 / 119–192; boundary frame 52,741 |
+| Test size | 11,953 annotated frames; 38,015 observations |
+| Prefix cloud availability | 95,799/99,209 = 96.56% |
+| Eligible test ranking | 30,519/38,015 = 80.28% |
+| Excluded test observations | 7,496 with unmatched or geometrically unavailable target |
 
-## Ri-identificazione geometrica sul test
+This is not the full video, which extends through block 215. The run consumes preproduced DA `source` geometry. It uses lightweight admission and a D2 view bank without forgetting, not fusion/ICP or fresh depth production.
 
-Oggetto non osservato da più di 2 s; target disponibile fra almeno due candidate geometriche.
-Stesse detection/candidate/target nelle tre memorie, con impronta SHA-256 uguale.
+## Geometric return ranking
 
-| Memoria | Track corretta prima | IC 95% per tratti | Top-1 su tutte le detection eleggibili test |
+Return means annotation-name absence across all tracks for >2 s, with the target among at least two geometrically valid candidates. All memories use identical detections, candidates and targets.
+
+| Memory | Correct target ranked first | 95% stretch-bootstrap CI | Top-1 over all eligible test detections |
 |---|---:|---:|---:|
-| Banco di viste, scelto sullo sviluppo | **46/99 = 46,5%** | 36,4–56,8% | 46,5% |
-| Ultima vista | 21/99 = 21,2% | 12,1–31,7% | **54,9%** |
-| Banco + vista recente | 46/99 = 46,5% | 36,4–56,8% | 50,4% |
+| View bank, selected on development | **46/99 = 46.5%** | 36.4–56.8% | 46.5% |
+| Latest view | 21/99 = 21.2% | 12.1–31.7% | **54.9%** |
+| Bank + latest | 46/99 = 46.5% | 36.4–56.8% | 50.4% |
 
-Caso uniforme fra candidate: 2,6% atteso. Bootstrap: 2.000 estrazioni di **31 tratti** eleggibili;
-le 99 detection non sono indipendenti. Non è disponibile l'IC appaiato della differenza.
-Il banco resta la scelta fissata prima del test; il confronto non autorizza una nuova selezione sul test.
+Uniform-candidate chance is approximately 2.6%. Intervals use 2,000 bootstrap draws over 31 eligible stretches; detections are dependent. No paired interval for the difference is available. The observed bank–latest difference is 25.25 percentage points; equal bank/bank+latest aggregates do not establish equivalence.
 
-Il banco supera l'ultima vista di 25,25 punti percentuali nei ritorni. L'ultima vista è migliore
-sulla continuità immediata, che domina la media complessiva. Oltre 60 s il banco ottiene solo 7/26.
-La media esplorativa per oggetto è 27,85%, contro 46,48% pesato per detection: forte eterogeneità,
-senza attribuzione causale verificata a rigidità, planarità o deformabilità.
+Immediate continuity dominates the aggregate, favouring the latest view. Beyond 60 s the bank retrieves only 7/26 targets. Exploratory object-macro accuracy is 27.85%, versus detection-weighted 46.48%, showing heterogeneity without a demonstrated causal explanation.
 
-## Tracking causale sullo stesso test
+## Active tracking
 
-| Metodo | IDF1 | mPCL | Δ IDF1 da W0 | Δ mPCL da W0 |
+| Method | IDF1 | mPCL | Δ IDF1 from W0 | Δ mPCL from W0 |
 |---|---:|---:|---:|---:|
-| W0 | **73,12%** | 56,47% | — | — |
-| Solo bias ristimato | 71,07% | **57,67%** | −2,05 pp | +1,20 pp |
-| Bias + distanza D2 | 68,68% | 55,84% | −4,44 pp | −0,63 pp |
+| W0 | **73.12%** | 56.47% | — | — |
+| Independently refitted bias | 71.07% | **57.67%** | −2.05 pp | +1.20 pp |
+| Bias + D2 | 68.68% | 55.84% | −4.44 pp | −0.63 pp |
 
-La calibrazione completa non migliora W0. Il solo bias è ristimato: il confronto fra i due
-calibratori non isola il solo effetto di w a bias fisso. Non sono disponibili IC del tracking.
-mPCL mantiene la storia pre-test e limita anchor/target al test; 117/145 intervalli supportati,
-con contributo zero per gli altri secondo la metrica originale.
+Bias + D2 does not improve W0. Bias-only is independently fitted, so it does not isolate distance at fixed bias. Tracking confidence intervals are unavailable. Test mPCL retains prior history, with 117/145 supported timescales; unsupported scales contribute zero.
 
-Parametri sviluppo: b = −0,619513, w = 14,661816; solo bias b = −1,046264.
-Le reti preaddestrate restano congelate. P01_01 è già training di Whareformer:
-questo è un test temporale delle nostre scelte, non generalizzazione indipendente a nuovi video.
-I nomi delle annotazioni sono proxy di identità; il ranking usa matching W0 retrospettivo diagnostico.
-La prima comparsa del nome ha gap infinito nel codice: senza i JSONL non ne è verificabile
-l'eventuale inclusione nel campione eleggibile. [Protocollo](../../pipeline/PROTOCOLLO_VALUTAZIONE.md).
+Development fits: `b = −0.619513`, `w = 14.661816`; bias-only `b = −1.046264`. Networks remain frozen. P01_01 was training data for Whareformer: this evaluates our temporal development/test choices, not unseen-video generalization. Names are identity proxies and ranking targets are retrospective W0 diagnostics. First appearances have infinite gap in code; their possible inclusion cannot be quantified from the available extract. [Protocol](../../pipeline/PROTOCOLLO_VALUTAZIONE.md).
 
-## Costi, integrità e riproduzione
+## Cost and reproducibility
 
-W0 119,1 s; replay del banco 13.035,8 s; tracking b/w 14.211,9 s; solo bias 14.640,7 s.
-Sono durate di stadio inclusive di lettura/export, escluse produzione delle nuvole; confronti paralleli
-fra memorie non costituiscono un benchmark controllato. Banco: 3.457 viste, massimo 685 su una track.
+Recorded stages: W0 119.1 s; bank replay 13,035.8 s; active bias+D2 14,211.9 s; bias-only 14,640.7 s. These include reading/export and exclude cloud production; they are not a controlled speed benchmark. The bank contains 3,457 views, at most 685 on one track.
 
-Verificati localmente **24/24 prodotti** presenti nelle ricevute esaminate; **11 JSONL esterni**
-non sono nell'estratto locale. Non sono state rifatte inferenza, metriche, bootstrap o verifica remota
-degli input. `provenance.json` riporta hash del pacchetto e degli originali, prodotti mancanti e
-metadati delle ricevute senza percorsi personali. Gli export d'ambiente conservano le versioni
-osservate; sono omessi soltanto il prefisso personale e il percorso editable SuperFlex.
-Non equivalgono a un'installazione verificata su una macchina nuova.
+All 24 locally available products were checked; 11 external JSONL products are absent. [Provenance](provenance.json) records hashes and missing products. Environment exports preserve observed versions without personal prefixes. These checks do not rerun inference, metrics, bootstrap estimation or remote-input verification, and do not establish fresh-machine installation.
 
 ```bash
 python tools/reproduce_results.py --check
 python tools/reproduce_results.py
 ```
 
-Il primo comando verifica le fonti e le quattro tabelle pubblicate; il secondo le rigenera.
-Usano solo la libreria standard. I riepiloghi conservano precisione completa; le tabelle nel testo
-sono arrotondate. Le configurazioni pubbliche riproducono i parametri con percorsi relativi:
-la [mappatura degli originali](manifest.json) dichiara le sostituzioni.
-Per una nuova inferenza servono [asset esterni e sorgenti degli autori](../../pipeline/DATI_E_RIPRODUZIONE.md).
+These standard-library commands verify or regenerate four tables from original summaries. [Manifest mapping](manifest.json) records configuration-path substitutions. [Reproduction guide](../../docs/RIPRODUZIONE.md).

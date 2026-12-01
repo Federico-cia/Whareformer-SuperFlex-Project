@@ -2,6 +2,8 @@
 
 **Marco Lazzeri and Federico Ciacio** - Computer Vision project, Bocconi University
 
+**[Explore the interactive map - method, memory evolution and results](https://federico-cia.github.io/Whareformer-SuperFlex-Project/)**
+
 ![Geometric view memory for Whareformer - shape-based association in egocentric video.](assets/readme/copertina.png)
 
 [Overview](#overview) - [Interactive map](#interactive-map) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)
@@ -12,7 +14,7 @@ This project investigates whether observed 3D shape provides useful evidence for
 
 The final representation is a **view bank**: each track stores descriptors of individual observations, and a query is compared with its closest stored view. On the evaluated temporal test, the bank ranks the target track first for **46/99 eligible returns (46.5%)**, compared with **21/99 (21.2%)** for the latest view alone. However, the fitted geometric score correction reduces tracking IDF1 from **73.12% to 68.68%**. The experiments therefore distinguish the discriminative value of shape memory from the effectiveness of the tested integration.
 
-**Evaluation scope:** one video, P01_01, through frame 87,915; results acquired on 30 November 2026. The test is a held-out temporal segment of a video used to train Whareformer. It evaluates our memory and calibration choices within that video, rather than generalization to unseen videos. Target identities follow annotation names.
+**Evaluation scope:** one video, P01_01, through frame 87,915. The test is a held-out temporal segment of a video used to train Whareformer. It evaluates our memory and calibration choices within that video, rather than generalization to unseen videos. Target identities follow annotation names.
 
 ## Interactive map
 
@@ -78,7 +80,7 @@ The table records all memory designs, including proposals that were not adopted.
 
 ![Single-view SuperFlex example for a tap at frame 4,092.](assets/readme/superflex_rubinetto_poster.png)
 
-These two examples belong to six distinct annotation names selected in hash order from the available archive prefix, without quality filtering. The sample is not representative. Input quality, preprocessing and reconstruction effects are not isolated.
+Examples were selected in hash order without quality filtering; they do not represent the full dataset or isolate reconstruction errors.
 
 </details>
 
@@ -90,26 +92,7 @@ These two examples belong to six distinct annotation names selected in hash orde
 
 The initial replay used **8,106 clouds** and **7,176 common eligible detections**, approximately 7% of the video’s observations. Latest-view and view-bank descriptors achieved 90.6% and 76.4% overall top-1 ranking, versus 46.7% for the fused reference. However, 7,088/7,176 cases followed a target-track observation within 2 s: the aggregate mainly measured short-term continuity.
 
-<details>
-<summary>All eleven outputs in the initial development comparison</summary>
-
-| Output | Change from the reference | Overall top-1 |
-|---|---|---:|
-| Latest view | Most recent observation only | 90.6% |
-| View bank | Separate view descriptors | 76.4% |
-| Object clock, y = 60 | Weight half-life of 60 object frames without reinforcement | 55.1% |
-| Global-search threshold, τ = 0.95 | More frequent global registration | 53.3% |
-| Confirmation after 3 s | Delayed point confirmation | 48.4% |
-| top50 output | Selection by strength and recency | 47.9% |
-| Fused reference | Original confirmation and decay | 46.7% |
-| Object clock, y = 360 | Weight half-life of 360 object frames | 45.7% |
-| Confirmation 3 s + cap 30 + λ = 0.01/s | Weight cap and faster decay | 44.9% |
-| Confirmation 3 s + λ = 0.03/s | Faster decay | 44.4% |
-| Object clock, y = 180 | Weight half-life of 180 object frames | 39.7% |
-
-Uniform-candidate chance was 15.0%. The reference exactly reproduced all 67,061 distances from the original diagnostic run. These figures describe overall development ranking, not object-return accuracy or tracking. Historical gap strata used the subsequently corrected track-absence definition. [Source report](results/readme_20261130/fonti/sviluppo_7pct.txt) and [CSV](results/readme_20261130/varianti_sviluppo_7pct.csv).
-
-</details>
+[All initial variants and their interpretation](docs/STORIA_E_PROVENIENZA.md#evidence-behind-selection).
 
 The extended replay used **39,938 clouds** and also tested **τ = 0.95 + object clock y = 60**. Inspection showed that 89.7% of 845 apparent track returns occurred while the same annotation name had been observed on another track within 2 s. We therefore corrected the definition to **absence of the object name across all tracks**. This correction was made after inspecting development data and before the final test.
 
@@ -238,31 +221,7 @@ To regenerate the five scientific figures from included summaries and selected s
 python assets/readme/genera_figure.py
 ```
 
-<details>
-<summary>Recorded configuration, runtime and execution status</summary>
-
-| Component | Evaluated setting |
-|---|---|
-| Geometry | DA `source` clouds; precomputed intermediates |
-| Memory | `banco_viste`, `riferimento`, `leggera`; ≤ 1 key view / 0.5 s; no forgetting |
-| Descriptor | FPS 1,024; RMS normalization; 16,384 distances |
-| Tracking | Active; frozen networks; four Torch threads; seed 1311 |
-| Calibration | `b_e_w`; regularization 0.001; development only |
-| Evaluation | Test begins at frame 52,741; 2,000 stretch bootstraps; seed 20261127 |
-| Reconstruction | `tavole: off`; no ICP fusion in the lightweight path |
-
-| Stage | Recorded elapsed time |
-|---|---:|
-| W0 | 119.1 s |
-| Bank replay under W0 | 13,035.8 s, approximately 3 h 37 min |
-| Active bias + D2 tracking | 14,211.9 s, approximately 3 h 57 min |
-| Active bias-only tracking | 14,640.7 s, approximately 4 h 4 min |
-
-The bank stores 3,457 views, at most 685 on one track. Times include input reading, memory management and export, but exclude depth/cloud production. Parallel executions and stage differences prevent interpreting these values as a controlled speed benchmark.
-
-Job 798681 completed the main evaluated stages and timed out during the first bias-only attempt. Job 799615 completed the remaining comparisons, bias-only run `p01_01_finale_solo_b2`, figures and transfer. Blocks 193–215 are outside the evaluated prefix. Environment exports were acquired; fresh-machine reproduction remains unverified.
-
-</details>
+Configuration and recorded stage costs are in the [final result report](results/final/RESULTS.md); exact run order is in the [reproduction guide](docs/RIPRODUZIONE.md).
 
 ## Limitations
 
@@ -290,7 +249,7 @@ The negative tracking result applies to the tested external correction. Learning
 | [contributi/](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) | Attributed calibration contribution |
 | [context/](context/README.md) | Decision history and earlier experiments |
 
-The [historical interactive map](mappa_interattiva/README.md) represents option A and remains unchanged. The [current map](mappa_poster/README.md) describes the final lightweight pipeline. Supporting historical reports retain their original scope, terminology and language.
+The [historical interactive map](mappa_interattiva/README.md) represents option A and remains unchanged. The [current map](mappa_poster/README.md) describes the final lightweight pipeline. Maintained guides are in English. Original numerical records and approved historical comments remain unchanged as evidence; [development history](docs/STORIA_E_PROVENIENZA.md) provides the English account.
 
 ## References
 

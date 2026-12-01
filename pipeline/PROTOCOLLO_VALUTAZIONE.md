@@ -1,65 +1,36 @@
-# Protocollo di sviluppo e test
+# Evaluation protocol
 
-Protocollo della memoria a banco di viste e della calibrazione esterna di Whareformer.
-Le definizioni sotto sono quelle del codice corrente; il [metodo](../docs/METODO.md) ne descrive la motivazione.
-Le versioni precedenti sono distinte nella [storia](../docs/STORIA_E_PROVENIENZA.md).
+This protocol applies to the geometric view bank and external Whareformer score correction. The [method](../docs/METODO.md) explains their purpose; [final results](../results/final/RESULTS.md) define the evaluated extent.
 
-## Confine e calibrazione
+## Split and calibration
 
-Su P01_01, sviluppo = frame precedenti al primo frame del blocco 119; test = frame da quel confine in poi.
-`valutazione.blocco_inizio_test: 119` ricava il numero dai metadati del blocco prima del calcolo; il valore risolto
-viene salvato nella configurazione effettiva. Non si usa la copertura disponibile per spostare il confine. Se un
-frame attraversa due blocchi, tutte le sue detection appartengono alla stessa parte, mediante il confronto sul frame.
-Il blocco 119 deve essere disponibile; altrimenti fornire `valutazione.frame_inizio_test` da un manifest verificato.
+P01_01 development precedes the first frame of production block 119; test begins at that frame. `valutazione.blocco_inizio_test: 119` resolves the boundary from metadata before computation and saves it in the effective configuration. The acquired test ends at block 192. Available coverage never moves the boundary. All detections of a frame share its split, including frames crossing a block boundary. If block 119 is unavailable, supply a verified `valutazione.frame_inizio_test`; otherwise inference stops.
 
-Il matching IDF1 nome→track dei **target del fit** usa solo W0 precedente al confine. Se si imposta una fine di
-addestramento precedente al test, l'intervallo intermedio non entra né nel fit né nel test della calibrazione.
-Gli esempi test usano un matching separato, costruito solo sul test, per misurare CE/accuratezza oracle: non entra
-nello stimatore. Nessuna etichetta test entra nel tracker. Le etichette restano proxy per nomi del benchmark;
-non diventano annotazioni indipendenti di identità fisica.
+Fit targets use name-to-track IDF1 matching of development W0 only. A gap between calibration end and test is excluded from both fit and calibration test. Separately constructed test targets measure retrospective CE/oracle accuracy; they never enter the estimator or tracker. Annotation names are identity proxies.
 
-La geometria corregge le coppie valide con `b - w*d`, lasciando invariata Nuova track e le coppie senza distanza.
-`w=0` è un risultato valido. `tracking.calibrazione: solo_b` applica il bias stimato dal fit solo bias: permette
-il confronto causale W0 / solo bias / bias + distanza, a parità di dati e memoria.
+Valid geometric pairs receive `b − w*d`. New-track and missing-geometry pairs receive no direct correction; `w=0` is valid. `tracking.calibrazione: solo_b` uses an independently refitted bias, so comparison with bias + distance does not isolate distance at fixed bias.
 
-## Metriche di tracking
+## Tracking
 
-`metriche_ufficiali` mantiene IDF1 e mPCL sull'intero tratto con le funzioni originali, verificate per hash.
-`metriche_test` è una **restrizione temporale dichiarata** del valutatore, non il benchmark full-video:
+Full-prefix metrics use the original evaluator functions. Test metrics are a declared temporal restriction, not a full-video benchmark:
 
-- IDF1 considera soltanto le osservazioni del test, senza azzerare o rinumerare le track prodotte dal tracker;
-- mPCL sceglie i key frame soltanto nel test e conta i confronti solo quando **sia il key frame sia il target
-  temporale** sono nel test. Conserva tutte le storie precedenti, i lifespan e la convenzione originale di ultima
-  posizione nota. Le funzioni originali ricevono il tempo traslato del confine, con storie pre-test negative;
-- restano i 145 intervalli originali (0–720 s). Quelli senza confronti hanno contributo zero; la media sui soli
-  intervalli supportati è una diagnostica distinta. Per un test breve vanno mostrati anche i confronti supportati;
-- il tracker percorre il video causalmente e conserva lo stato dello sviluppo. Non si rilancia il test da memoria
-  vuota. P01_01 era già training della rete preaddestrata: questo è un test temporale delle nostre scelte.
+- IDF1 includes test observations only, without resetting or renumbering predicted tracks.
+- mPCL requires both anchor and target in test, retaining earlier histories, lifespans and last-known-position conventions. Original functions receive boundary-shifted times, including negative pre-test history.
+- All 145 original timescales, 0–720 s, remain. Unsupported scales contribute zero; supported-only means are separate diagnostics.
+- Tracking proceeds causally with development state retained. P01_01 was used to train Whareformer; this temporal test does not establish unseen-video generalization.
 
-Una metrica non calcolabile provoca un arresto, non una ricevuta di valutazione riuscita.
+An unavailable metric causes failure rather than a successful evaluation receipt.
 
-## Evidenza geometrica e incertezza
+## Geometric ranking and uncertainty
 
-La track target deriva dal matching retrospettivo W0, dichiarato diagnostico. Un esempio è eleggibile solo se ha
-almeno due candidate con distanza e il target è fra esse; la copertura riporta anche gli esclusi.
-La ri-identificazione richiede che il nome dell'oggetto non sia osservato da più di 2 s su nessuna track.
+Diagnostic targets use retrospective W0 matching. An observation is eligible only when its target is among at least two geometrically valid candidates; report exclusions and coverage. A return requires the annotation name to be absent across all tracks for more than 2 s. First occurrences have infinite gap in code; their possible inclusion cannot be quantified from the available extract.
 
-Top1/top3 danno credito frazionario ai pareggi esatti, equivalente a un ordinamento casuale uniforme fra i pari.
-Il bootstrap ricampiona i tratti continui con geometria, limitandosi ai tratti con almeno un esempio eleggibile
-per quella misura. Con meno di due tratti l'IC è `null`, non un intervallo artificiale. Anche con più tratti
-l'inferenza resta interna al video; assenza di varietà fra tratti non dimostra assenza di incertezza generale.
+Top-1/top-3 award fractional credit for exact ties. Bootstrap samples continuous stretches containing an eligible example for the metric. Fewer than two stretches yield `null` intervals. Final intervals use 2,000 draws over 31 eligible stretches. Inference remains within one video.
 
-Le figure di confronto richiedono la stessa parte e la stessa impronta di detection/candidate/target; non
-mescolano automaticamente test e video intero. Per coorti diverse serve prima una rivalutazione appaiata.
+Comparison plots require the same split and detection/candidate/target fingerprint. Different cohorts require a paired reevaluation before comparison.
 
-## Integrità e limiti operativi
+## Integrity
 
-Le ricevute `FATTO.json` schema 2 verificano codice transitivo, ambiente, configurazione, prodotti, dipendenze
-ricorsive e firme degli input esterni, anche nel riuso da un'altra run. Le vecchie ricevute vanno rigenerate con
-`--rifai`, preservando i risultati precedenti. Per i blocchi remoti si registrano dimensione/MD5 del TAR e si
-controlla lo stream letto; localmente SHA-256 dei contenuti, inclusi NPZ. MD5 è un controllo di integrità dei
-trasferimenti di questi dati, non una firma di autenticità contro sostituzioni intenzionali.
+Schema-2 receipts verify transitive code, environment, configuration, products and external-input signatures, including cross-run reuse. Local contents use SHA-256; remote TAR size/MD5 is checked against the consumed stream. MD5 here detects transfer corruption, not adversarial substitution. Preserve old outputs when regenerating receipts.
 
-`--controlla` pianifica una run nuova senza scrivere cartelle né pretendere prodotti ancora da generare.
-Gli esiti GPU, la run finale sul confine sviluppo/test e le versioni effettive HPC vanno ancora acquisiti: i test locali
-non li sostituiscono e non autorizzano un'affermazione di miglioramento.
+Final prefix results and environment exports are acquired. Fresh-machine installation, complete upstream GPU/renderer validation and access to all external intermediates remain unverified; completed map publication is not one of these limitations.

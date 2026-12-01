@@ -1,17 +1,16 @@
-# Configurazioni della pipeline
+# Configurations
 
-Ogni file elenca solo ciò che cambia rispetto ai valori di base (`pipeline/config.py`); `--imposta chiave=valore`
-cambia una voce da riga di comando. P01_01 usa percorsi relativi al clone; i collaudi HPC conservano percorsi specifici da sostituire.
+Files override defaults in `pipeline/config.py`. `--imposta key=value` changes a setting from the command line. Implementation keys retain their original names.
 
-| File | Uso |
+| File | Purpose |
 |---|---|
-| `p01_01.yaml` | P01_01 dagli intermedi acquisiti: Whareformer, memoria definitiva, correzione, tracking con correzione, valutazione, figure |
-| `p01_01_finale.yaml` | Configurazione della valutazione finale (stesse sezioni; il primo frame del test è ricavato dal blocco 119) |
-| `esempio_video_nuovo.yaml` | Tutte le sezioni da zero su un altro video EPIC-Kitchens (sostituire i `<...>`) |
-| `equivalenza_794374.yaml` | Collaudo: riproduzione esatta della run 794374 fino al frame 5300 |
-| `collaudo_monte.yaml` | Collaudo da RGB su due blocchi di P01_01, confrontato con la produzione |
+| `p01_01_finale.yaml` | Evaluated prefix, blocks 0–192; view bank and bias+D2 |
+| `p01_01_solo_bias.yaml` | Same prefix, independently fitted bias-only correction |
+| `p01_01_ultima_vista.yaml` | Latest-view comparator |
+| `p01_01_banco_recente.yaml` | Bank+latest comparator |
+| `p01_01.yaml` | Full-video example; not the published result scope |
+| `esempio_video_nuovo.yaml` | New-video template; replace placeholders |
+| `equivalenza_794374.yaml` | Historical equivalence check through frame 5,300 |
+| `collaudo_monte.yaml` | Two-block upstream-production check |
 
-Nessuna credenziale nei file: l'accesso a Drive passa dalla configurazione locale di `rclone`.
-
-Il primo frame del blocco 119 fissa il confine sviluppo/test: il numero di frame viene letto prima del calcolo, senza spostarlo in base ai risultati.
-[Protocollo](../pipeline/PROTOCOLLO_VALUTAZIONE.md) e [acquisizione dati](../pipeline/DATI_E_RIPRODUZIONE.md).
+P01_01 paths are clone-relative. Cluster-specific test paths require replacement. Credentials belong in local rclone configuration, not these files. Block 119 fixes the test boundary from metadata before computation. [Protocol](../pipeline/PROTOCOLLO_VALUTAZIONE.md) - [Required data](../pipeline/DATI_E_RIPRODUZIONE.md).

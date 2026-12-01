@@ -1,0 +1,28 @@
+{
+  "review_scope": "Maintained reader-facing prose, not immutable source records or code translation",
+  "original_snapshot": "c81ae7fcd42561612a3af4154fb94b7db5ae6ab1",
+  "reviewed_text_files": 194,
+  "maintained_english_guides": 24,
+  "retired_duplicate_prose": 149,
+  "preserved_original_records_and_interfaces": 21,
+  "words_in_maintained_guides": 8331,
+  "per_document_audit": "context/documentation_audit.csv",
+  "historical_source_links_redirected_to_original_snapshot": 4,
+  "scientific_code_configuration_figures_data_and_approved_map_snapshots_unchanged": 243,
+  "language_scan_flags": [],
+  "pipeline_and_integration": {
+    "run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "geometry_tests_passed": 11,
+  "canonical_tables_verified": 4,
+  "markdown_visual_check": {
+    "errors": [],
+    "images": 10,
+    "markdown_guides": 24
+  },
+  "original_evidence_policy": "Original collaborator reports, machine logs, source-report extracts, packaged data and approved historical comments retain exact contents and original language. They are evidence, not maintained instructions.",
+  "main_policy": "Publish the same reviewed documentation on main and pipeline-finale; preserve original code and Git ancestry."
+}

@@ -1,8 +1,8 @@
 window.MAP_SOURCE_PATHS = {
-  "INTEGRAZIONE_BASELINE_REALE_20261113.md": "context/archive/INTEGRAZIONE_BASELINE_REALE_20261113.md",
+  "INTEGRAZIONE_BASELINE_REALE_20261113.md": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/blob/c81ae7fcd42561612a3af4154fb94b7db5ae6ab1/context/archive/INTEGRAZIONE_BASELINE_REALE_20261113.md",
   "Whareformer-repo/src/feature_extraction/datasets/epic_dataset.py": "https://github.com/jacobchalk/Whareformer/blob/82dd349957e1f04f92a2979b4c92c2f3fed445c5/src/feature_extraction/datasets/epic_dataset.py",
   "Whareformer-repo/src/feature_extraction/utils/common.py": "https://github.com/jacobchalk/Whareformer/blob/82dd349957e1f04f92a2979b4c92c2f3fed445c5/src/feature_extraction/utils/common.py",
-  "ROADMAP_CICLO_GEOMETRICO.md": "context/memory/ROADMAP_CICLO_GEOMETRICO.md",
+  "ROADMAP_CICLO_GEOMETRICO.md": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/blob/c81ae7fcd42561612a3af4154fb94b7db5ae6ab1/context/memory/ROADMAP_CICLO_GEOMETRICO.md",
   "Whareformer-repo/src/scripts/apply_pca.py": "https://github.com/jacobchalk/Whareformer/blob/82dd349957e1f04f92a2979b4c92c2f3fed445c5/src/scripts/apply_pca.py",
   "Whareformer-repo/src/feature_extraction/extractors/epic_extractor.py": "https://github.com/jacobchalk/Whareformer/blob/82dd349957e1f04f92a2979b4c92c2f3fed445c5/src/feature_extraction/extractors/epic_extractor.py",
   "Whareformer-repo/src/feature_extraction/utils/epic_utils.py": "https://github.com/jacobchalk/Whareformer/blob/82dd349957e1f04f92a2979b4c92c2f3fed445c5/src/feature_extraction/utils/epic_utils.py",
@@ -21,6 +21,6 @@ window.MAP_SOURCE_PATHS = {
   "integration_prototype/multi_hypothesis_memory.py": "context/archive/codice_superato_20261126/integration_prototype/multi_hypothesis_memory.py",
   "integration_prototype/cloud_memory.py": "context/archive/codice_superato_20261126/integration_prototype/cloud_memory.py",
   "integration_prototype/registration_verifier.py": "context/archive/codice_superato_20261126/integration_prototype/registration_verifier.py",
-  "outputs/revisione_mappa_20261121/ANTEPRIMA_COMPLETA.md": "context/evidence/ASSET_ESTERNI.md",
-  "MAPPA_FLUSSO_SISTEMA.md": "context/archive/MAPPA_FLUSSO_SISTEMA.md"
+  "outputs/revisione_mappa_20261121/ANTEPRIMA_COMPLETA.md": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/blob/c81ae7fcd42561612a3af4154fb94b7db5ae6ab1/context/evidence/ASSET_ESTERNI.md",
+  "MAPPA_FLUSSO_SISTEMA.md": "https://github.com/Federico-cia/Whareformer-SuperFlex-Project/blob/c81ae7fcd42561612a3af4154fb94b7db5ae6ab1/context/archive/MAPPA_FLUSSO_SISTEMA.md"
 };
