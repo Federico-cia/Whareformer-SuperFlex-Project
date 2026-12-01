@@ -18,7 +18,7 @@ The final representation is a **view bank**: each track stores descriptors of in
 
 ## Interactive map
 
-The [interactive research map](https://federico-cia.github.io/Whareformer-SuperFlex-Project/) separates the original Whareformer tracker from our added geometric memory, follows the ten memory designs, and connects the final method to its evidence and limitations. [Poster QR codes](assets/qr/README.md) are available as SVG and PNG. For offline use, download or clone the repository and open [mappa_poster/index.html](mappa_poster/index.html); [map guide](mappa_poster/README.md).
+The [interactive research map](https://federico-cia.github.io/Whareformer-SuperFlex-Project/) separates the original tracker from our additions, identifies each contributor's role, follows the ten memory designs and explains how `b,w` are fitted and applied. It links calibration, ranking and active tracking to their distinct evidence. [Poster QR codes](assets/qr/README.md) are available as SVG and PNG; their URLs are unchanged. For offline use, open [mappa_poster/index.html](mappa_poster/index.html) in a clone; [map guide](mappa_poster/README.md).
 
 ## Method
 

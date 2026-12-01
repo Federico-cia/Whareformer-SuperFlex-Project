@@ -12,6 +12,7 @@ Read the [main README](../README.md), [method](../docs/METODO.md), [protocol](..
 | [Historical evaluator regressions](../results/revisione_20261128/) | W0 and causal-prefix equivalence records |
 | [Map fields](evidence/map_20261122/approved_fields.json) | Original approved historical comments |
 | [Public release evidence](evidence/pages_20261201/verification.json) | Anonymous HTTPS, touch emulation and independent QR decoding |
+| [Map calibration revision](evidence/map_calibration_20261201.json) | Contributor attribution, fitting procedure, new figures and responsive-card checks |
 | [Original contribution](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) | Estimator attribution and supplied records |
 | `evidence/`, `archive/` | Other retained machine records and retired source code |
 

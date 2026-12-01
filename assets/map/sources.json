@@ -1,0 +1,16 @@
+{
+  "conceptual": [
+    "view_bank",
+    "matcher_integration"
+  ],
+  "calibration_source": "results/final/raw/p01_01_finale/correzione/correzione.json",
+  "baseline_ce": [
+    0.4355129055988633,
+    1.1120287683673218
+  ],
+  "bias_distance_ce": [
+    0.41361611176752927,
+    1.1135641188284546
+  ],
+  "scope": "Fixed W0 candidates; no inference or fit recomputed."
+}

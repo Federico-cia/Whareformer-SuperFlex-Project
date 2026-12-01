@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "b30a52a41b3f558d67bed88920475060b3705d05",
+  "public_url": "https://federico-cia.github.io/Whareformer-SuperFlex-Project/",
+  "qr_url_unchanged": true,
+  "poster_qr_files_unchanged": true,
+  "interactive_concepts": 25,
+  "views": [
+    "method",
+    "history",
+    "calibration",
+    "results"
+  ],
+  "figure_references": 9,
+  "new_figures": {
+    "view_bank": "Conceptual illustration; no experimental distances.",
+    "matcher_integration": "Conceptual inference path; correction before original softmax/assignment.",
+    "calibration_loss": "Canonical fixed-W0 loss; no retraining or metric computation."
+  },
+  "local_browser": {
+    "url": "http://127.0.0.1:8790/mappa_poster/index.html",
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "cards": 75,
+    "figures": 27,
+    "crosslinks": 9,
+    "errors": [],
+    "physical_phone_test": false
+  },
+  "pipeline_and_integration": {
+    "run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": []
+  },
+  "geometry_tests_passed": 11,
+  "canonical_tables_verified": 4,
+  "protected_files_unchanged": 152,
+  "scope": "Scientific text/UI revision and static-site packaging; no scientific algorithm, parameter or result changes.",
+  "source_of_training_values": "results/final/raw/p01_01_finale/correzione/correzione.json",
+  "physical_phone_test": false
+}

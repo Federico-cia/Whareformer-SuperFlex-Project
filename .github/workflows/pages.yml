@@ -6,6 +6,7 @@ on:
     paths:
       - mappa_poster/**
       - assets/readme/*.png
+      - assets/map/**
       - tools/build_poster_site.py
       - tools/check_poster_map.cjs
       - .github/workflows/pages.yml

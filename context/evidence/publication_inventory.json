@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-01",
-  "base_commit": "6d949e4d4a1a37d917023ba49cd2556216e4fa8c",
+  "base_commit": "b30a52a41b3f558d67bed88920475060b3705d05",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "bytes": 1339,
-      "sha256": "20ffaf0e7b39f08adf657baf8cbea736a3095dead2fac4dc0d5c837f0d19a25f"
+      "bytes": 1361,
+      "sha256": "069fbf7e941717afd4cabf6945d53e69ac45044828b08ab542df4f1641295acf"
     },
     {
       "path": ".gitignore",
@@ -31,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 23419,
-      "sha256": "439ffd3f0144524375626e53599eba8b46bffb7af23e720279bf9f270dac0e9b"
+      "bytes": 23491,
+      "sha256": "a0bd1e8173acd6b6240e65c84074e124dc6a0027f521e5d4176424a8ef62cbef"
     },
     {
       "path": "SuperFlex/.gitignore",
@@ -295,6 +295,46 @@
       "sha256": "5f8845ce7a331349c1902ddca16e5a4db173193e137e6345c9f48a90f5c06eeb"
     },
     {
+      "path": "assets/map/calibration_loss.png",
+      "bytes": 58144,
+      "sha256": "938d209170a91276d6e0187c5c4dd34611ec390104626c54a6cdcaf283688971"
+    },
+    {
+      "path": "assets/map/calibration_loss.svg",
+      "bytes": 35271,
+      "sha256": "fe54f85821109d99434984350c6be5449f3178b778b7116349c66b3f7ff24c1e"
+    },
+    {
+      "path": "assets/map/matcher_integration.png",
+      "bytes": 157262,
+      "sha256": "d8200e97e83c07a3f2f8ff6e48847ee03bea88e79cf14d3cde50a4d38151aa7c"
+    },
+    {
+      "path": "assets/map/matcher_integration.svg",
+      "bytes": 3017,
+      "sha256": "80ec88b3fcfe5d1021fd6fcab109be020f10eafe8e4541fe1d8b72b5dfdfe825"
+    },
+    {
+      "path": "assets/map/render_figures.py",
+      "bytes": 4702,
+      "sha256": "640720de079c7207048ebf4c7758b3a67954e23c3f9d38cf1ac9019c405a5475"
+    },
+    {
+      "path": "assets/map/sources.json",
+      "bytes": 370,
+      "sha256": "b7f7ddb49b9b7b69896edd41f88808face4698d833cb5ac7b753d085098985b8"
+    },
+    {
+      "path": "assets/map/view_bank.png",
+      "bytes": 114563,
+      "sha256": "0839804c9abe24d4aef30d390baef7233336f2e4fad94b6b9d858515ec90cb08"
+    },
+    {
+      "path": "assets/map/view_bank.svg",
+      "bytes": 2667,
+      "sha256": "7cd7372e8a06c92c402e7f9a6882e412b96f97243ed32092ff91ad83b3301257"
+    },
+    {
       "path": "assets/qr/README.md",
       "bytes": 866,
       "sha256": "1aaa313549744119b1655b1480b091da4c9ae32b05580d176594cfffa64dc3af"
@@ -321,8 +361,8 @@
     },
     {
       "path": "assets/readme/README.md",
-      "bytes": 1330,
-      "sha256": "86dc4d5ee61b5d36d4083b55e41438088b7865de801e524eb5dbb8ab328821d2"
+      "bytes": 1694,
+      "sha256": "73748210a12776d80ed1a7a55fec92c59656c5dbfa54f16abe4e16cd0b404b48"
     },
     {
       "path": "assets/readme/STILE_POSTER.json",
@@ -496,8 +536,8 @@
     },
     {
       "path": "context/README.md",
-      "bytes": 2506,
-      "sha256": "a237d58a1b94981cfcc501790dbe2e442517543710f9eb653462a1ff4aeb3858"
+      "bytes": 2662,
+      "sha256": "c3a5ab1a90587088b00d28b08eb8f0bd1f6ae478e3b84a615af6b4805797d9ca"
     },
     {
       "path": "context/archive/codice_superato_20261126/integration_prototype/alpha_beta_p01.py",
@@ -777,7 +817,7 @@
     {
       "path": "context/documentation_audit.csv",
       "bytes": 73049,
-      "sha256": "5b68663699d300e5b87df9115a94bcdebd7c2583863961457b1792517f888df7"
+      "sha256": "64521a2af47f885886a5ec1746ea95832d8da71cc3777ff56769ceb967f8f447"
     },
     {
       "path": "context/evidence/aligned_20261122/summary.json",
@@ -866,8 +906,8 @@
     },
     {
       "path": "context/evidence/documentation_review.json",
-      "bytes": 1381,
-      "sha256": "69f40d416dc4f8a08584dab9007fb95c396cba02174c892e99bc8274c5d1c776"
+      "bytes": 1429,
+      "sha256": "bd8e6c1347fa6def954798c2606f0990cc711b1c43749e22acb8b120961359e0"
     },
     {
       "path": "context/evidence/frontend_20261114/asset_inventory.json",
@@ -1058,6 +1098,11 @@
       "path": "context/evidence/map_20261130/verification.json",
       "bytes": 1769,
       "sha256": "aa162adc37efa4a3233c720c4f8e1afcdcc15c4aa17a06bf565e07fd85138d3b"
+    },
+    {
+      "path": "context/evidence/map_calibration_20261201.json",
+      "bytes": 1364,
+      "sha256": "7eb3acd63b7ff38af53489f011af5c4333e3ba17d6b773d7d0d944d27903e189"
     },
     {
       "path": "context/evidence/pages_20261201/verification.json",
@@ -1286,8 +1331,8 @@
     },
     {
       "path": "docs/PUBLIC_MAP.md",
-      "bytes": 1377,
-      "sha256": "7d33a34f4eac46d51a605d6814765a9ed967ea5bc1de094bd6c75ca7130c03ba"
+      "bytes": 1535,
+      "sha256": "fcf4b310e9f51c371067b78086e677fc981859f28bd9317d02906313e0302a06"
     },
     {
       "path": "docs/RIPRODUZIONE.md",
@@ -1601,28 +1646,28 @@
     },
     {
       "path": "mappa_poster/README.md",
-      "bytes": 1310,
-      "sha256": "9c26bc0b3088690eb0df63b4b77e03b2beea1a2ea530aaee9c42a94c6ce4523a"
+      "bytes": 1985,
+      "sha256": "aadad98ad95bf20284cde1496ccc78d3578ae122008da3242f0420d847a85896"
     },
     {
       "path": "mappa_poster/app.js",
-      "bytes": 13449,
-      "sha256": "a167d341dc71d079afa2d033e3768fd96f278cd0829eb4ea7b703104fd7b07b4"
+      "bytes": 13355,
+      "sha256": "e803aae01362dcecd9f7533f86077091a16b973e968cb29ac00ab3ee30854a79"
     },
     {
       "path": "mappa_poster/content.js",
-      "bytes": 15160,
-      "sha256": "7a45db89246c01bb76fa86a6b39778daf25f602f40f47cc14b7d405f7dad6cc2"
+      "bytes": 21461,
+      "sha256": "78618f83bb478709d383152429b7aadc9efebdf48a9cc2fd0a04f9458cb60260"
     },
     {
       "path": "mappa_poster/index.html",
-      "bytes": 2157,
-      "sha256": "8a0322085c9639ee9b912369b288d15feb76acd44a615aec09ccd247b1c4184c"
+      "bytes": 2246,
+      "sha256": "2dbaf0090423b88a9ff51cb70e1575f1e0a17c750b5eb9979ae365aaecb37c80"
     },
     {
       "path": "mappa_poster/style.css",
-      "bytes": 8946,
-      "sha256": "f54903fa356b6df8a1e4b0d924ce7414e17c76bd6fefe5e88557e947f78c824e"
+      "bytes": 9593,
+      "sha256": "87f89aec57826bcba8e99ee7cf9087ed3ea92e386ac7d821e82ed4b6caf431e5"
     },
     {
       "path": "pipeline/DATI_E_RIPRODUZIONE.md",
@@ -2126,8 +2171,8 @@
     },
     {
       "path": "tools/build_poster_site.py",
-      "bytes": 2443,
-      "sha256": "a78ea3ddae32823c40f9ae6254044259b09aeaa744fbd4b6239f2a7e643aca68"
+      "bytes": 3006,
+      "sha256": "9df8b6450b43881f3975630f3651e17f27b9acb4060b244c0b7ea28fe83111a6"
     },
     {
       "path": "tools/build_publication_inventory.py",
@@ -2141,8 +2186,8 @@
     },
     {
       "path": "tools/check_poster_map.cjs",
-      "bytes": 3490,
-      "sha256": "09bbc725329387140ffa53d1b0d6a51f8386272774dbc683f3fbcb7bbe831950"
+      "bytes": 4619,
+      "sha256": "1dcecc1466bd3b673e5090c5b48a39fa945af0056f4a9630fc3f081ac2dde331"
     },
     {
       "path": "tools/check_repository.py",

@@ -9,9 +9,10 @@ const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const context = vm.createContext({});
 vm.runInContext(read('mappa_poster/content.js') + '\nglobalThis.data = VIEWS;', context);
 const views = context.data;
-assert.deepEqual(Object.keys(views).sort(), ['history', 'method', 'results']);
+assert.deepEqual(Object.keys(views).sort(), ['calibration', 'history', 'method', 'results']);
 assert.equal(views.history.nodes.length, 10);
 assert.equal(views.results.nodes.length, 5);
+assert.equal(views.calibration.nodes.length, 4);
 const interactive = ['cloud', 'd2', 'memory', 'distance', 'correction', 'update'];
 for (const id of interactive) assert(views.method.nodes.some(n => n.id === id));
 const ids = new Set();
@@ -28,11 +29,19 @@ for (const view of Object.values(views)) {
     assert(source.startsWith(root + path.sep) && fs.statSync(source).isFile(), n.source);
     sources++;
     if (n.image) {
-      const figure = path.resolve(root, 'assets/readme', n.image);
-      assert(figure.startsWith(path.join(root, 'assets/readme') + path.sep));
+      assert(['readme', 'map'].includes(n.imageFolder || 'readme'));
+      const directory = path.resolve(root, 'assets', n.imageFolder || 'readme');
+      const figure = path.resolve(directory, n.image);
+      assert(figure.startsWith(directory + path.sep));
       assert(fs.statSync(figure).isFile(), n.image);
       figures++;
     }
+  }
+}
+for (const view of Object.values(views)) for (const n of view.nodes) {
+  for (const [targetView, targetId, label] of n.related || []) {
+    assert(views[targetView]?.nodes.some(item => item.id === targetId), n.id + ': invalid related target');
+    assert(label.trim());
   }
 }
 const html = read('mappa_poster/index.html');
@@ -42,7 +51,7 @@ for (const [, target] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   assert(resolved.startsWith(root + path.sep) && fs.statSync(resolved).isFile(), target);
 }
 const app = read('mappa_poster/app.js');
-assert(app.includes('src="../assets/readme/${n.image}"'), 'Shared figure path');
+assert(app.includes('src="${figurePath(n)}"'), 'Validated figure path');
 assert(!html.includes('Local review draft'), 'Remove draft-only publication status');
 assert(html.includes('../mappa_interattiva/index.html'), 'Historical map remains reachable');
 function csv(name) {
@@ -60,4 +69,14 @@ const tracking = views.results.nodes.find(n => n.id === 'r4');
 for (const row of csv('tracking_test.csv')) {
   assert(tracking.extra.includes(`<td>${Number(row.idf1_percent).toFixed(2)}%</td><td>${Number(row.mpcl_percent).toFixed(2)}%</td>`), row.method);
 }
-console.log(`Poster map checks passed: 21 interactive concepts, ${sources} source links, ${figures} figure references; canonical ranking/CI/tracking tables, static assets and historical-map link. No writes.`);
+const fit = JSON.parse(read('results/final/raw/p01_01_finale/correzione/correzione.json'));
+const loss = views.calibration.nodes.find(n => n.id === 'c3').extra;
+for (const sample of ['addestramento', 'test']) {
+  const row = fit[sample];
+  assert(loss.includes(Number(row.esempi).toLocaleString('en-US')));
+  assert(loss.includes(row.base.ce.toFixed(4)) && loss.includes(row.b_e_w.ce.toFixed(4)));
+}
+const figureData = JSON.parse(read('assets/map/sources.json'));
+assert.deepEqual(figureData.baseline_ce, [fit.addestramento.base.ce, fit.test.base.ce]);
+assert.deepEqual(figureData.bias_distance_ce, [fit.addestramento.b_e_w.ce, fit.test.b_e_w.ce]);
+console.log(`Poster map checks passed: 25 interactive concepts, ${sources} source links, ${figures} figure references; canonical ranking/CI/tracking and calibration losses, related targets, static assets and historical-map link. No writes.`);

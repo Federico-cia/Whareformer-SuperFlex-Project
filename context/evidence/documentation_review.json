@@ -5,7 +5,7 @@
   "maintained_english_guides": 24,
   "retired_duplicate_prose": 149,
   "preserved_original_records_and_interfaces": 21,
-  "words_in_maintained_guides": 8985,
+  "words_in_maintained_guides": 9171,
   "per_document_audit": "context/documentation_audit.csv",
   "historical_source_links_redirected_to_original_snapshot": 4,
   "scientific_code_configuration_figures_data_and_approved_map_snapshots_unchanged": 243,
@@ -25,5 +25,5 @@
   },
   "original_evidence_policy": "Original collaborator reports, machine logs, source-report extracts, packaged data and approved historical comments retain exact contents and original language. They are evidence, not maintained instructions.",
   "main_policy": "Publish the same reviewed documentation on main and pipeline-finale; preserve original code and Git ancestry.",
-  "follow_up": "Expanded attribution, live matcher integration and calibration procedure from verified source and canonical fit summary."
+  "follow_up": "README, method and map explicitly describe Federico contribution, live score correction and scalar calibration. Map has four views and labelled conceptual/data figures."
 }

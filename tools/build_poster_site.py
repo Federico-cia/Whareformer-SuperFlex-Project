@@ -1,5 +1,6 @@
 """Package only the public poster map and its figures for static hosting."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -10,6 +11,7 @@ FIGURES = (
     'scelta_memoria_sviluppo.png', 'protocollo.png',
     'ranking_test.png', 'tracking_test.png',
 )
+MAP_FIGURES = ('view_bank.png', 'matcher_integration.png', 'calibration_loss.png')
 HISTORY = 'https://github.com/Federico-cia/Whareformer-SuperFlex-Project/tree/pipeline-finale/mappa_interattiva'
 
 
@@ -27,6 +29,9 @@ def main():
         if name == 'index.html':
             html = source.read_text(encoding='utf-8')
             html = html.replace('href="../mappa_interattiva/index.html"', f'href="{HISTORY}"')
+            for asset in ('app.js', 'content.js', 'style.css'):
+                version = hashlib.sha256((ROOT / 'mappa_poster' / asset).read_bytes()).hexdigest()[:12]
+                html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
             (map_destination / name).write_text(html, encoding='utf-8', newline='\n')
         else:
             shutil.copyfile(source, map_destination / name)
@@ -34,6 +39,10 @@ def main():
     assets.mkdir(parents=True, exist_ok=True)
     for name in FIGURES:
         shutil.copyfile(ROOT / 'assets' / 'readme' / name, assets / name)
+    map_assets = destination / 'assets' / 'map'
+    map_assets.mkdir(parents=True, exist_ok=True)
+    for name in MAP_FIGURES:
+        shutil.copyfile(ROOT / 'assets' / 'map' / name, map_assets / name)
     (destination / '.nojekyll').write_text('', encoding='utf-8')
     (destination / 'index.html').write_text('''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,7 +52,7 @@ def main():
 <script>location.replace('mappa_poster/index.html'+location.search+location.hash);</script></body></html>
 ''', encoding='utf-8', newline='\n')
     print(json.dumps({'files': len(list(p for p in destination.rglob('*') if p.is_file())),
-                      'figures': len(FIGURES), 'entry': 'index.html'}))
+                      'figures': len(FIGURES) + len(MAP_FIGURES), 'entry': 'index.html'}))
 
 
 if __name__ == '__main__':

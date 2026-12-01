@@ -1,33 +1,377 @@
 const REPO='https://github.com/Federico-cia/Whareformer-SuperFlex-Project/blob/pipeline-finale/';
 const VIEWS={
-method:{label:'CURRENT METHOD',title:'Read - associate - update',description:'Select a process to follow the data. Solid arrows describe the current frame; the dashed loop makes accepted views available to the next frame.',nodes:[
-{id:'inputs',title:'Scene inputs',short:'RGB, masks, cameras',pos:[1,1],text:'RGB frames, VISOR object masks, Depth Anything depth and EPIC-Fields camera information provide the observed geometry.',input:'Precomputed inputs for the evaluated video prefix.',output:'Object pixels, depth estimates and scene camera reference.',limit:'The evaluated run consumes preproduced clouds; it does not validate the full chain from raw RGB.',source:'pipeline/DATI_E_RIPRODUZIONE.md'},
-{id:'cloud',title:'Observed cloud',short:'Aligned DA depth',pos:[2,1],text:'An affine transformation aligns monocular depth to the scene reference: depth_scene ≈ α · depth_DA + β. Valid pixels inside each object mask are backprojected.',input:'Depth, mask, intrinsics and scene alignment.',output:'One partial object point cloud; the final policy uses all valid DA pixels (source).',limit:'Scene units are not certified in metres. A visible surface is a partial observation of the object.',source:'docs/METODO.md'},
-{id:'d2',title:'D2 descriptor',short:'Shape of one view',pos:[3,1],text:'Deterministic farthest-point sampling selects 1,024 points. After centring and RMS-radius normalization, 16,384 sampled point-pair distances are sorted into a descriptor.',input:'A valid cloud with sufficient support.',output:'A normalized geometric descriptor. Descriptor distance is the mean absolute difference between sorted vectors.',limit:'Translation, rotation and absolute scale are removed. Partial visibility can still change the descriptor.',source:'pipeline/memoria_leggera.py'},
-{id:'memory',title:'Previous memory',short:'Separate key views',pos:[1,2],text:'Each track retains a bank of individual view descriptors, with at most one accepted key view every 0.5 s and no forgetting. No ICP registration or cloud fusion is used in this path.',input:'Accepted observations from earlier frames.',output:'A bank that every detection in the current frame can query.',limit:'Admission checks validate geometry and support, not object identity. Incorrect assignments can contaminate memory.',source:'pipeline/memoria_leggera.py'},
-{id:'distance',title:'Geometric comparison',short:'Closest stored view',pos:[2,2],text:'The query is compared with all stored descriptors of a candidate track. Its distance to that track is the minimum over the bank.',input:'Query descriptor and the candidate track’s previous-frame bank.',output:'Distance d and a validity mask m for each available detection–track pair.',limit:'A low distance is geometric compatibility, not a calibrated probability of identity.',source:'pipeline/memoria_leggera.py'},
-{id:'logits',title:'Frozen Whareformer',short:'Appearance + position',pos:[3,2],text:'The pretrained tracker provides association logits using its original appearance and position inputs. Its neural network weights remain fixed.',input:'Whareformer features and causal tracker state.',output:'Baseline logits z, including the new-track candidate.',limit:'Geometry enters through an external score correction; it is not a newly learned input to the matcher.',source:'pipeline/sections/tracking.py'},
-{id:'update',title:'Publish accepted views',short:'Available at t + 1',pos:[1,3],text:'After assignment, accepted descriptors update their assigned tracks, subject to the configured publication gate. They can be used from the next frame onward.',input:'Current descriptors and the assignments just produced.',output:'Memory for the next frame; no same-frame write is visible to another detection.',limit:'Diagnostic replay follows W0 associations. Active corrected tracking follows its own predictions; the two memory trajectories can diverge.',source:'pipeline/memoria_leggera.py'},
-{id:'assignment',title:'Track assignment',short:'Causal identities',pos:[2,3],text:'The tracker associates detections using the corrected scores and its existing assignment procedure. This produces the track identities used for subsequent memory updates.',input:'Corrected logits and the current tracker state.',output:'Predicted object tracks and the assignments for memory update.',limit:'Better geometric ranking alone does not establish better identities after feedback through the tracker.',source:'pipeline/sections/tracking.py'},
-{id:'correction',title:'External correction',short:'z′ = z + m · (b − w · d)',pos:[3,3],text:'Development data fit b = −0.619513 and w = 14.661816. The correction combines geometric distance with the frozen tracker’s logits.',input:'Baseline logits z, valid-pair mask m and geometric distance d.',output:'Corrected association logits z′. New-track and unavailable-geometry pairs receive no direct correction.',limit:'A separately fitted bias-only comparator uses b = −1.046264. It does not isolate w at a fixed bias.',source:'pipeline/sections/correzione.py'}
-],edges:[['inputs','cloud','Backproject'],['cloud','d2','Describe'],['d2','distance','Query'],['memory','distance','Read bank'],['distance','correction','d and m'],['logits','correction','Baseline z'],['correction','assignment','Corrected z′'],['assignment','update','Assigned track'],['update','memory','Next frame',true]]},
-history:{label:'DEVELOPMENT HISTORY',title:'From fused shape to separate views',description:'Ten designs document the changing representation. Select a stage for its rationale and evidence; these stages are not a controlled factorial study.',nodes:[
-{id:'h1',title:'Two-view SuperFlex FIFO',short:'Historical pilot',status:'01 - HISTORICAL',text:'Keep the two most recent SuperFlex meshes for each oracle-associated track and take their minimum D2 distance.',input:'Single-observation reconstructions with oracle associations.',output:'An initial calibration pilot on 66 examples.',limit:'This pilot does not establish performance under predicted associations.',image:'superflex_tagliere_poster.png',caption:'Single-view chopping-board example, frame 3,608. Reconstruction illustration, not an accuracy measurement.'},
-{id:'h2',title:'Single persistent shape',short:'Learned admission',status:'02 - PROTOTYPE',text:'Register new observations, verify whether they can enter memory, and accumulate weighted points into one shape.',input:'Registered observations and an admission model.',output:'An implemented persistent-shape prototype.',limit:'Admission reliability on real video remained unvalidated.'},
-{id:'h3',title:'Position states - option A',short:'Historical map',status:'03 - DISCONTINUED',text:'Separate position states, reprojection checks and a persistent object shape aimed to handle changes of location.',output:'A more elaborate state and verification architecture.',limit:'Architectural complexity and difficult error recovery motivated the move to a simpler representation.'},
-{id:'h4',title:'Fused point memory',short:'Registration + point weights',status:'04 - DEVELOPMENT',text:'Object-centred points combine camera-pose initialization, ICP/global registration and DenStream-style point weights.',output:'An accumulated shape for geometric comparison.',limit:'Motion could leave persistent confirmed duplicates. A fused shape can also be poorly matched to a partial query.',image:'fusione_tagliere.png',caption:'Same chopping board, frame and update across four saved memories. Cleaner surfaces do not by themselves establish better association.'},
-{id:'h5',title:'Visibility-aware memory',short:'Depth and mask variants',status:'05 - DIAGNOSTIC',text:'Visibility-aware variants count observed versus expected surface support, using depth or mask evidence.',output:'Reconstruction diagnostics for persistent point memories.',limit:'These diagnostics were not retained in the final association path.'},
-{id:'h6',title:'Confirmation and forgetting',short:'Decay, caps and clocks',status:'06 - DEVELOPMENT',text:'Variants changed confirmation delay, decay, weight caps, object-frame clocks, global-registration threshold and top50 point output.',output:'Some variants reduced persistent duplicates; separate descriptors ranked better overall on development data.',limit:'Other fused variants were not recomputed under the corrected object-return definition.',extra:'<table><tr><th>Initial replay output</th><th>Overall top-1</th></tr><tr><td>Latest / bank / fused reference</td><td>90.6 / 76.4 / 46.7%</td></tr><tr><td>Object clock y = 60 / 180 / 360</td><td>55.1 / 39.7 / 45.7%</td></tr><tr><td>τ = 0.95 / confirmation 3 s</td><td>53.3 / 48.4%</td></tr><tr><td>top50</td><td>47.9%</td></tr><tr><td>3 s + cap 30 + λ = 0.01/s</td><td>44.9%</td></tr><tr><td>3 s + λ = 0.03/s</td><td>44.4%</td></tr></table><p>7,176 common eligible detections; 7,088 followed a target-track observation within 2 s. These aggregate results mainly measure continuity. The extended replay also tested τ = 0.95 + y = 60.</p>'},
-{id:'h7',title:'Latest view',short:'Continuity reference',status:'07 - COMPARATOR',text:'Represent each track only by the descriptor of its most recent observation.',output:'A strong reference for immediate continuity, but weaker geometric ranking on eligible returns.',limit:'Development and test results refer to different samples and must be kept separate.'},
-{id:'h8',title:'View bank',short:'Selected final memory',status:'08 - SELECTED ON DEVELOPMENT',text:'Store separate key-view descriptors and use the minimum query distance. Keep at most one accepted key view every 0.5 s, without forgetting.',output:'On 89 corrected development returns: bank 38.2%, latest 23.6%, fused memory 11.2%. This motivated selection before the temporal test.',limit:'After development inspection, return was corrected from track absence to annotation-name absence across all tracks.',image:'scelta_memoria_sviluppo.png',caption:'Development selection evidence. Historical intervals resample cases, unlike the stretch bootstrap used for the final test.'},
-{id:'h9',title:'Bank + latest view',short:'Ablation',status:'09 - COMPARATOR',text:'Take the minimum distance over the bank and the most recent descriptor, including observations not admitted as key views.',output:'On the final eligible returns, 46/99, matching the bank’s observed aggregate.',limit:'Equal aggregate accuracy does not establish equivalence. No retrospective selection on the test was made.'},
-{id:'h10',title:'Descriptor forgetting',short:'FeatureDenStream proposal',status:'10 - NOT ADOPTED',text:'A proposed FeatureDenStream variant would cluster or forget D2 descriptors in feature space.',output:'A proposed direction, not an evaluated final memory.',limit:'Forgetting could discard old views needed after long absences. No final result is claimed.'}
-].map(n=>({...n,source:'README.md#memory-development'})),edges:[]},
-results:{label:'FINAL TEMPORAL TEST',title:'Ranking evidence and tracking behaviour',description:'The same geometric memory is examined in two roles: diagnostic candidate ranking under W0 and active score correction with its own assignment feedback.',nodes:[
-{id:'r1',title:'Protocol and coverage',short:'One video, temporal split',text:'Memory selection uses blocks 0–55; calibration uses blocks 0–118. Test blocks 119–192 cover frames 52,741–87,915, retaining earlier tracker history.',output:'Test: 11,953 annotated frames and 38,015 observations. Ranking is eligible for 30,519/38,015 (80.28%). Prefix cloud availability is 95,799/99,209 (96.56%).',limit:'P01_01 was used to train Whareformer. This temporal test does not establish generalization to unseen videos. The processed prefix is not the full video.',image:'protocollo.png',caption:'Development and temporal test have distinct roles; network weights remain frozen.',source:'pipeline/PROTOCOLLO_VALUTAZIONE.md'},
-{id:'r2',title:'Eligible object returns',short:'46/99 versus 21/99',text:'A return requires the annotation name to have been absent across all tracks for more than 2 s, and its target to be among at least two candidates with valid geometry. The three memories use identical eligible detections, candidates and targets.',output:'99 eligible detections in 31 stretches; uniform-candidate chance ≈ 2.6%.',limit:'Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; their possible inclusion cannot be quantified from the available extract.',extra:'<table><tr><th>Memory</th><th>Top-1</th><th>95% CI</th></tr><tr><td>View bank</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr><tr><td>Latest view</td><td>21/99 = 21.2%</td><td>12.1–31.7%</td></tr><tr><td>Bank + latest</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr></table>',image:'ranking_test.png',caption:'2,000 stretch-level bootstrap samples. No paired confidence interval for the bank–latest difference is available.',source:'results/final/RESULTS.md'},
-{id:'r3',title:'Continuity versus return',short:'Different questions',text:'Across all 30,519 eligible test detections, top-1 is 46.48% for the bank, 54.9% for latest view and 50.4% for bank + latest.',output:'The bank is better on the defined return subset; latest view is better on the aggregate dominated by continuity.',limit:'Eligible returns are only 99/30,519 cases. Beyond 60 s the bank retrieves 7/26 targets, so long-absence performance remains limited.',source:'results/final/RESULTS.md'},
-{id:'r4',title:'Active tracking',short:'IDF1 decreases',text:'The fitted geometric correction does not improve the baseline on the evaluated test. Geometry ranking and tracking quality must therefore be reported separately.',extra:'<table><tr><th>Tracker</th><th>IDF1</th><th>mPCL</th></tr><tr><td>W0</td><td>73.12%</td><td>56.47%</td></tr><tr><td>Refitted bias only</td><td>71.07%</td><td>57.67%</td></tr><tr><td>Bias + D2</td><td>68.68%</td><td>55.84%</td></tr></table>',output:'Bias + D2 changes IDF1 by −4.44 percentage points and mPCL by −0.63 points relative to W0.',limit:'No tracking confidence intervals are available. mPCL restricts anchors and targets to test while retaining history; 117/145 timescales have support, the others contribute zero.',image:'tracking_test.png',caption:'Independent bias refitting prevents interpretation as an ablation of distance at fixed bias.',source:'results/final/RESULTS.md'},
-{id:'r5',title:'Interpretation and limits',short:'What remains open',text:'The data support geometric memory as useful evidence for a restricted association diagnostic. They do not demonstrate improved tracking or a causal explanation for the observed tracking loss.',output:'Future integration could test learned combination of appearance, position and geometry, with independent videos and a stronger evaluation of identity.',limit:'Single video prefix; name-based identities; incomplete extract of external JSONL products; no raw-RGB end-to-end rerun. Future training is a proposal, not a completed experiment.',source:'results/final/provenance.json'}
-],edges:[]}
+  "method": {
+    "nodes": [
+      {
+        "id": "cloud",
+        "title": "Observed object cloud",
+        "text": "Align Depth Anything estimates to the EPIC-Fields scene with depth_scene ≈ α · depth_DA + β, then backproject valid object-mask pixels.",
+        "output": "One partial cloud per observation. The final source policy uses all valid DA pixels.",
+        "limit": "Scene units are not certified in metres. The evaluated run reuses preproduced clouds; it does not validate the full chain from RGB.",
+        "source": "docs/METODO.md#representation",
+        "input": "RGB observations, VISOR masks, estimated depth and camera geometry."
+      },
+      {
+        "id": "d2",
+        "title": "D2 view descriptor",
+        "text": "Select 1,024 points by deterministic farthest-point sampling, centre them and normalize their RMS radius. Sort 16,384 sampled point-pair distances.",
+        "output": "A vector describing the visible shape. Two views are compared by mean absolute difference between their sorted vectors.",
+        "limit": "Translation, rotation and absolute scale are removed; partial visibility can still change the descriptor.",
+        "source": "docs/METODO.md#representation"
+      },
+      {
+        "id": "memory",
+        "title": "Previous-frame view bank",
+        "text": "Each track stores descriptors of separate accepted observations: at most one key view every 0.5 s, without forgetting. Every query in frame t reads only earlier memory.",
+        "output": "A track can match an older visible surface rather than only its most recent observation.",
+        "limit": "Admission checks cloud validity and support, not identity. Wrong assignments can contaminate the bank; there is no fusion or ICP in this final path.",
+        "source": "docs/METODO.md#representation",
+        "image": "view_bank.png",
+        "imageFolder": "map",
+        "caption": "Conceptual bank comparison; no experimental distances or object identities are depicted.",
+        "related": [
+          [
+            "history",
+            "h8",
+            "Why we selected this memory →"
+          ],
+          [
+            "calibration",
+            "c1",
+            "How its distances enter calibration →"
+          ]
+        ]
+      },
+      {
+        "id": "distance",
+        "title": "Minimum distance to each track",
+        "text": "For each candidate track, compare the current D2 descriptor with all stored views and retain the minimum distance.",
+        "output": "Distance d and validity mask m aligned with the actual candidate track IDs and detection keys used by Whareformer.",
+        "limit": "Geometric compatibility is not an identity probability. Bank size and similar partial surfaces affect the minimum.",
+        "source": "docs/METODO.md#causal-integration",
+        "related": [
+          [
+            "results",
+            "r2",
+            "Test the geometric ranking →"
+          ]
+        ]
+      },
+      {
+        "id": "correction",
+        "title": "Federico's score correction",
+        "text": "Federico contributed the calibrated additive correction. The group applies it through an inference-time adapter around the frozen matcher, before its original softmax and assignment.",
+        "output": "Corrected logits enter the original assignment procedure. Bias b shifts valid existing-track scores; nonnegative w penalizes geometric distance.",
+        "limit": "New Track and unavailable-geometry pairs receive no direct correction. The coefficients are fitted on development data, not updated during test.",
+        "source": "docs/METODO.md#causal-integration",
+        "input": "Original logits z, aligned geometric distances d, validity mask m and fixed coefficients b,w.",
+        "extra": "<pre class=\"formula\">z′ = z + m · (b − w · d)</pre>",
+        "image": "matcher_integration.png",
+        "imageFolder": "map",
+        "caption": "The correction replaces model-output logits; the original softmax and assignment are reused.",
+        "related": [
+          [
+            "calibration",
+            "c2",
+            "How b and w are fitted →"
+          ],
+          [
+            "calibration",
+            "c4",
+            "Federico's contribution and the final system →"
+          ],
+          [
+            "results",
+            "r4",
+            "What happened to tracking →"
+          ]
+        ]
+      },
+      {
+        "id": "update",
+        "title": "Update the bank after assignment",
+        "text": "Use the predicted assignments to update accepted track views, subject to the configured publication gate. Updated descriptors become visible at t + 1.",
+        "output": "A causal loop: score with earlier memory, assign, then publish. No detection reads another detection’s same-frame update.",
+        "limit": "Diagnostic replay follows W0 assignments; active correction follows its own predictions. Their memory trajectories can diverge.",
+        "source": "pipeline/sections/tracking.py",
+        "related": [
+          [
+            "method",
+            "memory",
+            "Return to the previous-frame bank →"
+          ],
+          [
+            "results",
+            "r4",
+            "Evaluate assignment feedback →"
+          ]
+        ]
+      }
+    ]
+  },
+  "history": {
+    "nodes": [
+      {
+        "id": "h1",
+        "title": "Federico's two-view SuperFlex pilot",
+        "text": "Federico’s pilot compared each query with the two latest earlier SuperFlex views of an oracle-associated track, using minimum D2 distance.",
+        "input": "Single-observation reconstructions with oracle associations.",
+        "output": "66 exported examples, split chronologically into 53 training and 13 validation rows, supported the original b,w calibration reference.",
+        "limit": "Oracle associations determine the candidate memory; this does not demonstrate performance with erroneous predicted assignments.",
+        "image": "superflex_tagliere_poster.png",
+        "caption": "Single-view chopping-board example, frame 3,608. Reconstruction illustration, not an accuracy measurement.",
+        "source": "contributi/federico_calibrazione_bw_20261128/LEGGIMI.md",
+        "related": [
+          [
+            "calibration",
+            "c4",
+            "How the pilot became the final integration →"
+          ]
+        ]
+      },
+      {
+        "id": "h2",
+        "title": "Single shape with learned admission - prototype",
+        "text": "Register new observations, verify whether they can enter memory, and accumulate weighted points into one shape.",
+        "input": "Registered observations and an admission model.",
+        "output": "An implemented persistent-shape prototype.",
+        "limit": "Admission reliability on real video remained unvalidated.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h3",
+        "title": "Position-state memory - discontinued",
+        "text": "Separate position states, reprojection checks and a persistent object shape aimed to handle changes of location.",
+        "output": "A more elaborate state and verification architecture.",
+        "limit": "Architectural complexity and difficult error recovery motivated the move to a simpler representation.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h4",
+        "title": "Fused point memory",
+        "text": "Object-centred points combine camera-pose initialization, ICP/global registration and DenStream-style point weights.",
+        "output": "An accumulated shape for geometric comparison.",
+        "limit": "Motion could leave persistent confirmed duplicates. A fused shape can also be poorly matched to a partial query.",
+        "image": "fusione_tagliere.png",
+        "caption": "Same chopping board, frame and update across four saved memories. Cleaner surfaces do not by themselves establish better association.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h5",
+        "title": "Visibility-aware memory - diagnostic",
+        "text": "Visibility-aware variants count observed versus expected surface support, using depth or mask evidence.",
+        "output": "Reconstruction diagnostics for persistent point memories.",
+        "limit": "These diagnostics were not retained in the final association path.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h6",
+        "title": "Confirmation and forgetting variants",
+        "text": "Variants changed confirmation delay, decay, weight caps, object-frame clocks, global-registration threshold and top50 point output.",
+        "output": "Some variants reduced persistent duplicates; separate descriptors ranked better overall on development data.",
+        "limit": "Other fused variants were not recomputed under the corrected object-return definition.",
+        "extra": "<details><summary>All initial comparison outputs</summary><table><tr><th>Initial replay output</th><th>Overall top-1</th></tr><tr><td>Latest / bank / fused reference</td><td>90.6 / 76.4 / 46.7%</td></tr><tr><td>Object clock y = 60 / 180 / 360</td><td>55.1 / 39.7 / 45.7%</td></tr><tr><td>τ = 0.95 / confirmation 3 s</td><td>53.3 / 48.4%</td></tr><tr><td>top50</td><td>47.9%</td></tr><tr><td>3 s + cap 30 + λ = 0.01/s</td><td>44.9%</td></tr><tr><td>3 s + λ = 0.03/s</td><td>44.4%</td></tr></table><p>7,176 common eligible detections; 7,088 followed a target-track observation within 2 s. These aggregate results mainly measure continuity. The extended replay also tested τ = 0.95 + y = 60.</p></details>",
+        "source": "docs/STORIA_E_PROVENIENZA.md#evidence-behind-selection"
+      },
+      {
+        "id": "h7",
+        "title": "Latest view - comparator",
+        "text": "Represent each track only by the descriptor of its most recent observation.",
+        "output": "A strong reference for immediate continuity, but weaker geometric ranking on eligible returns.",
+        "limit": "Development and test results refer to different samples and must be kept separate.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h8",
+        "title": "View bank - selected",
+        "text": "Store separate key-view descriptors and use the minimum query distance. Keep at most one accepted key view every 0.5 s, without forgetting.",
+        "output": "On 89 corrected development returns: bank 38.2%, latest 23.6%, fused memory 11.2%. This motivated selection before the temporal test.",
+        "limit": "After development inspection, return was corrected from track absence to annotation-name absence across all tracks.",
+        "image": "scelta_memoria_sviluppo.png",
+        "caption": "Development selection evidence. Historical intervals resample cases, unlike the stretch bootstrap used for the final test.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs",
+        "related": [
+          [
+            "method",
+            "memory",
+            "Locate the selected memory →"
+          ],
+          [
+            "calibration",
+            "c1",
+            "Fit calibration on its development export →"
+          ]
+        ]
+      },
+      {
+        "id": "h9",
+        "title": "Bank + latest - ablation",
+        "text": "Take the minimum distance over the bank and the most recent descriptor, including observations not admitted as key views.",
+        "output": "On the final eligible returns, 46/99, matching the bank’s observed aggregate.",
+        "limit": "Equal aggregate accuracy does not establish equivalence. No retrospective selection on the test was made.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      },
+      {
+        "id": "h10",
+        "title": "Descriptor forgetting - not adopted",
+        "text": "A proposed FeatureDenStream variant would cluster or forget D2 descriptors in feature space.",
+        "output": "A proposed direction, not an evaluated final memory.",
+        "limit": "Forgetting could discard old views needed after long absences. No final result is claimed.",
+        "source": "docs/STORIA_E_PROVENIENZA.md#memory-designs"
+      }
+    ]
+  },
+  "calibration": {
+    "nodes": [
+      {
+        "id": "c1",
+        "title": "Construct development targets",
+        "text": "Export W0 (uncorrected Whareformer) logits, candidate IDs, view-bank distances and geometry masks. Include a detection only when it has a valid distance and an annotation-name-to-track match.",
+        "output": "54,389 development rows, including 940 New Track targets. The target is the matched candidate when present; otherwise it is New Track.",
+        "limit": "Fit matching uses development frames before 52,741 only. Annotation names are identity proxies, not independent physical-instance labels.",
+        "source": "docs/METODO.md#calibration-data-and-objective",
+        "related": [
+          [
+            "calibration",
+            "c2",
+            "Fit the two coefficients →"
+          ],
+          [
+            "method",
+            "distance",
+            "Locate the distance export →"
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "title": "Fit bias and distance weight",
+        "text": "Learn only b and w; keep the neural networks frozen. L-BFGS-B starts at zero and minimizes corrected-softmax cross-entropy with L2 coefficient 0.001 and w ≥ 0.",
+        "output": "Final b = −0.619513 and w = 14.661816. A separate bias-only fit gives b = −1.046264; it is not an ablation at fixed bias.",
+        "limit": "The optimized weight is u = w · s, with s the median positive development distance. Regularization acts on b² + u², not unscaled w².",
+        "source": "docs/METODO.md#calibration-data-and-objective",
+        "extra": "<pre class=\"formula\">mean[−log softmax(z′)[target]]\n+ 0.001 · (b² + u²)\nu = w · s;  w ≥ 0</pre>",
+        "related": [
+          [
+            "calibration",
+            "c3",
+            "Check development and test loss →"
+          ],
+          [
+            "method",
+            "correction",
+            "Use fixed coefficients in the matcher →"
+          ]
+        ]
+      },
+      {
+        "id": "c3",
+        "title": "Evaluate without refitting",
+        "text": "Freeze the development-fitted coefficients. Separately matched test targets are used only for retrospective diagnostics, never for fitting or online tracker decisions.",
+        "output": "Development cross-entropy decreases, while test cross-entropy does not. Active tracking is evaluated separately because its assignments feed back into memory.",
+        "limit": "These rows use fixed W0 candidates. Their eligibility includes New Track targets and differs from the 30,519-observation ranking cohort.",
+        "source": "results/final/raw/p01_01_finale/correzione/correzione.json",
+        "image": "calibration_loss.png",
+        "imageFolder": "map",
+        "caption": "Canonical fixed-W0 calibration losses, not active tracking metrics. Lower cross-entropy is better.",
+        "related": [
+          [
+            "results",
+            "r4",
+            "Compare active tracking results →"
+          ],
+          [
+            "results",
+            "r1",
+            "Read the temporal-test protocol →"
+          ]
+        ],
+        "extra": "<table><tr><th>Fixed W0 rows</th><th>n</th><th>Baseline CE</th><th>Bias + D2 CE</th></tr><tr><td>Development</td><td>54,389</td><td>0.4355</td><td>0.4136</td></tr><tr><td>Test</td><td>30,701</td><td>1.1120</td><td>1.1136</td></tr></table>"
+      },
+      {
+        "id": "c4",
+        "title": "Federico's pilot and the final refit",
+        "text": "Federico linked Whareformer observations to geometry and developed the calibrated score-correction approach. Keeping this external interface allowed shape evidence to be tested without retraining the matcher.",
+        "output": "The group replaced the pilot’s two-view SuperFlex representation with the selected DA view bank, built new W0 development examples and refitted the supplied fit/ce estimator for causal tracking.",
+        "limit": "The supplied estimator was reconstructed after the original pilot. Its original row-construction program and original environment were not supplied.",
+        "source": "contributi/federico_calibrazione_bw_20261128/LEGGIMI.md",
+        "related": [
+          [
+            "history",
+            "h1",
+            "Read the original pilot →"
+          ],
+          [
+            "method",
+            "correction",
+            "Locate the final integration →"
+          ]
+        ]
+      }
+    ]
+  },
+  "results": {
+    "nodes": [
+      {
+        "id": "r1",
+        "title": "Protocol and coverage",
+        "text": "Memory selection uses blocks 0–55; calibration uses blocks 0–118. Test blocks 119–192 cover frames 52,741–87,915, retaining earlier tracker history.",
+        "output": "Test: 11,953 annotated frames and 38,015 observations. Ranking is eligible for 30,519/38,015 (80.28%). Prefix cloud availability is 95,799/99,209 (96.56%).",
+        "limit": "P01_01 was used to train Whareformer. This temporal test does not establish generalization to unseen videos. The processed prefix is not the full video.",
+        "image": "protocollo.png",
+        "caption": "Development and temporal test have distinct roles; network weights remain frozen.",
+        "source": "pipeline/PROTOCOLLO_VALUTAZIONE.md"
+      },
+      {
+        "id": "r2",
+        "title": "Eligible object returns",
+        "text": "A return requires the annotation name to have been absent across all tracks for more than 2 s, and its target to be among at least two candidates with valid geometry. The three memories use identical eligible detections, candidates and targets.",
+        "output": "99 eligible detections in 31 stretches; uniform-candidate chance ≈ 2.6%.",
+        "limit": "Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; their possible inclusion cannot be quantified from the available extract.",
+        "extra": "<table><tr><th>Memory</th><th>Top-1</th><th>95% CI</th></tr><tr><td>View bank</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr><tr><td>Latest view</td><td>21/99 = 21.2%</td><td>12.1–31.7%</td></tr><tr><td>Bank + latest</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr></table>",
+        "image": "ranking_test.png",
+        "caption": "2,000 stretch-level bootstrap samples. No paired confidence interval for the bank–latest difference is available.",
+        "source": "results/final/RESULTS.md"
+      },
+      {
+        "id": "r3",
+        "title": "Continuity versus return",
+        "text": "Across all 30,519 eligible test detections, top-1 is 46.48% for the bank, 54.9% for latest view and 50.4% for bank + latest.",
+        "output": "The bank is better on the defined return subset; latest view is better on the aggregate dominated by continuity.",
+        "limit": "Eligible returns are only 99/30,519 cases. Beyond 60 s the bank retrieves 7/26 targets, so long-absence performance remains limited.",
+        "source": "results/final/RESULTS.md"
+      },
+      {
+        "id": "r4",
+        "title": "Active tracking",
+        "text": "The independently fitted bias and bias+D2 corrections are applied before Whareformer assignment. The distance correction does not improve the baseline on this temporal test.",
+        "extra": "<table><tr><th>Tracker</th><th>IDF1</th><th>mPCL</th></tr><tr><td>W0</td><td>73.12%</td><td>56.47%</td></tr><tr><td>Refitted bias only</td><td>71.07%</td><td>57.67%</td></tr><tr><td>Bias + D2</td><td>68.68%</td><td>55.84%</td></tr></table>",
+        "output": "Bias + D2 changes IDF1 by −4.44 percentage points and mPCL by −0.63 points relative to W0.",
+        "limit": "No tracking confidence intervals are available. mPCL restricts anchors and targets to test while retaining history; 117/145 timescales have support, the others contribute zero.",
+        "image": "tracking_test.png",
+        "caption": "Independent bias refitting prevents interpretation as an ablation of distance at fixed bias.",
+        "source": "results/final/RESULTS.md",
+        "related": [
+          [
+            "method",
+            "correction",
+            "Locate the live score correction →"
+          ],
+          [
+            "calibration",
+            "c3",
+            "Compare offline calibration loss →"
+          ]
+        ]
+      },
+      {
+        "id": "r5",
+        "title": "Interpretation and limits",
+        "text": "Shape memory provides evidence for conditional candidate ranking, but the tested integration reduces tracking IDF1. No causal mechanism for that loss has been established.",
+        "output": "Future integration could test learned combination of appearance, position and geometry, with independent videos and a stronger evaluation of identity.",
+        "limit": "Single video prefix; name-based identities; incomplete extract of external JSONL products; no raw-RGB end-to-end rerun. Future training is a proposal, not a completed experiment.",
+        "source": "results/final/provenance.json"
+      }
+    ]
+  }
 };

@@ -20,3 +20,5 @@ python assets/readme/genera_figure.py
 ```
 
 Requires NumPy, Matplotlib and Times New Roman. Final metrics come from `results/final/raw/`, with shared ranking-sample verification; development values and snapshots come from [figure inputs](../../results/readme_20261130/README.md). No predictions or confidence intervals are recomputed. [Style reference](STILE_POSTER.json).
+
+The map adds two conceptual diagrams, `assets/map/view_bank` and `matcher_integration`, and a canonical-data plot, `calibration_loss`. Their SVG/PNG sources and `sources.json` distinguish illustration from measurement. `assets/map/render_figures.py` regenerates the SVGs and loss plot; diagram PNGs are rasterized from the SVGs. No model or calibration is rerun.
