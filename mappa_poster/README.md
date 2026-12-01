@@ -8,10 +8,10 @@ The map separates static, original Whareformer components from our interactive g
 |---|---|
 | What we added | Six concepts explaining the causal memory and integration |
 | How the design changed | Ten designs grouped into reconstruction, fused points and separate views |
-| How b and w are fitted | Development targets, scalar optimization, fixed-coefficient test and Federico's pilot |
+| How b and w are fitted | Development targets, scalar optimization, fixed-coefficient test and the initial pilot |
 | What we learned | Conditional geometric ranking, active tracking and their limits |
 
-The opening explanation attributes memory/geometry to Marco and the observation linkage/calibration approach to Federico, with the final causal integration described as group work. Select coloured blocks, previous/next controls or contextual links. Figures enlarge, close with Escape and can open at full resolution. Concept URLs such as `index.html#method/memory` and `index.html#calibration/c2` can be shared directly.
+The opening explanation connects cloud production, view memory and calibrated association as parts of one system. Select coloured blocks, previous/next controls or contextual links. Figures enlarge, close with Escape and can open at full resolution. Concept URLs such as `index.html#method/memory` and `index.html#calibration/c2` can be shared directly.
 
 For offline use, clone the repository and open `index.html`, keeping `assets/readme/` in place. GitHub source/evidence links require internet access; the local map itself needs no server. The [canonical results](../results/final/RESULTS.md) remain authoritative.
 

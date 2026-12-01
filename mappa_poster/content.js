@@ -59,8 +59,8 @@ const VIEWS={
       },
       {
         "id": "correction",
-        "title": "Federico's score correction",
-        "text": "Federico contributed the calibrated additive correction. The group applies it through an inference-time adapter around the frozen matcher, before its original softmax and assignment.",
+        "title": "Calibrated score correction",
+        "text": "The calibrated additive correction enters through an inference-time adapter around the frozen matcher, before its original softmax and assignment.",
         "output": "Corrected logits enter the original assignment procedure. Bias b shifts valid existing-track scores; nonnegative w penalizes geometric distance.",
         "limit": "New Track and unavailable-geometry pairs receive no direct correction. The coefficients are fitted on development data, not updated during test.",
         "source": "docs/METODO.md#causal-integration",
@@ -78,7 +78,7 @@ const VIEWS={
           [
             "calibration",
             "c4",
-            "Federico's contribution and the final system →"
+            "From the pilot to the final system →"
           ],
           [
             "results",
@@ -113,8 +113,8 @@ const VIEWS={
     "nodes": [
       {
         "id": "h1",
-        "title": "Federico's two-view SuperFlex pilot",
-        "text": "Federico’s pilot compared each query with the two latest earlier SuperFlex views of an oracle-associated track, using minimum D2 distance.",
+        "title": "Two-view SuperFlex pilot",
+        "text": "The pilot compared each query with the two latest earlier SuperFlex views of an oracle-associated track, using minimum D2 distance.",
         "input": "Single-observation reconstructions with oracle associations.",
         "output": "66 exported examples, split chronologically into 53 training and 13 validation rows, supported the original b,w calibration reference.",
         "limit": "Oracle associations determine the candidate memory; this does not demonstrate performance with erroneous predicted assignments.",
@@ -290,9 +290,9 @@ const VIEWS={
       },
       {
         "id": "c4",
-        "title": "Federico's pilot and the final refit",
-        "text": "Federico linked Whareformer observations to geometry and developed the calibrated score-correction approach. Keeping this external interface allowed shape evidence to be tested without retraining the matcher.",
-        "output": "The group replaced the pilot’s two-view SuperFlex representation with the selected DA view bank, built new W0 development examples and refitted the supplied fit/ce estimator for causal tracking.",
+        "title": "Initial pilot and final refit",
+        "text": "The initial integration linked Whareformer observations to geometry through calibrated score correction. This external interface allowed shape evidence to be tested without retraining the matcher.",
+        "output": "The final system replaced the pilot’s two-view SuperFlex representation with the selected DA view bank, built new W0 development examples and refitted the supplied fit/ce estimator for causal tracking.",
         "limit": "The supplied estimator was reconstructed after the original pilot. Its original row-construction program and original environment were not supplied.",
         "source": "contributi/federico_calibrazione_bw_20261128/LEGGIMI.md",
         "related": [

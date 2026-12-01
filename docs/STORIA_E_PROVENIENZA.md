@@ -41,7 +41,7 @@ Final results show useful return ranking but poorer tracking with the tested sco
 
 ## Contributions and records
 
-Marco developed geometric memory and P01_01 production/analysis. Federico contributed Whareformer integration and the calibration estimator. [Calibration provenance](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) distinguishes supplied reconstructed code from the missing original row-construction program and environment. Original author reports and numerical records remain unchanged.
+The project combines geometric memory, P01_01 production and analysis, Whareformer integration and a calibration estimator. [Calibration provenance](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md) distinguishes supplied reconstructed code from the missing original row-construction program and environment. Original author reports and numerical records remain unchanged.
 
 The final lightweight route excludes MoGE and SuperFlex inference, but these methods remain part of the development history. Earlier `common` pixels and final DA `source` pixels are different preprocessing policies; their results are not silently pooled.
 

@@ -25,11 +25,11 @@ z′ = z + m · (b − w · d)
 
 Diagnostic replay follows W0 assignments. Active correction follows its own predictions, which affect future memory. Every detection reads the memory preceding its frame; accepted updates become visible only afterwards.
 
-## From Federico's pilot to the final integration
+## From the initial pilot to the final integration
 
-Federico's earlier work linked Whareformer observations to geometry and developed the calibrated additive correction. His oracle-associated pilot compared each query with the two latest earlier SuperFlex views. Its 66 exported rows used a chronological 53/13 fit/validation split. This established the calibration reference, not the final bank or a demonstration under erroneous predicted associations.
+The initial integration linked Whareformer observations to geometry through calibrated additive correction. The oracle-associated pilot compared each query with the two latest earlier SuperFlex views. Its 66 exported rows used a chronological 53/13 fit/validation split. This established the calibration reference, not the final bank or a demonstration under erroneous predicted associations.
 
-The final system replaces that geometric representation with the development-selected DA view bank, constructs examples from its W0 replay and refits the same supplied `fit`/`ce` estimator. It then applies the fitted correction in the live causal loop. The memory representation, calibration-data construction and active feedback are distinct parts of the group integration. [Estimator attribution and missing original-source details](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
+The final system replaces that geometric representation with the development-selected DA view bank, constructs examples from its W0 replay and refits the same supplied `fit`/`ce` estimator. It then applies the fitted correction in the live causal loop. The memory representation, calibration-data construction and active feedback are distinct parts of the final integration. [Estimator provenance and missing original-source details](../contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
 
 ## Calibration data and objective
 

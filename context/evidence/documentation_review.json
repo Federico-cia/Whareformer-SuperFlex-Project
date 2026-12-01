@@ -25,5 +25,5 @@
   },
   "original_evidence_policy": "Original collaborator reports, machine logs, source-report extracts, packaged data and approved historical comments retain exact contents and original language. They are evidence, not maintained instructions.",
   "main_policy": "Publish the same reviewed documentation on main and pipeline-finale; preserve original code and Git ancestry.",
-  "follow_up": "README, method and map explicitly describe Federico contribution, live score correction and scalar calibration. Map has four views and labelled conceptual/data figures."
+  "follow_up": "README, method and map explicitly describe the project integration, live score correction and scalar calibration. Map has four views and labelled conceptual/data figures."
 }

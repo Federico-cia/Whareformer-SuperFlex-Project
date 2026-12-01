@@ -40,7 +40,7 @@ Every detection in frame `t` reads the memory available before that frame. Accep
 
 ### Whareformer integration and calibration
 
-Federico contributed the initial observation-to-geometry linkage and calibrated score-correction approach. His pilot used two recent SuperFlex views per oracle-associated track, with 66 exported examples split chronologically into 53 training and 13 validation rows. The final pipeline reuses his supplied `fit` and `ce` functions, but refits them on the selected DA view bank; the pilot rows are not final training or test data. [Contribution and provenance](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
+The initial integration linked observations to geometry through calibrated score correction. The pilot used two recent SuperFlex views per oracle-associated track, with 66 exported examples split chronologically into 53 training and 13 validation rows. The final pipeline reuses the supplied `fit` and `ce` functions, but refits them on the selected DA view bank; the pilot rows are not final training or test data. [Estimator provenance](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md).
 
 Geometry enters **before Whareformer's original softmax and assignment**, through an inference-time adapter around the frozen matcher. Detection keys and actual candidate track IDs align the geometric-distance matrix with the original logits. This changes association scores during tracking, rather than relabelling completed tracks afterwards:
 
@@ -270,4 +270,4 @@ The [historical interactive map](mappa_interattiva/README.md) represents option 
 - [SuperFlex: Deformable Superquadrics for Point Cloud Decomposition](https://superflex3d.github.io/) - reconstruction approach explored during development.
 - [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2), [EPIC-KITCHENS](https://epic-kitchens.github.io/), [VISOR](https://epic-kitchens.github.io/VISOR/) and [EPIC-Fields](https://epic-kitchens.github.io/epic-fields/) - depth estimation, video, masks and scene geometry.
 
-Marco developed the geometric memory and P01_01 production/analysis; Federico contributed Whareformer integration and the calibration estimator. The final method reuses the supplied reconstructed `fit` and `ce` functions with [explicit attribution](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md). External code, weights and data remain subject to their original terms.
+The final method combines geometric memory, Whareformer integration and a calibration estimator. It reuses reconstructed `fit` and `ce` functions with [documented provenance](contributi/federico_calibrazione_bw_20261128/LEGGIMI.md). External code, weights and data remain subject to their original terms.
