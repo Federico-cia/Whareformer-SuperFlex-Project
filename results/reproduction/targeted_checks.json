@@ -1,0 +1,7 @@
+{
+  "verified_on": "2026-12-04",
+  "command": "python -m unittest tests.pipeline.test_external_data",
+  "tests": 2,
+  "passed": true,
+  "scope": "Integrity failures and parameter-rounding policy; full 137-test suite is a separate earlier check."
+}

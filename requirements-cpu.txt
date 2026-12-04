@@ -1,0 +1,10 @@
+# Supported Python 3.11 CPU path: tracking, calibration, evaluation and figures.
+# Original CUDA run exports remain in results/final/environment/.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements-evaluation.txt
+scikit-learn==1.7.2
+omegaconf==2.3.0
+wandb==0.23.0
+tqdm==4.67.1
+lmdb==1.7.5
+torch==2.6.0

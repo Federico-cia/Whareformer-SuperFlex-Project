@@ -1,0 +1,57 @@
+{
+  "verified_on": "2026-12-04",
+  "platform": "Windows",
+  "python": "3.11.9",
+  "scope": "Real CPU inference and causal view-bank replay through frame 1400, not full-prefix inference or raw-RGB production.",
+  "observations": 642,
+  "frames": 391,
+  "checks": {
+    "whareformer/W0.jsonl": {
+      "frames": 391,
+      "assignments_identical": true
+    },
+    "memoria/export_pm.jsonl": {
+      "frames": 391,
+      "assignments_identical": true,
+      "maximum_distance_difference": 0
+    }
+  },
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "torch": "2.6.0+cpu",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.8",
+    "Pillow": "12.0.0",
+    "motmetrics": "1.4.0",
+    "trimesh": "4.6.8"
+  },
+  "recipe_sha256": {
+    "requirements-cpu.txt": "225ed2eff02c8411e13e9381a0b0dc92cab544601eb3cc30ccc3e3d0e8739f55",
+    "requirements-evaluation.txt": "778d33857d333b77c1409adfce9bcc980f97e270f738ebadcb7c08423373f96d",
+    "environment.yml": "0fc70da194a60d851fbb14713b94b1f8f2f5e7c69209bbc9c19109550119a34b"
+  },
+  "memory_summary": {
+    "frames": 391,
+    "seconds": 111.4,
+    "memory_statuses": {
+      "accepted": 641,
+      "missing": 1
+    },
+    "tracks_with_memory": 2,
+    "tracks_gate_open": 2,
+    "tracks_with_published_descriptor": 2,
+    "viste_nel_banco": {
+      "totale": 23,
+      "massimo": 14
+    },
+    "memoria": {
+      "variante": "riferimento",
+      "uscita": "banco_viste",
+      "accettazione": "leggera",
+      "parametri": {}
+    }
+  },
+  "passed": true
+}

@@ -40,6 +40,8 @@ checkpoints/
 /strumenti_hpc/
 /strumenti_git/
 *.npz
+# Selected, verified samples required to reproduce the qualitative panel.
+!results/final/qualitative/samples.npz
 *.npy
 *.ply
 *.log

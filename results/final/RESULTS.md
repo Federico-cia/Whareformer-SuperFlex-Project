@@ -47,11 +47,11 @@ Development fits: `b = −0.619513`, `w = 14.661816`; bias-only `b = −1.046264
 
 Recorded stages: W0 119.1 s; bank replay 13,035.8 s; active bias+D2 14,211.9 s; bias-only 14,640.7 s. These include reading/export and exclude cloud production; they are not a controlled speed benchmark. The bank contains 3,457 views, at most 685 on one track.
 
-All 24 locally available products were checked; 11 external JSONL products are absent. [Provenance](provenance.json) records hashes and missing products. Environment exports preserve observed versions without personal prefixes. These checks do not rerun inference, metrics, bootstrap estimation or remote-input verification, and do not establish fresh-machine installation.
+The original extraction checked 24 local products and omitted 11 external JSONL products. Those eleven are now linked with sizes and SHA-256 in the [external manifest](external_data_manifest.json), downloaded and verified against original receipts; [numerical reevaluation](../reproduction/README.md) reproduces the reported metrics and the fitted coefficients at published precision. The original extraction metadata remains unchanged. [Provenance](provenance.json) records hashes and missing products. Environment exports preserve observed versions without personal prefixes. The original provenance checks do not rerun inference or metrics. Subsequent CPU installation, small real inference, metric/bootstrap recomputation and their limits are recorded separately in the [reproduction checks](../reproduction/README.md).
 
 ```bash
 python tools/reproduce_results.py --check
 python tools/reproduce_results.py
 ```
 
-These standard-library commands verify or regenerate four tables from original summaries. [Manifest mapping](manifest.json) records configuration-path substitutions. [Reproduction guide](../../docs/RIPRODUZIONE.md).
+These standard-library commands verify or regenerate four tables from original summaries; they do not themselves recompute metrics. For the latter, use `tools/reevaluate_results.py` with the external products. [Manifest mapping](manifest.json) records configuration-path substitutions. [Reproduction guide](../../docs/RIPRODUZIONE.md).

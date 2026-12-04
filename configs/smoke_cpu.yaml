@@ -1,0 +1,29 @@
+# Small real CPU installation check; not the temporal-test experiment.
+run:
+  nome: cpu_smoke
+  cartella: runs
+video:
+  id: P01_01
+  frame_finale: 1400
+ingressi:
+  bundle: data/P01_01/bundle
+  nuvole_blocchi: data/P01_01/nuvole_da_source
+  fps: 60
+sezioni:
+  ingressi: true
+  profondita: false
+  scala: false
+  nuvole: false
+  whareformer: true
+  memoria: true
+  correzione: false
+  tracking: false
+  valutazione: false
+  figure: false
+  tavole: false
+memoria:
+  uscita: banco_viste
+  accettazione: leggera
+valutazione:
+  blocco_inizio_test: null
+  frame_inizio_test: null

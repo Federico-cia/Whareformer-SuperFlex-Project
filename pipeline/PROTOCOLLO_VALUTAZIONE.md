@@ -33,4 +33,4 @@ Comparison plots require the same split and detection/candidate/target fingerpri
 
 Schema-2 receipts verify transitive code, environment, configuration, products and external-input signatures, including cross-run reuse. Local contents use SHA-256; remote TAR size/MD5 is checked against the consumed stream. MD5 here detects transfer corruption, not adversarial substitution. Preserve old outputs when regenerating receipts.
 
-Final prefix results and environment exports are acquired. Fresh-machine installation, complete upstream GPU/renderer validation and access to all external intermediates remain unverified; completed map publication is not one of these limitations.
+Final prefix results and environment exports are acquired. A new CPU environment has been checked on a small real downstream execution; numerical metrics have also been recomputed from verified external outputs. [Validation scope and numerical differences](../results/reproduction/README.md). Complete upstream GPU/renderer validation and a full-prefix rerun on the new environment remain unverified.

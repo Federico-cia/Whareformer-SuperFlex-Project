@@ -1,0 +1,69 @@
+{
+  "inputs": {
+    "group": "runs",
+    "checked": 3,
+    "errors": []
+  },
+  "scope": "P01_01, test 52741..87915; pre-test history retained",
+  "numerical_tolerance": 1e-08,
+  "comparisons": [
+    {
+      "quantity": "fit.b",
+      "actual": -0.6195134104970228,
+      "expected": -0.6195130291416245,
+      "passed": false
+    },
+    {
+      "quantity": "fit.w",
+      "actual": 14.661815522022184,
+      "expected": 14.66181550954628,
+      "passed": false
+    },
+    {
+      "quantity": "fit.b_solo",
+      "actual": -1.0462640628910005,
+      "expected": -1.0462640628910005,
+      "passed": true
+    },
+    {
+      "quantity": "fit.mediana_distanze",
+      "actual": 0.04193985242290578,
+      "expected": 0.04193985242290578,
+      "passed": true
+    },
+    {
+      "quantity": "fit.addestramento.ce",
+      "actual": 0.41361611129429615,
+      "expected": 0.41361611176752927,
+      "passed": true
+    },
+    {
+      "quantity": "fit.addestramento.accuracy",
+      "actual": 0.9366783724650205,
+      "expected": 0.9366783724650205,
+      "passed": true
+    },
+    {
+      "quantity": "fit.test.ce",
+      "actual": 1.1135641224226074,
+      "expected": 1.1135641188284546,
+      "passed": true
+    },
+    {
+      "quantity": "fit.test.accuracy",
+      "actual": 0.8353473828214064,
+      "expected": 0.8353473828214064,
+      "passed": true
+    }
+  ],
+  "ranking": {},
+  "tracking": {},
+  "calibration": {
+    "b": -0.6195134104970228,
+    "w": 14.661815522022184,
+    "b_solo": -1.0462640628910005,
+    "mediana_distanze": 0.04193985242290578,
+    "converged": true
+  },
+  "passed": false
+}

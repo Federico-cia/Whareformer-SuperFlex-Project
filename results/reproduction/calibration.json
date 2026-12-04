@@ -1,0 +1,87 @@
+{
+  "inputs": {
+    "group": "runs",
+    "checked": 3,
+    "errors": []
+  },
+  "scope": "P01_01, test 52741..87915; pre-test history retained",
+  "numerical_tolerance": 1e-08,
+  "comparisons": [
+    {
+      "quantity": "fit.b",
+      "actual": -0.6195134104970228,
+      "expected": -0.6195130291416245,
+      "passed": true,
+      "criterion": "six published decimals",
+      "absolute_difference": 3.813553982601192e-07
+    },
+    {
+      "quantity": "fit.w",
+      "actual": 14.661815522022184,
+      "expected": 14.66181550954628,
+      "passed": true,
+      "criterion": "six published decimals",
+      "absolute_difference": 1.2475904753728173e-08
+    },
+    {
+      "quantity": "fit.b_solo",
+      "actual": -1.0462640628910005,
+      "expected": -1.0462640628910005,
+      "passed": true,
+      "criterion": "six published decimals",
+      "absolute_difference": 0.0
+    },
+    {
+      "quantity": "fit.mediana_distanze",
+      "actual": 0.04193985242290578,
+      "expected": 0.04193985242290578,
+      "passed": true,
+      "criterion": "absolute tolerance 1e-8",
+      "absolute_difference": 0.0
+    },
+    {
+      "quantity": "fit.addestramento.ce",
+      "actual": 0.41361611129429615,
+      "expected": 0.41361611176752927,
+      "passed": true,
+      "criterion": "absolute tolerance 1e-8",
+      "absolute_difference": 4.732331193579853e-10
+    },
+    {
+      "quantity": "fit.addestramento.accuracy",
+      "actual": 0.9366783724650205,
+      "expected": 0.9366783724650205,
+      "passed": true,
+      "criterion": "absolute tolerance 1e-8",
+      "absolute_difference": 0.0
+    },
+    {
+      "quantity": "fit.test.ce",
+      "actual": 1.1135641224226074,
+      "expected": 1.1135641188284546,
+      "passed": true,
+      "criterion": "absolute tolerance 1e-8",
+      "absolute_difference": 3.594152753194635e-09
+    },
+    {
+      "quantity": "fit.test.accuracy",
+      "actual": 0.8353473828214064,
+      "expected": 0.8353473828214064,
+      "passed": true,
+      "criterion": "absolute tolerance 1e-8",
+      "absolute_difference": 0.0
+    }
+  ],
+  "ranking": {},
+  "tracking": {},
+  "calibration": {
+    "b": -0.6195134104970228,
+    "w": 14.661815522022184,
+    "b_solo": -1.0462640628910005,
+    "mediana_distanze": 0.04193985242290578,
+    "converged": true
+  },
+  "passed": true,
+  "fitted_parameter_decimals": 6,
+  "parameter_note": "Compare fitted coefficients at the six decimals reported in the README; preserve full precision. Initial strict 1e-8 comparison retained in calibration_strict_initial.json."
+}

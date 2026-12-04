@@ -176,6 +176,12 @@ Detection-weighted top-1 is **46.48%**, compared with an exploratory equal-name 
 
 </details>
 
+### Qualitative view-bank examples
+
+![Real final-test queries, nearest earlier target-bank views, latest target views and geometric candidate distances.](assets/readme/bank_qualitative.png)
+
+*The first bank-only success and first bank failure in chronological order among the 99 eligible returns, with no visual-quality filtering. Both are spatula observations. All 1,024 points in each original normalized FPS sample are shown with common axes and scale. The displayed target distances are recomputed from the earlier stored samples and match the original exports. Candidate labels refer to the latest annotation name on each W0 track; target IDs use retrospective name-to-track matching. These two examples illustrate geometric ranking, not representative performance or tracking improvement. [Source samples and selection](results/final/qualitative/README.md). [Vector PDF](assets/readme/bank_qualitative.pdf).*
+
 ### Active tracking
 
 ![Test IDF1 and mPCL for W0, separately fitted bias-only correction, and bias plus D2.](assets/readme/tracking_test.png)
@@ -207,11 +213,27 @@ This standard-library check verifies source hashes and all four final CSV tables
 ```bash
 git clone --branch pipeline-finale https://github.com/Federico-cia/Whareformer-SuperFlex-Project.git
 cd Whareformer-SuperFlex-Project
-conda env create -f environment.yml
-conda activate cv-memoria-geometrica
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell, instead: .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements-cpu.txt
 ```
 
-The repository includes project code and selected evidence. Datasets, checkpoints and the original Whareformer source are external. The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) specifies inputs, intermediate formats and access conditions; Whareformer source is pinned to `82dd349957e1f04f92a2979b4c92c2f3fed445c5`. The CPU recipe has not been validated as a fresh end-to-end installation.
+Use Python 3.11. For Conda or evaluation-only installation, see the [reproduction guide](docs/RIPRODUZIONE.md). The repository includes project code and selected evidence. Datasets, checkpoints and the original Whareformer source are external. The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) specifies inputs, intermediate formats and access conditions; Whareformer source is pinned to `82dd349957e1f04f92a2979b4c92c2f3fed445c5`. Installation and reevaluation checks, with their limits, are recorded in [reproduction evidence](results/reproduction/README.md).
+
+### Start from an intermediate stage
+
+The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) links official datasets, features and weights, then the project Drive folders. The [external manifest](results/final/external_data_manifest.json) lists depth, alignment, 193 source-cloud blocks and 11 final run products with sizes, SHA-256 and individual download links.
+
+After installing `requirements-evaluation.txt`, recompute metrics directly from downloaded run outputs, without rerunning neural inference:
+
+```bash
+python tools/reevaluate_results.py --runs data/final_runs --whareformer-src data/Whareformer/src --output runs/recomputed_results.json
+```
+
+Use `--only ranking`, `--only tracking` or `--only calibration` for one numerical stage. To test a memory on frozen W0 candidates, use `tools/replay_memory.py`; see the [run order and entry points](docs/RIPRODUZIONE.md).
 
 ### Run the pipeline
 

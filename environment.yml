@@ -1,34 +1,10 @@
-# Ricetta di installazione CPU. Non ancora collaudata come singolo ambiente Conda;
-# scoring numerico e inferenza CPU verificati in due ambienti locali distinti, descritti nei risultati.
-# Ambiente della pipeline (sezioni ingressi, whareformer, memoria, correzione, tracking, valutazione, figure, nuvole).
-# Versioni fissate: quelle dei test di integration_prototype (requirements-test.txt). Le versioni esatte dell'ambiente
-# della run finale sono in results/final/environment/ e results/final/provenance.json.
-# Questa resta una ricetta CPU distinta dall’ambiente CUDA effettivo (torch 2.6.0+cu124);
-# non è un lockfile della run finale né una reinstallazione già verificata.
+# CPU path; identical pip requirements to the Python 3.11 venv recipe.
+# Original CUDA exports: results/final/environment/.
 name: cv-memoria-geometrica
 channels:
-  - pytorch
   - conda-forge
 dependencies:
   - python=3.11
-  - numpy=1.26.4
-  - scipy=1.15.3
-  - pandas=2.3.3
-  - scikit-learn
-  - pyyaml=6.0.3
-  - matplotlib=3.10.8
-  - pillow=12.0.0
-  - tqdm
-  - python-lmdb
-
   - pip
   - pip:
-      - torch==2.11.0        # versione usata nella regressione reale CPU; non addestra la rete
-      - trimesh==4.6.8
-      - motmetrics==1.4.0     # valutazione ufficiale IDF1/mPCL
-      - xmltodict==0.14.2
-      - omegaconf
-      - wandb                 # importato dal sorgente degli autori (WANDB_MODE=disabled)
-# Solo per le sezioni a monte, in ambienti separati come sull'HPC:
-#  - profondita: Depth Anything (transformers, torch con CUDA, opencv-python)
-#  - scala: pyrender con OSMesa (PYOPENGL_PLATFORM=osmesa), trimesh
+      - -r requirements-cpu.txt

@@ -1,0 +1,96 @@
+{
+  "scope": "Blocks 0000..0014; original alpha/beta/cameras and prediction hashes unchanged. Drop only the absolute rgb path field.",
+  "files": [
+    {
+      "path": "block_0000.jsonl",
+      "original_sha256": "512bda320c88e8185d1a3293da54759092711bc3d55c219c0c9b679b4bbfb433",
+      "portable_sha256": "1e800a67d42b706c85000dcac03b30930a846247768016bdd948a0a2c8d2881d",
+      "compared_cloud_observations": 511
+    },
+    {
+      "path": "block_0001.jsonl",
+      "original_sha256": "7f25b0f21f0fd9112d9f824345612a5186d04305c4f6c66141eaa60c4069f682",
+      "portable_sha256": "ce9bc0806ec52d17715fd7fc62e855ba1b9a86f05fa4de2244640f2caa0d5eec",
+      "compared_cloud_observations": 501
+    },
+    {
+      "path": "block_0002.jsonl",
+      "original_sha256": "7f72b828984858f6c0f6974fea721e5f2957e5a0eaa6970c9c1076569e9623ee",
+      "portable_sha256": "30c3a5e5d1fa42e3b399ca16d4634b612afac27e1aecfbf32e8005b8789a539d",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0003.jsonl",
+      "original_sha256": "635deda15df28452ac183db8aeb87d6d281cc684700d5dbe1a91681bc8f6cd5f",
+      "portable_sha256": "67e97add60d602761bdb95433a8afd7698448715a0570eda1ecea63d524e9312",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0004.jsonl",
+      "original_sha256": "4a6ee06cfe56a7af3360c4b4ced4445687b9ea3d6ba4fe4827c18e7bf8ba480d",
+      "portable_sha256": "498660b762ce29c9ed9aec0ea7855b847585f5494b3bbda787aac174d026d8f7",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0005.jsonl",
+      "original_sha256": "4434efa548eb6b5fe3f4160d80ea3ca769af426cff28858b8622efc40aadb6e4",
+      "portable_sha256": "74fd2dd6b1c9577a84c38d85d4caf7deff1ffff319d1618ecb656f72736fcfb9",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0006.jsonl",
+      "original_sha256": "693f560f5a051c1997a9406ee1fdc07039803b06a772f91568af911205d96774",
+      "portable_sha256": "2c359018c141359547ee1abc4fd1cdc53f452aa6c12f8cd4c30a20c0da054be2",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0007.jsonl",
+      "original_sha256": "c2b753df071b1d2f52756ed0d64b4527a9c133bc0d78c4f678a85e8a297bcd46",
+      "portable_sha256": "17b91bc94bba2761fefc7f329226af81d769dcf9d01bef605794b79703940206",
+      "compared_cloud_observations": 0
+    },
+    {
+      "path": "block_0008.jsonl",
+      "original_sha256": "c2952ceb910b123f1d5a084aacb4325dd34be8cf571bf9908754e56db018e39b",
+      "portable_sha256": "ce3f24926cc4ff54050f34333413d71c6b332116400a9f210560425d825b72ba",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0009.jsonl",
+      "original_sha256": "7d97b8d8bf31fa109565030c02563e0f5eb6d007f2ee0391533021b8924e60fd",
+      "portable_sha256": "6174a825f57b471b9a0de658ca25a03823be4eddf50260b67f73546bc78eed8c",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0010.jsonl",
+      "original_sha256": "1056dfb0f2abdcea223edae612264ba3075d372118b86b9e54c9cd6e1ddaf279",
+      "portable_sha256": "289511f4ad2091c17e74599daeb0664f98877a195ec4a3c80f70abd65c16b46c",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0011.jsonl",
+      "original_sha256": "ac2da8c8fa5f8e0ac17519ad4fa765bc03ea0b96a48e3b13fe9e228cd513ff30",
+      "portable_sha256": "a210f1b6f419b41605346d38d026787121088236ee86eef156bd53cb248f2298",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0012.jsonl",
+      "original_sha256": "0c3ebbfc66ce84234456f13db6be44e804cea17c21116a4ab5e4effb69ff4478",
+      "portable_sha256": "14bfbb7786e838d8b0fe5ccac2c950253cb7f6318d8203e18895e716fbb928b5",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0013.jsonl",
+      "original_sha256": "c873354846a2025c53b1bd26400dc36cd93638508ea406f857561c85d95208cc",
+      "portable_sha256": "37f7f756e4a47f5dd53e83e803cce4e7613186108b2889c33b383c39c337372b",
+      "compared_cloud_observations": 512
+    },
+    {
+      "path": "block_0014.jsonl",
+      "original_sha256": "b79b2b82b24f10e4db3a8d58390d0f9d3a32b265dbd4024bb40513bfe773ff9c",
+      "portable_sha256": "a8733b40e975e7e765613fe02049fc2f006f91f61c87932c37fdee1fc77afa06",
+      "compared_cloud_observations": 512
+    }
+  ],
+  "verification_limit": "7156 cloud alpha/beta pairs were found in their respective original block records; this is not a new raw-data reconstruction test."
+}
