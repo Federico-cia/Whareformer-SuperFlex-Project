@@ -6,7 +6,7 @@
 
 ![Geometric view memory for Whareformer - shape-based association in egocentric video.](assets/readme/copertina.png)
 
-[Overview](#overview) - [Interactive map](#interactive-map) - [Method](#method) - [Memory development](#memory-development) - [Results](#results) - [Reproduction](#reproduction)
+[Overview](#overview) - [Interactive map](#interactive-map) - [Method](#method) - [Memory development](#memory-development) - [Evaluation](#evaluation) - [Results](#results) - [Reproduction](#reproduction) - [Limitations](#limitations) - [Repository](#repository)
 
 ## Overview
 
@@ -18,7 +18,7 @@ The final representation is a **view bank**: each track stores descriptors of in
 
 ## Interactive map
 
-The [interactive research map](https://federico-cia.github.io/Whareformer-SuperFlex-Project/) separates the original tracker from our additions, identifies each contributor's role, follows the ten memory designs and explains how `b,w` are fitted and applied. It links calibration, ranking and active tracking to their distinct evidence. [Poster QR codes](assets/qr/README.md) are available as SVG and PNG; their URLs are unchanged. For offline use, open [mappa_poster/index.html](mappa_poster/index.html) in a clone; [map guide](mappa_poster/README.md).
+The [interactive research map](https://federico-cia.github.io/Whareformer-SuperFlex-Project/) separates the original tracker from our additions, follows the ten memory designs and explains how `b,w` are fitted and applied. Its results view brings together quantitative tables, plots and real view-bank successes and failures, with links to their evidence. [Poster QR codes](assets/qr/README.md) are available as SVG and PNG; their URLs are unchanged. For offline use, open [mappa_poster/index.html](mappa_poster/index.html) in a clone; [map guide](mappa_poster/README.md).
 
 ## Method
 
@@ -258,10 +258,12 @@ python -m pipeline --config configs/p01_01_finale.yaml --imposta sezioni.figure=
 
 Sections record configuration, source, environment and product hashes. Original HPC receipts are tied to the run package; new inference produces receipts for the current code revision. See the [complete reproduction guide](docs/RIPRODUZIONE.md), [pipeline commands](pipeline/README.md) and [run provenance](results/final/provenance.json).
 
-To regenerate the five scientific figures from included summaries and selected snapshots, with NumPy, Matplotlib and the requested font available:
+To regenerate the research figures from included summaries and selected snapshots, with NumPy, Matplotlib and the requested font available:
 
 ```bash
 python assets/readme/genera_figure.py
+python assets/map/render_figures.py
+python tools/render_bank_qualitative.py
 ```
 
 Configuration and recorded stage costs are in the [final result report](results/final/RESULTS.md); exact run order is in the [reproduction guide](docs/RIPRODUZIONE.md).

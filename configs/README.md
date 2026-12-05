@@ -1,6 +1,6 @@
 # Configurations
 
-Files override defaults in `pipeline/config.py`. `--imposta key=value` changes a setting from the command line. Implementation keys retain their original names.
+Pipeline configurations override defaults in `pipeline/config.py`. `--imposta key=value` changes a setting from the command line. `whareformer_inferenza.yaml` instead supplies the frozen tracker's model settings and is consumed by the inference stage. Implementation keys retain their original names.
 
 | File | Purpose |
 |---|---|
@@ -13,5 +13,6 @@ Files override defaults in `pipeline/config.py`. `--imposta key=value` changes a
 | `esempio_video_nuovo.yaml` | New-video template; replace placeholders |
 | `equivalenza_794374.yaml` | Historical equivalence check through frame 5,300 |
 | `collaudo_monte.yaml` | Two-block upstream-production check |
+| `whareformer_inferenza.yaml` | Frozen Whareformer architecture and inference parameters; not a standalone pipeline run |
 
 P01_01 paths are clone-relative. Cluster-specific test paths require replacement. Credentials belong in local rclone configuration, not these files. Block 119 fixes the test boundary from metadata before computation. [Protocol](../pipeline/PROTOCOLLO_VALUTAZIONE.md) - [Required data](../pipeline/DATI_E_RIPRODUZIONE.md).

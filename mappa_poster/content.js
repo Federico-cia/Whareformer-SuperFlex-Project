@@ -327,7 +327,7 @@ const VIEWS={
         "title": "Eligible object returns",
         "text": "The 99 cases are object observations after >2 s annotation-name absence across all tracks, with the correct track among at least two geometrically valid candidates. Top-1 counts how often geometry ranks that track first, using identical cases for each memory.",
         "output": "The 99 observations span 31 temporal segments, not 99 distinct objects or independent events. Choosing uniformly among candidates gives ≈ 2.6% expected top-1.",
-        "limit": "Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; their possible inclusion cannot be quantified from the available extract.",
+        "limit": "Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; the published evaluation does not separately quantify their possible inclusion.",
         "extra": "<table><tr><th>Memory</th><th>Correct first / observations</th><th>95% interval</th></tr><tr><td>View bank</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr><tr><td>Latest view</td><td>21/99 = 21.2%</td><td>12.1–31.7%</td></tr><tr><td>Bank + latest</td><td>46/99 = 46.5%</td><td>36.4–56.8%</td></tr></table>",
         "image": "ranking_test.png",
         "caption": "Bars show correct-first percentages; intervals estimate uncertainty by resampling 31 segments (2,000 draws). No paired interval for the bank–latest difference is available.",
@@ -339,7 +339,8 @@ const VIEWS={
         "text": "Across all 30,519 geometrically eligible test observations, the correct track ranks first in 46.48% with the bank, 54.9% with latest view and 50.4% with bank + latest.",
         "output": "The bank is better on the defined return subset; latest view is better on the aggregate dominated by continuity.",
         "limit": "The return subset contains only 99 of these 30,519 observations. After >60 s absence, the bank ranks the correct track first in 7 of 26 observations (26.9%).",
-        "source": "results/final/RESULTS.md"
+        "source": "results/final/RESULTS.md",
+        "extra": "<table><tr><th>Object absence</th><th>Observations</th><th>Bank top-1</th><th>Latest top-1</th></tr><tr><td>≤2 s</td><td>30,420</td><td>46.5%</td><td>55.0%</td></tr><tr><td>>2 s and ≤60 s</td><td>73</td><td>53.4%</td><td>26.0%</td></tr><tr><td>>60 s</td><td>26</td><td>26.9%</td><td>7.7%</td></tr></table>"
       },
       {
         "id": "r4",
@@ -365,12 +366,35 @@ const VIEWS={
         ]
       },
       {
+        "id": "r6",
+        "title": "Real view-bank success and failure",
+        "text": "Two real spatula observations from the 99 eligible test returns: the first bank-only success and the first bank failure in chronological order, without visual-quality filtering.",
+        "output": "The bank retrieves an older target view in the success case. In the failure case it ranks the target sixth: a W0 track last labelled knife is geometrically closer. Geometry alone does not establish identity.",
+        "limit": "These two examples are illustrations, not a representative sample. They use fixed W0 associations and retrospective annotation-name targets; they do not demonstrate improved active tracking.",
+        "image": "bank_qualitative.png",
+        "caption": "Original 1,024-point normalized FPS samples, common projection and scale, without registration or completion. Target distances are recomputed from earlier stored views and match exports within 1e-12. Enlarge to inspect the point clouds and candidate distances.",
+        "extra": "<table><tr><th>Query frame</th><th>Absence</th><th>Target rank - bank / latest</th></tr><tr><td>54,260</td><td>13.68 s</td><td>1 / 2</td></tr><tr><td>53,207</td><td>16.95 s</td><td>6 / 21</td></tr></table>",
+        "source": "results/final/qualitative/README.md",
+        "related": [
+          [
+            "results",
+            "r2",
+            "Return to the complete 99-case comparison →"
+          ],
+          [
+            "results",
+            "r4",
+            "Compare active tracking →"
+          ]
+        ]
+      },
+      {
         "id": "r5",
         "title": "Interpretation and limits",
         "text": "Shape memory provides evidence for conditional candidate ranking, but the tested integration reduces tracking IDF1. No causal mechanism for that loss has been established.",
         "output": "Future integration could test learned combination of appearance, position and geometry, with independent videos and a stronger evaluation of identity.",
-        "limit": "Single video prefix; name-based identities; incomplete extract of external JSONL products; no raw-RGB end-to-end rerun. Future training is a proposal, not a completed experiment.",
-        "source": "results/final/provenance.json"
+        "limit": "Single video prefix; name-based identities; only 99 eligible returns. Complete external outputs are now linked and numerically rechecked; a full raw-RGB end-to-end rerun remains unverified. Future training is a proposal, not a completed experiment.",
+        "source": "results/reproduction/README.md"
       }
     ]
   }

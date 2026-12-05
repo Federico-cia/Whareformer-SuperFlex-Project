@@ -4,6 +4,14 @@ The view bank improves geometric ranking on eligible returns. The tested externa
 
 [Raw summaries](raw/) - [CSV tables](tables/) - [Run figures](figures/) - [Environment](environment/) - [Provenance](provenance.json)
 
+| Main visual evidence | Source and interpretation |
+|---|---|
+| [Return-ranking plot](../../assets/readme/ranking_test.png) | [Ranking table](tables/reidentification_test.csv); 99 eligible observations, stretch-bootstrap intervals |
+| [Tracking plot](../../assets/readme/tracking_test.png) | [Tracking table](tables/tracking_test.csv); active W0, independently refitted bias and bias + D2 |
+| [Real bank success and failure](../../assets/readme/bank_qualitative.png) | [Samples and selection](qualitative/README.md); two fixed-W0 diagnostic examples, not a tracking comparison |
+
+These figures are also available in the [interactive results view](https://federico-cia.github.io/Whareformer-SuperFlex-Project/#results/r2). Rebuild commands are in the [reproduction guide](../../docs/RIPRODUZIONE.md).
+
 ## Evaluated scope
 
 | Quantity | Scope |

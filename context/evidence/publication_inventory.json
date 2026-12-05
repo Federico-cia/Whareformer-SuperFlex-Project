@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-04",
-  "base_commit": "72ba4e5fdaf6f8476573d07380d797d6d4c812b8",
+  "date": "2026-12-05",
+  "base_commit": "1ea1007c89eff0c5b6f84e6f796a2e619706edb7",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 26837,
-      "sha256": "b4613dc9fe3aadeacb3bde75a811d90d10de2c09ac3552ba00f5fd1291ad8638"
+      "bytes": 27011,
+      "sha256": "3d3b8dc3e58986f280d32ade079e5bb26891672c8441d94162a80c9a74b8e95d"
     },
     {
       "path": "SuperFlex/.gitignore",
@@ -361,8 +361,8 @@
     },
     {
       "path": "assets/readme/README.md",
-      "bytes": 1694,
-      "sha256": "73748210a12776d80ed1a7a55fec92c59656c5dbfa54f16abe4e16cd0b404b48"
+      "bytes": 2107,
+      "sha256": "16fab96abbc4e31c734cdaff02061d35281903e232c003776da3f9d176754d9b"
     },
     {
       "path": "assets/readme/STILE_POSTER.json",
@@ -501,8 +501,8 @@
     },
     {
       "path": "configs/README.md",
-      "bytes": 1203,
-      "sha256": "789d4c3b1d5656bbc76ce7e3d07f4f78673849573243881b65a306e059520757"
+      "bytes": 1466,
+      "sha256": "8ed7df0f1455fe47d12b0255dfd8004a933008ba315b49378ea1db95dcf8d86e"
     },
     {
       "path": "configs/collaudo_monte.yaml",
@@ -556,8 +556,8 @@
     },
     {
       "path": "context/README.md",
-      "bytes": 2662,
-      "sha256": "c3a5ab1a90587088b00d28b08eb8f0bd1f6ae478e3b84a615af6b4805797d9ca"
+      "bytes": 2926,
+      "sha256": "6daf4df691290111cc21edc340a5014db6df0cc4693b1581d36c9c727f8e46ee"
     },
     {
       "path": "context/archive/codice_superato_20261126/integration_prototype/alpha_beta_p01.py",
@@ -1351,8 +1351,8 @@
     },
     {
       "path": "docs/PUBLIC_MAP.md",
-      "bytes": 1535,
-      "sha256": "fcf4b310e9f51c371067b78086e677fc981859f28bd9317d02906313e0302a06"
+      "bytes": 1533,
+      "sha256": "daad7428dcb9d9c54b7bacd14c9970e90f19b5ff7ba2a117775bc0f86a4189e2"
     },
     {
       "path": "docs/RIPRODUZIONE.md",
@@ -1666,18 +1666,18 @@
     },
     {
       "path": "mappa_poster/README.md",
-      "bytes": 1919,
-      "sha256": "dce016fa5f494e845848cdd99559a0b6f33349158b45dc9873d73e7ba47dcd8e"
+      "bytes": 2479,
+      "sha256": "f751f8cf8ad51bb77b1f582064f8f46bd246c87471c6e440e1bd67817d4aee6c"
     },
     {
       "path": "mappa_poster/app.js",
-      "bytes": 13446,
-      "sha256": "8fd78a8ae355f5b7a018a1b543cc3690f2484de309455ed5d6b835917e442a98"
+      "bytes": 14152,
+      "sha256": "4519633de05905b803d0299e4ad0cbb195a9ec628b6fd39d461c405c85e66f7a"
     },
     {
       "path": "mappa_poster/content.js",
-      "bytes": 22538,
-      "sha256": "be84398b26eae725cf48160e673bd6629506a054992215f578702ad0fa3d764b"
+      "bytes": 24545,
+      "sha256": "238c5d2a6fe1659e21966b83c5d09a30e18852a294f6dcbb9d45c44aa3c29d73"
     },
     {
       "path": "mappa_poster/index.html",
@@ -1686,8 +1686,8 @@
     },
     {
       "path": "mappa_poster/style.css",
-      "bytes": 9593,
-      "sha256": "87f89aec57826bcba8e99ee7cf9087ed3ea92e386ac7d821e82ed4b6caf431e5"
+      "bytes": 10495,
+      "sha256": "335192aad8d98878c2c47c168efe6e7bfaa6c60e0363ae5554c37015483edeed"
     },
     {
       "path": "pipeline/DATI_E_RIPRODUZIONE.md",
@@ -1891,8 +1891,8 @@
     },
     {
       "path": "results/final/RESULTS.md",
-      "bytes": 4727,
-      "sha256": "4f4398f229019164a407e7c9983be077f9ef247bff9d3cb5292a7888bce163b4"
+      "bytes": 5529,
+      "sha256": "1a7e61ea5f5496ebf973e57a05749b8feb79f053fa8a679c582d9767bc30c39a"
     },
     {
       "path": "results/final/environment/ambiente_conda.yml",
@@ -2281,8 +2281,8 @@
     },
     {
       "path": "tools/build_poster_site.py",
-      "bytes": 3006,
-      "sha256": "9df8b6450b43881f3975630f3651e17f27b9acb4060b244c0b7ea28fe83111a6"
+      "bytes": 3030,
+      "sha256": "b6dfe40e6c1c9de227ec4091000b1154ffe064a69507c2a71395b15b0f620b16"
     },
     {
       "path": "tools/build_publication_inventory.py",
@@ -2296,8 +2296,8 @@
     },
     {
       "path": "tools/check_poster_map.cjs",
-      "bytes": 4619,
-      "sha256": "1dcecc1466bd3b673e5090c5b48a39fa945af0056f4a9630fc3f081ac2dde331"
+      "bytes": 5696,
+      "sha256": "0e38d118ddd02580f873f682f7149a5d507f4c0b6d6645f4e5b898a24189fff7"
     },
     {
       "path": "tools/check_repository.py",

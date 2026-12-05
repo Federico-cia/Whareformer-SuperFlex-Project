@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIGURES = (
     'superflex_tagliere_poster.png', 'fusione_tagliere.png',
     'scelta_memoria_sviluppo.png', 'protocollo.png',
-    'ranking_test.png', 'tracking_test.png',
+    'ranking_test.png', 'tracking_test.png', 'bank_qualitative.png',
 )
 MAP_FIGURES = ('view_bank.png', 'matcher_integration.png', 'calibration_loss.png')
 HISTORY = 'https://github.com/Federico-cia/Whareformer-SuperFlex-Project/tree/pipeline-finale/mappa_interattiva'
