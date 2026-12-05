@@ -6,10 +6,10 @@ The map separates static, original Whareformer components from our interactive g
 
 | View | Purpose |
 |---|---|
-| What we added | Six concepts explaining the causal memory and integration |
-| How the design changed | Ten designs grouped into reconstruction, fused points and separate views |
-| How b and w are fitted | Development targets, scalar optimization, fixed-coefficient test and the initial pilot |
-| What we learned | Conditional ranking, active tracking, real bank examples and their limits |
+| Method | Six concepts explaining the causal memory and integration |
+| Memory design | Ten designs grouped into reconstruction, fused points and separate views |
+| Calibration | Development targets, scalar optimization, fixed-coefficient test and the initial pilot |
+| Results | Conditional ranking, active tracking, real bank examples and their limits |
 
 The opening explanation connects cloud production, view memory and calibrated association as parts of one system. Select coloured blocks, previous/next controls or contextual links. Figures enlarge, close with Escape and can open at full resolution. Concept URLs such as `index.html#method/memory` and `index.html#calibration/c2` can be shared directly.
 

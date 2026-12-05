@@ -4,7 +4,7 @@ const VIEWS={
     "nodes": [
       {
         "id": "cloud",
-        "title": "Observed object cloud",
+        "title": "Object point clouds",
         "text": "Align Depth Anything estimates to the EPIC-Fields scene with depth_scene ≈ α · depth_DA + β, then backproject valid object-mask pixels.",
         "output": "One partial cloud per observation. The final source policy uses all valid DA pixels.",
         "limit": "Scene units are not certified in metres. The evaluated run reuses preproduced clouds; it does not validate the full chain from RGB.",
@@ -13,7 +13,7 @@ const VIEWS={
       },
       {
         "id": "d2",
-        "title": "D2 view descriptor",
+        "title": "D2 shape descriptor",
         "text": "Select 1,024 points by deterministic farthest-point sampling, centre them and normalize their RMS radius. Sort 16,384 sampled point-pair distances.",
         "output": "A vector describing the visible shape. Two views are compared by mean absolute difference between their sorted vectors.",
         "limit": "Translation, rotation and absolute scale are removed; partial visibility can still change the descriptor.",
@@ -21,7 +21,7 @@ const VIEWS={
       },
       {
         "id": "memory",
-        "title": "Previous-frame view bank",
+        "title": "Causal view bank",
         "text": "Each track stores descriptors of separate accepted observations: at most one key view every 0.5 s, without forgetting. Every query in frame t reads only earlier memory.",
         "output": "A track can match an older visible surface rather than only its most recent observation.",
         "limit": "Admission checks cloud validity and support, not identity. Wrong assignments can contaminate the bank; there is no fusion or ICP in this final path.",
@@ -33,18 +33,18 @@ const VIEWS={
           [
             "history",
             "h8",
-            "Why we selected this memory →"
+            "View bank - selected →"
           ],
           [
             "calibration",
             "c1",
-            "How its distances enter calibration →"
+            "Development target construction →"
           ]
         ]
       },
       {
         "id": "distance",
-        "title": "Minimum distance to each track",
+        "title": "Query-to-track distance",
         "text": "For each candidate track, compare the current D2 descriptor with all stored views and retain the minimum distance.",
         "output": "Distance d and validity mask m aligned with the actual candidate track IDs and detection keys used by Whareformer.",
         "limit": "Geometric compatibility is not an identity probability. Bank size and similar partial surfaces affect the minimum.",
@@ -53,13 +53,13 @@ const VIEWS={
           [
             "results",
             "r2",
-            "Test the geometric ranking →"
+            "Object-return ranking →"
           ]
         ]
       },
       {
         "id": "correction",
-        "title": "Calibrated score correction",
+        "title": "Geometric score correction",
         "text": "The calibrated additive correction enters through an inference-time adapter around the frozen matcher, before its original softmax and assignment.",
         "output": "For m=1, b is a shared offset for valid pairs; w sets the penalty per unit distance d supplied by the memory. The fitted b=−0.619513 and w=14.661816 lower every valid-pair score, even at d=0. Larger d strengthens the penalty and can favour another track or New Track.",
         "limit": "Partial views and depth errors can also increase d; rejecting a correct match may fragment identities. New Track and pairs without geometry receive no direct correction. Logit shifts are not proportional probability changes.",
@@ -73,23 +73,23 @@ const VIEWS={
           [
             "calibration",
             "c2",
-            "How b and w are fitted →"
+            "Bias and distance-weight estimation →"
           ],
           [
             "calibration",
             "c4",
-            "From the pilot to the final system →"
+            "Initial pilot and final refit →"
           ],
           [
             "results",
             "r4",
-            "What happened to tracking →"
+            "Active tracking →"
           ]
         ]
       },
       {
         "id": "update",
-        "title": "Update the bank after assignment",
+        "title": "Post-assignment memory update",
         "text": "Use the predicted assignments to update accepted track views, subject to the configured publication gate. Updated descriptors become visible at t + 1.",
         "output": "A causal loop: score with earlier memory, assign, then publish. No detection reads another detection’s same-frame update.",
         "limit": "Diagnostic replay follows W0 assignments; active correction follows its own predictions. Their memory trajectories can diverge.",
@@ -98,12 +98,12 @@ const VIEWS={
           [
             "method",
             "memory",
-            "Return to the previous-frame bank →"
+            "Causal view bank →"
           ],
           [
             "results",
             "r4",
-            "Evaluate assignment feedback →"
+            "Active tracking →"
           ]
         ]
       }
@@ -125,7 +125,7 @@ const VIEWS={
           [
             "calibration",
             "c4",
-            "How the pilot became the final integration →"
+            "Initial pilot and final refit →"
           ]
         ]
       },
@@ -194,12 +194,12 @@ const VIEWS={
           [
             "method",
             "memory",
-            "Locate the selected memory →"
+            "Causal view bank →"
           ],
           [
             "calibration",
             "c1",
-            "Fit calibration on its development export →"
+            "Development target construction →"
           ]
         ]
       },
@@ -225,7 +225,7 @@ const VIEWS={
     "nodes": [
       {
         "id": "c1",
-        "title": "Construct development targets",
+        "title": "Development target construction",
         "text": "Export W0 (uncorrected Whareformer) logits, candidate IDs, view-bank distances and geometry masks. Include a detection only when it has a valid distance and an annotation-name-to-track match.",
         "output": "54,389 development rows, including 940 New Track targets. The target is the matched candidate when present; otherwise it is New Track.",
         "limit": "Fit matching uses development frames before 52,741 only. Annotation names are identity proxies, not independent physical-instance labels.",
@@ -234,18 +234,18 @@ const VIEWS={
           [
             "calibration",
             "c2",
-            "Fit the two coefficients →"
+            "Bias and distance-weight estimation →"
           ],
           [
             "method",
             "distance",
-            "Locate the distance export →"
+            "Query-to-track distance →"
           ]
         ]
       },
       {
         "id": "c2",
-        "title": "Fit bias and distance weight",
+        "title": "Bias and distance-weight estimation",
         "text": "Learn only two scalars on development data; keep the networks frozen and coefficients fixed during test. L-BFGS-B is a numerical optimizer that iteratively reduces the objective while enforcing parameter bounds. Starting at zero, it minimizes corrected-softmax cross-entropy plus L2 (0.001), with unrestricted b and w ≥ 0 so larger distances cannot earn a reward.",
         "output": "Final b = −0.619513 and w = 14.661816. A separate bias-only fit gives b = −1.046264; it is not an ablation at fixed bias.",
         "limit": "The optimized weight is u = w · s, with s the median positive development distance. Regularization acts on b² + u², not unscaled w².",
@@ -255,18 +255,18 @@ const VIEWS={
           [
             "calibration",
             "c3",
-            "Check development and test loss →"
+            "Fixed-parameter evaluation →"
           ],
           [
             "method",
             "correction",
-            "Use fixed coefficients in the matcher →"
+            "Geometric score correction →"
           ]
         ]
       },
       {
         "id": "c3",
-        "title": "Evaluate without refitting",
+        "title": "Fixed-parameter evaluation",
         "text": "Freeze the development-fitted coefficients. Separately matched test targets are used only for retrospective diagnostics, never for fitting or online tracker decisions.",
         "output": "Development cross-entropy decreases, while test cross-entropy does not. Active tracking is evaluated separately because its assignments feed back into memory.",
         "limit": "These rows use fixed W0 candidates. Their eligibility includes New Track targets and differs from the 30,519-observation ranking cohort.",
@@ -278,12 +278,12 @@ const VIEWS={
           [
             "results",
             "r4",
-            "Compare active tracking results →"
+            "Active tracking →"
           ],
           [
             "results",
             "r1",
-            "Read the temporal-test protocol →"
+            "Protocol and coverage →"
           ]
         ],
         "extra": "<table><tr><th>Fixed W0 sample</th><th>Observations</th><th>Baseline CE</th><th>Bias + D2 CE</th></tr><tr><td>Development</td><td>54,389</td><td>0.4355</td><td>0.4136</td></tr><tr><td>Test</td><td>30,701</td><td>1.1120</td><td>1.1136</td></tr></table>"
@@ -299,12 +299,12 @@ const VIEWS={
           [
             "history",
             "h1",
-            "Read the original pilot →"
+            "Two-view SuperFlex pilot →"
           ],
           [
             "method",
             "correction",
-            "Locate the final integration →"
+            "Geometric score correction →"
           ]
         ]
       }
@@ -324,7 +324,7 @@ const VIEWS={
       },
       {
         "id": "r2",
-        "title": "Eligible object returns",
+        "title": "Object-return ranking",
         "text": "The 99 cases are object observations after >2 s annotation-name absence across all tracks, with the correct track among at least two geometrically valid candidates. Top-1 counts how often geometry ranks that track first, using identical cases for each memory.",
         "output": "The 99 observations span 31 temporal segments, not 99 distinct objects or independent events. Choosing uniformly among candidates gives ≈ 2.6% expected top-1.",
         "limit": "Targets use retrospective W0 matching and annotation names as identity proxies. First occurrences have infinite gap in code; the published evaluation does not separately quantify their possible inclusion.",
@@ -335,7 +335,7 @@ const VIEWS={
       },
       {
         "id": "r3",
-        "title": "Continuity versus return",
+        "title": "Ranking by object absence",
         "text": "Across all 30,519 geometrically eligible test observations, the correct track ranks first in 46.48% with the bank, 54.9% with latest view and 50.4% with bank + latest.",
         "output": "The bank is better on the defined return subset; latest view is better on the aggregate dominated by continuity.",
         "limit": "The return subset contains only 99 of these 30,519 observations. After >60 s absence, the bank ranks the correct track first in 7 of 26 observations (26.9%).",
@@ -356,18 +356,18 @@ const VIEWS={
           [
             "method",
             "correction",
-            "Locate the live score correction →"
+            "Geometric score correction →"
           ],
           [
             "calibration",
             "c3",
-            "Compare offline calibration loss →"
+            "Fixed-parameter evaluation →"
           ]
         ]
       },
       {
         "id": "r6",
-        "title": "Real view-bank success and failure",
+        "title": "View-bank retrieval examples",
         "text": "Two real spatula observations from the 99 eligible test returns: the first bank-only success and the first bank failure in chronological order, without visual-quality filtering.",
         "output": "The bank retrieves an older target view in the success case. In the failure case it ranks the target sixth: a W0 track last labelled knife is geometrically closer. Geometry alone does not establish identity.",
         "limit": "These two examples are illustrations, not a representative sample. They use fixed W0 associations and retrospective annotation-name targets; they do not demonstrate improved active tracking.",
@@ -379,12 +379,12 @@ const VIEWS={
           [
             "results",
             "r2",
-            "Return to the complete 99-case comparison →"
+            "Object-return ranking →"
           ],
           [
             "results",
             "r4",
-            "Compare active tracking →"
+            "Active tracking →"
           ]
         ]
       },

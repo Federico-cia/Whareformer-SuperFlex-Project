@@ -105,7 +105,7 @@ Examples were selected in hash order without quality filtering; they do not repr
 
 *Development snapshots under identical W0 associations, frame 4,894, update 1,200. All saved points are shown: dark blue denotes confirmed points; light blue denotes tentative points. Forgetting changes the retained surface, but visual cleanup alone does not establish better association. [Snapshot provenance](results/readme_20261130/fonti/tagliere_provenienza.json).*
 
-### Experiments behind the final choice
+### Memory selection experiments
 
 The initial replay used **8,106 clouds** and **7,176 common eligible detections**, approximately 7% of the video’s observations. Latest-view and view-bank descriptors achieved 90.6% and 76.4% overall top-1 ranking, versus 46.7% for the fused reference. However, 7,088/7,176 cases followed a target-track observation within 2 s: the aggregate mainly measured short-term continuity.
 
@@ -200,7 +200,7 @@ The fit gives `b = −0.619513` and `w = 14.661816`; bias-only gives `b = −1.0
 
 ## Reproduction
 
-### Verify the published result tables
+### Result-table verification
 
 ```bash
 python tools/reproduce_results.py --check
@@ -223,7 +223,7 @@ python -m pip install -r requirements-cpu.txt
 
 Use Python 3.11. For Conda or evaluation-only installation, see the [reproduction guide](docs/RIPRODUZIONE.md). The repository includes project code and selected evidence. Datasets, checkpoints and the original Whareformer source are external. The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) specifies inputs, intermediate formats and access conditions; Whareformer source is pinned to `82dd349957e1f04f92a2979b4c92c2f3fed445c5`. Installation and reevaluation checks, with their limits, are recorded in [reproduction evidence](results/reproduction/README.md).
 
-### Start from an intermediate stage
+### Reproduction from intermediate outputs
 
 The [data guide](pipeline/DATI_E_RIPRODUZIONE.md) links official datasets, features and weights, then the project Drive folders. The [external manifest](results/final/external_data_manifest.json) lists depth, alignment, 193 source-cloud blocks and 11 final run products with sizes, SHA-256 and individual download links.
 
@@ -235,7 +235,7 @@ python tools/reevaluate_results.py --runs data/final_runs --whareformer-src data
 
 Use `--only ranking`, `--only tracking` or `--only calibration` for one numerical stage. To test a memory on frozen W0 candidates, use `tools/replay_memory.py`; see the [run order and entry points](docs/RIPRODUZIONE.md).
 
-### Run the pipeline
+### Pipeline execution
 
 ```bash
 # Inspect the execution plan without producing outputs

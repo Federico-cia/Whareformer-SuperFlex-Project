@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-05",
-  "base_commit": "1ea1007c89eff0c5b6f84e6f796a2e619706edb7",
+  "base_commit": "13b341baaeaab56b4f943a663330c946b48e1ba0",
   "scope": "Codice e test mantenuti, risultati finali P01_01 fino al blocco 192, storia e contributi preservati; dati e pesi esterni.",
   "files": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 27011,
-      "sha256": "3d3b8dc3e58986f280d32ade079e5bb26891672c8441d94162a80c9a74b8e95d"
+      "bytes": 27003,
+      "sha256": "feec0688026cf07e042c1639be596acd5260b03622b96c96659a0a2212b2a880"
     },
     {
       "path": "SuperFlex/.gitignore",
@@ -1666,28 +1666,28 @@
     },
     {
       "path": "mappa_poster/README.md",
-      "bytes": 2479,
-      "sha256": "f751f8cf8ad51bb77b1f582064f8f46bd246c87471c6e440e1bd67817d4aee6c"
+      "bytes": 2444,
+      "sha256": "65ff5fafe8cb2aedd002b8624f7f1cb6946df2232df595d808a0e2731753a2eb"
     },
     {
       "path": "mappa_poster/app.js",
-      "bytes": 14152,
-      "sha256": "4519633de05905b803d0299e4ad0cbb195a9ec628b6fd39d461c405c85e66f7a"
+      "bytes": 13913,
+      "sha256": "1ddc0dc0b046bf1efdc54cffd8891090972e40025d6efd358e112be0056b88da"
     },
     {
       "path": "mappa_poster/content.js",
-      "bytes": 24545,
-      "sha256": "238c5d2a6fe1659e21966b83c5d09a30e18852a294f6dcbb9d45c44aa3c29d73"
+      "bytes": 24371,
+      "sha256": "65cc5be7dbaba6020df4fef14018f02fec248fbe95786e85e2e3224088ff887d"
     },
     {
       "path": "mappa_poster/index.html",
-      "bytes": 2359,
-      "sha256": "1324aabf6fc522859a6ec1b7285b2dce8b92917e71a7780c03f31f90b58f8286"
+      "bytes": 2293,
+      "sha256": "edfb068b0f1ccba0ad9d7f0d662e2438e685e3847eec2d462c47701bdd6117cd"
     },
     {
       "path": "mappa_poster/style.css",
       "bytes": 10495,
-      "sha256": "335192aad8d98878c2c47c168efe6e7bfaa6c60e0363ae5554c37015483edeed"
+      "sha256": "270f620d083368c0d01492bcc8e0aa7271ada49cbbeef0120d90d030c9f55c8e"
     },
     {
       "path": "pipeline/DATI_E_RIPRODUZIONE.md",
